@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimia with Miss Hani – Dashboard Simulasi Makmal</title>
+<meta name="claude:search" content="Dashboard simulasi makmal kimia maya untuk kelas. Setiap kad membuka satu simulasi eksperimen interaktif, bermula dengan tindak balas penyesaran logam. Ada jam masa nyata, carian dan penapis tingkatan. Latar ungu-putih lembut dengan header biru navy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4fd,#120d22);--card:light-dark(#fff,#1c1533);--ink:light-dark(#0b1f3a,#ece8f7);--mut:light-dark(#4f5873,#b4abd0);
+--line:light-dark(#e3daf4,#342a57);--navy:#0b1f3a;--tq:#14b8b0;--tqt:light-dark(#0a7f7a,#4fdcd4);--pu:light-dark(#6d4fc2,#b9a4f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px;width:100%}
+header{background:var(--navy);color:#fff;padding:22px 0 26px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.brand{font-weight:700;font-size:20px;color:#7fe6df}.sub{font-size:14px;color:#c4d6ea}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:14px 0 0}
+.clock{text-align:right;background:#ffffff14;border:1px solid #ffffff2a;border-radius:12px;padding:8px 14px}
+.clock b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
+.clock span{font-size:14px;color:#c4d6ea}
+main.wrap{flex:1;padding:22px 16px 40px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+input{font:16px Lexend,system-ui,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;flex:1 1 220px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--pu);color:var(--pu);font-weight:600}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none}
+a.card:hover{border-color:var(--tq);transform:translateY(-2px)}
+a.card{transition:transform .15s,border-color .15s}
+.card .art{height:120px;border-radius:12px;display:grid;place-items:center;font-size:40px;font-weight:700;color:#fff}
+.card small{font-size:13px;font-weight:600;color:var(--tqt)}
+.card b{font-size:20px;line-height:1.2}
+.card span{font-size:15px;color:var(--mut)}
+.card .go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--tqt)}
+.card.soon{border-style:dashed;opacity:.7}
+.none{color:var(--mut)}
+footer{background:var(--navy);color:#fff;text-align:center;padding:18px 0;font-weight:600}
+@media(prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">Kimia with Miss Hani</div><div class="sub">Interactive Learning Lab</div></div>
+ <div class="clock"><b id="clkT">--:--:--</b><span id="clkD">&nbsp;</span></div></div>
+ <h1>Dashboard Simulasi Makmal</h1>
+</div></header>
+
+<main class="wrap">
+ <div class="bar">
+  <input id="q" type="search" placeholder="Cari simulasi…" aria-label="Cari simulasi">
+  <div id="f" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+ </div>
+ <div class="grid" id="grid"></div>
+</main>
+
+<footer><div class="wrap">Miss Hani 🌸 MRSM Gerik</div></footer>
+
+<script>
+{
+/* ======================================================
+   SENARAI SIMULASI
+   Untuk tambah simulasi baharu:
+   1. Letak fail baharu dalam folder sims/
+   2. Salin satu baris di bawah dan tukar maklumatnya.
+   ====================================================== */
+const SIMS=[
+ {no:'01',tajuk:'Tindak Balas Penyesaran Logam',ting:'Tingkatan 4',bab:'Elektrokimia / Redoks',
+  ringkas:'Pilih logam dan larutan garam. Lihat pemindahan elektron, perubahan warna dan persamaan kimia.',
+  fail:'sims/penyesaran-logam.html',warna:'#1c6ce6',simbol:'Zn + Cu²⁺'},
+ {no:'02',tajuk:'Simulasi seterusnya',ting:'',bab:'',ringkas:'Ruang untuk eksperimen akan datang.',fail:'',warna:'#8c7bc4',simbol:'?'}
+];
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tf='Semua';
+const tings=['Semua',...new Set(SIMS.map(s=>s.ting).filter(Boolean))];
+$('#f').innerHTML=tings.map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===tf}">${esc(t)}</button>`).join('');
+function draw(){
+ const q=$('#q').value.toLowerCase();
+ const L=SIMS.filter(s=>(tf==='Semua'||s.ting===tf||!s.fail)&&(s.tajuk+s.bab+s.ringkas).toLowerCase().includes(q));
+ $('#grid').innerHTML=L.length?L.map(s=>{
+  const inner=`<div class="art" style="background:${esc(s.warna)}">${esc(s.simbol)}</div>
+   <small>Misi ${esc(s.no)}${s.ting?' · '+esc(s.ting):''}</small><b>${esc(s.tajuk)}</b>
+   ${s.bab?`<span>${esc(s.bab)}</span>`:''}<span>${esc(s.ringkas)}</span>
+   ${s.fail?'<span class="go">Buka simulasi →</span>':''}`;
+  return s.fail?`<a class="card" href="${esc(s.fail)}">${inner}</a>`:`<div class="card soon">${inner}</div>`}).join('')
+  :'<p class="none">Tiada simulasi dijumpai.</p>';
+}
+$('#q').oninput=draw;
+$('#f').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tf=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===tf));draw()};
+draw();
+
+const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],BLN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+function tick(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kuala_Lumpur'}));const z=n=>String(n).padStart(2,'0');
+ $('#clkT').textContent=`${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`;
+ $('#clkD').textContent=`${HARI[d.getDay()]}, ${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}`}
+tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
