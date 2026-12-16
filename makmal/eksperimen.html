@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eksperimen Maya – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Senarai eksperimen makmal maya kimia mengikut bab Tingkatan 4 dan 5 KSSM. Setiap eksperimen ada radas, bahan kimia, prosedur, pemerhatian, keputusan dan keselamatan makmal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<header><div class="wrap"><a class="crumb" href="makmal-maya.html">← Makmal Maya</a><div class="top">
+ <div>
+  <h1>KIMIA</h1>
+  <div class="hub">INTERACTIVE LEARNING HUB</div>
+  <div class="sub">Pusat Pembelajaran Digital Kimia SPM</div>
+ </div>
+ <div class="clock"><span id="clkD">&nbsp;</span><b id="clkT">--:--:--</b></div>
+</div></div></header>
+
+<main class="wrap">
+ <h2 style="font-size:clamp(26px,3.4vw,34px)">Eksperimen Maya</h2>
+ <p class="lead">Jalankan eksperimen kimia dalam makmal maya. Setiap eksperimen mempunyai bahagian berikut:</p>
+ <div class="feat">
+  <div><b>Radas</b><span>Pilih radas yang sesuai.</span></div>
+  <div><b>Bahan kimia</b><span>Pilih bahan kimia yang betul.</span></div>
+  <div><b>Prosedur</b><span>Ikut langkah demi langkah.</span></div>
+  <div><b>Pemerhatian</b><span>Catat pemerhatian makmal maya.</span></div>
+  <div><b>Keputusan dan kesimpulan</b><span>Buat inferens dan kesimpulan.</span></div>
+  <div><b>Keselamatan makmal</b><span>Kenal pasti langkah berjaga-jaga.</span></div>
+ </div>
+ <div class="pick"><label for="bab">Bab:</label><select id="bab"></select></div>
+ <div id="eksList"></div>
+</main>
+
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+<script src="data.js"></script>
+<script src="hub.js"></script>
+<script>
+{
+babPicker('#bab','#eksList',EKSPERIMEN,'Mula eksperimen','eksperimen','hubEks');
+}
+</script>
+</body>
+</html>
