@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redox Electron Transfer Lab – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Simulasi makmal maya kimia Tingkatan 5 KSSM Bab 1 Keseimbangan Redoks. Pemindahan elektron pada suatu jarak dalam tiub-U dengan asid sulfurik, elektrod karbon, dawai penyambung dan galvanometer. Pilih agen pengoksidaan (KMnO4, K2Cr2O7, Cl2, Br2, FeCl3, H2O2) dan agen penurunan (KI, KBr, FeSO4, Zn, SO2); pasangan disahkan dengan keupayaan elektrod piawai. Animasi elektron melalui litar luar, ion melalui titian elektrolit, setengah persamaan, persamaan ion keseluruhan, kuiz padanan seret dan lukis susunan radas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4fd,#120d22);--card:light-dark(#ffffff,#1c1533);--ink:light-dark(#0b1f3a,#ece8f7);--mut:light-dark(#4f5873,#b4abd0);
+--line:light-dark(#e3daf4,#342a57);--navy:#0b1f3a;--tq:#14b8b0;--tqt:light-dark(#0a7f7a,#4fdcd4);--tqs:light-dark(#dff6f4,#0f3b45);
+--pu:light-dark(#6d4fc2,#b9a4f5);--pus:light-dark(#efe9fb,#2a2048);
+--bad:light-dark(#b42318,#ff8a80);--bads:light-dark(#fdecea,#3b1a1a);--ok:light-dark(#137a3a,#5fd98c);--oks:light-dark(#e3f6ea,#123a24);
+--el:#f5c400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+h1,h2,h3{line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--tq)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--tq);border-color:var(--tq);color:#04231f}
+button.danger{border-color:#e0412b55}
+button[aria-pressed=true]{border-color:var(--tq);box-shadow:0 0 0 2px var(--tq) inset;background:var(--tqs)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px;width:100%}
+header{background:var(--navy);color:#fff;padding:22px 0 0}
+header .brand{font-weight:700;font-size:20px;color:#7fe6df}
+header .sub{font-size:14px;color:#c4d6ea}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.clock{text-align:right;background:#ffffff14;border:1px solid #ffffff2a;border-radius:12px;padding:8px 14px}
+.clock b{display:block;font-size:26px;font-variant-numeric:tabular-nums;color:#fff;line-height:1.1}
+.clock span{font-size:14px;font-weight:600;color:#c4d6ea}
+@media(max-width:600px){.clock{text-align:left;width:100%}}
+header h1{font-size:clamp(24px,4vw,40px);margin:12px 0 2px;letter-spacing:.01em}
+header .tag{font-size:clamp(16px,2.2vw,20px);color:#7fe6df;font-weight:600}
+header .obj{font-size:14px;color:#c4d6ea;margin:4px 0 12px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#d8e6f3;text-decoration:none;padding:12px 14px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px}
+nav a.back{color:#7fe6df}
+nav a:hover{background:#ffffff14}
+main.wrap{flex:1;padding-bottom:40px}
+section{margin-top:28px;scroll-margin-top:12px}
+section>h2{font-size:clamp(22px,3vw,28px);margin-bottom:4px}
+.lead{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ttl{font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--tqt);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.obj-list{columns:2 300px;margin:0;padding-left:20px;color:var(--mut);font-size:15px}
+/* Bahagian 1 */
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.pick{grid-template-columns:minmax(0,1fr)}}
+.alist{display:grid;gap:8px}
+.alist button{text-align:left;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:10px 12px}
+.alist button b{font-size:18px;color:var(--pu)}
+.alist button span{font-size:14px;font-weight:500}
+.alist button small{grid-column:2;font-size:13px;color:var(--mut);font-weight:400}
+.alist.red button b{color:var(--tqt)}
+.verdict{margin-top:16px;border-radius:16px;padding:16px;border:2px solid var(--line)}
+.verdict.ok{background:var(--oks);border-color:var(--ok)}
+.verdict.bad{background:var(--bads);border-color:var(--bad)}
+.verdict h3{font-size:20px;margin-bottom:6px}
+.verdict.ok h3{color:var(--ok)}.verdict.bad h3{color:var(--bad)}
+.verdict p{margin:4px 0}
+.info2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:700px){.info2{grid-template-columns:minmax(0,1fr)}}
+.info2>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.info2 dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:15px}
+.info2 dt{color:var(--mut)}.info2 dd{margin:0;font-weight:600}
+.eqn{font-family:"Cambria Math","STIX Two Math",Lexend,serif;font-size:17px;font-weight:600;white-space:normal}
+details.mx{margin-top:12px}
+details.mx summary{cursor:pointer;font-weight:700;color:var(--tqt);min-height:44px;display:flex;align-items:center}
+.mxwrap{overflow-x:auto}
+table.mx{border-collapse:collapse;font-size:14px;min-width:560px;background:var(--card)}
+table.mx th,table.mx td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.mx td button{min-height:36px;padding:4px 10px;width:100%}
+table.mx td button.y{color:var(--ok)}table.mx td button.n{color:var(--bad)}
+/* Bahagian 2-7 makmal */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media(max-width:980px){.lab{grid-template-columns:minmax(0,1fr)}}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.ctrl .spd{font-weight:700;color:var(--tqt);padding:0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:15px;align-items:center}
+.opts label{display:inline-flex;gap:6px;align-items:center;min-height:36px;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--tq)}
+.scene{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+.scene svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.scene.kenali [data-comp]{cursor:pointer}
+.scene.kenali [data-comp]:hover,.scene [data-comp].hl{filter:drop-shadow(0 0 6px #14b8b0) drop-shadow(0 0 2px #14b8b0)}
+.block{position:absolute;inset:0;background:#ffffffd9;display:none;place-items:center;text-align:center;padding:20px;color:#0b1f3a}
+.block.on{display:grid}
+.block b{font-size:20px;color:#b42318}
+.side{display:grid;gap:12px}
+.narr{border-left:5px solid var(--tq);background:var(--card);border-radius:12px;padding:12px 14px;min-height:96px}
+.narr .stp{font-size:13px;font-weight:700;color:var(--tqt);letter-spacing:.05em}
+.narr p{margin:4px 0 0;font-size:16px}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+.cnt b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.cnt span{font-size:12px;color:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin-top:8px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.kinfo{background:var(--pus);border:2px solid var(--pu);border-radius:12px;padding:12px 14px;display:none}
+.kinfo.on{display:block}
+.kinfo h3{font-size:18px;color:var(--pu)}
+.kinfo p{margin:4px 0 0;font-size:15px}
+.kbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kbtns button{min-height:36px;padding:4px 10px;font-size:13px}
+.obs{font-size:15px}
+.obs p{margin:4px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.zoom svg{width:100%;height:auto;display:block;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.vs div{border-radius:12px;padding:10px 12px;font-size:15px}
+.vs .e{background:#fff7cc;color:#4a3b00;border:2px solid #f5c400}
+.vs .i{background:#e6f0ff;color:#0b2c66;border:2px solid #4c7fd9}
+.expl{border-radius:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);font-size:15px;margin-top:10px}
+.expl b{color:var(--tqt)}
+/* Bahagian 8 */
+.eqsteps{display:grid;gap:10px}
+.eqs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:none}
+.eqs.on{display:block;animation:fin .4s ease}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eqs small{font-weight:700;color:var(--tqt);letter-spacing:.04em}
+.eqs .dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center;font-size:13px;color:var(--mut)}
+.eqs .dots i{width:16px;height:16px;border-radius:50%;background:var(--el);border:1.5px solid #8a6d00;display:inline-block;font-style:normal;font-size:9px;line-height:13px;text-align:center;color:#3a2e00;font-weight:700;animation:pop .3s ease both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.eqs.final{border:2px solid var(--tq);background:var(--tqs)}
+/* Bahagian 9 kuiz */
+.qtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.mm{grid-template-columns:minmax(0,1fr)}}
+.slots{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px;align-items:stretch}
+.slot .a{background:var(--navy);color:#fff;border-radius:10px;padding:10px 12px;font-weight:600;display:flex;align-items:center}
+.slot .d{border:2px dashed var(--line);border-radius:10px;padding:8px 10px;min-height:48px;display:flex;align-items:center;font-size:15px;color:var(--mut);background:var(--card)}
+.slot .d.hov{border-color:var(--tq);background:var(--tqs)}
+.slot .d.ok{border-style:solid;border-color:var(--ok);background:var(--oks);color:var(--ink)}
+.slot .d.bad{border-color:var(--bad);background:var(--bads);animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pool{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:80px}
+.chip{background:var(--card);border:2px solid var(--pu);border-radius:999px;padding:8px 14px;font-size:15px;cursor:grab;touch-action:none;user-select:none;min-height:44px;display:inline-flex;align-items:center}
+.chip.sel{background:var(--pus);box-shadow:0 0 0 3px var(--pu)}
+.ghost{position:fixed;pointer-events:none;z-index:99;opacity:.92;transform:translate(-50%,-50%) rotate(-2deg);box-shadow:0 8px 24px #0003}
+.fb{margin-top:10px;font-weight:600;min-height:28px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.score{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:18px;margin-top:12px}
+.fix{margin-top:10px;font-size:15px}
+.fix li{margin:3px 0}
+.draw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px}
+@media(max-width:820px){.draw{grid-template-columns:minmax(0,1fr)}}
+.bank{display:grid;gap:6px;align-content:start}
+@media(max-width:820px){.bank{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.bank button{text-align:left;font-size:14px;min-height:40px;padding:6px 10px;touch-action:none;display:flex;justify-content:space-between;gap:6px}
+.bank button em{font-style:normal;color:var(--mut);font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tools button{font-size:14px;min-height:40px;padding:6px 10px}
+.ws{background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.ws svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+.res{margin-top:10px}
+.res li{margin:4px 0;font-size:15px}
+.res .y{color:var(--ok)}.res .n{color:var(--bad)}
+/* Bahagian 10 */
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--tq);border-radius:12px;padding:12px 14px}
+.sum b{display:block;font-size:16px;letter-spacing:.03em}
+.sum span{font-size:15px;color:var(--mut)}
+footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.eqs.on,.eqs .dots i,.slot .d.bad{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div><div class="brand">KIMIA</div><div class="sub">INTERACTIVE LEARNING HUB · Pusat Pembelajaran Digital Kimia SPM</div></div>
+   <div class="clock"><b id="clkT">--:--:--</b><span id="clkD">&nbsp;</span></div></div>
+  <h1>REDOX ELECTRON TRANSFER LAB</h1>
+  <div class="tag">Pemindahan Elektron pada Suatu Jarak</div>
+  <p class="obj">Tingkatan 5 · Bab 1: Keseimbangan Redoks · Aktiviti Makmal 1A</p>
+  <nav>
+   <a href="../simulasi.html" class="back">← Simulasi Kimia</a>
+   <a href="#pilih">1. Pilih Agen</a>
+   <a href="#makmal">2. Makmal Maya</a>
+   <a href="#titian">3. Titian Elektrolit</a>
+   <a href="#persamaan">4. Persamaan</a>
+   <a href="#kuiz">5. Kuiz</a>
+   <a href="#rumusan">6. Rumusan</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+<section id="objektif">
+ <div class="card"><div class="ttl">OBJEKTIF PEMBELAJARAN</div>
+ <ol class="obj-list">
+  <li>Memahami konsep pemindahan elektron pada suatu jarak.</li>
+  <li>Mengenal pasti agen pengoksidaan dan agen penurunan.</li>
+  <li>Memerhatikan pergerakan elektron melalui litar luar.</li>
+  <li>Memerhatikan pergerakan ion melalui medium elektrolit.</li>
+  <li>Memahami fungsi elektrod karbon, dawai, galvanometer dan titian elektrolit.</li>
+  <li>Mengenal pasti pengoksidaan dan penurunan pada setiap elektrod.</li>
+  <li>Membina susunan radas eksperimen dengan betul.</li>
+ </ol></div>
+</section>
+
+<section id="pilih">
+ <h2>1. Pilih Agen Pengoksidaan dan Agen Penurunan</h2>
+ <p class="lead">Pilih satu bahan dalam setiap senarai. Sistem menyemak pasangan dengan nilai keupayaan elektrod piawai, E°.</p>
+ <div class="pick">
+  <div class="card"><div class="ttl">A. AGEN PENGOKSIDAAN (PENERIMA ELEKTRON) · LENGAN Y</div><div class="alist" id="oxList" role="group" aria-label="Agen pengoksidaan"></div></div>
+  <div class="card"><div class="ttl">B. AGEN PENURUNAN (PEMBERI ELEKTRON) · LENGAN X</div><div class="alist red" id="redList" role="group" aria-label="Agen penurunan"></div></div>
+ </div>
+ <div class="verdict" id="verdict" aria-live="polite"></div>
+ <details class="mx"><summary>Lihat jadual semua pasangan (✓ sah, ✗ tidak sah)</summary>
+  <div class="mxwrap"><table class="mx" id="mx"></table></div>
+  <p class="hint">Peraturan: tindak balas berlaku jika E° agen pengoksidaan lebih positif daripada E° pasangan agen penurunan. Klik sel untuk memilih pasangan.</p>
+ </details>
+</section>
+
+<section id="makmal">
+ <h2>2. Makmal Maya: Susunan Radas dan Pemindahan Elektron</h2>
+ <p class="lead">Model: Aktiviti Makmal 1A. Tekan <b>MULA TINDAK BALAS</b>. Elektron (kuning) bergerak melalui dawai sahaja. Ion bergerak dalam larutan sahaja.</p>
+ <div class="ctrl">
+  <button id="bStart" class="primary">▶ MULA TINDAK BALAS</button>
+  <button id="bPause">⏸ JEDA</button>
+  <button id="bResume">⏵ SAMBUNG</button>
+  <button id="bReset" class="danger">↺ RESET</button>
+  <button id="bSlow">🐢 PERLAHAN</button>
+  <button id="bFast">🐇 PANTAS</button>
+  <span class="spd" id="spd">Kelajuan: 1×</span>
+  <button id="bKenali" aria-pressed="false">🔍 KENALI KOMPONEN SEL</button>
+ </div>
+ <div class="opts" role="group" aria-label="Pilihan paparan">
+  <label><input type="radio" name="view" value="e"> Elektron sahaja</label>
+  <label><input type="radio" name="view" value="ion"> Ion sahaja</label>
+  <label><input type="radio" name="view" value="both" checked> Elektron dan ion serentak</label>
+  <label><input type="checkbox" id="oWarna" checked> Perubahan warna larutan</label>
+  <label><input type="checkbox" id="oEq" checked> Setengah persamaan</label>
+ </div>
+ <div class="lab">
+  <div>
+   <div class="scene" id="scene">
+    <svg id="sv" viewBox="0 0 1000 730" role="img" aria-label="Susunan radas tiub-U dengan dua elektrod, dawai penyambung dan galvanometer"></svg>
+    <div class="block" id="block"><div><b>Pasangan tidak sah</b><p id="blockTxt"></p><p><a href="#pilih">Pilih pasangan lain di Bahagian 1</a></p></div></div>
+   </div>
+   <div class="leg">
+    <span><i style="background:#f5c400;border:1.5px solid #8a6d00"></i>Elektron, e⁻ (litar luar)</span>
+    <span><i style="background:#1f5fbf"></i>Ion SO₄²⁻</span>
+    <span><i style="background:#e53935"></i>Ion H⁺</span>
+    <span><i style="background:#9fb0c3;opacity:.6"></i>Ion penonton</span>
+   </div>
+  </div>
+  <div class="side">
+   <div class="kinfo" id="kinfo"><h3 id="kH">Kenali Komponen Sel</h3><p id="kF"></p><p id="kD"></p>
+    <div class="kbtns" id="kbtns"></div></div>
+   <div class="narr" aria-live="polite"><div class="stp" id="nStp">SEDIA</div><p id="nTxt">Tekan MULA TINDAK BALAS untuk melihat elektron bergerak.</p></div>
+   <div class="cnt">
+    <div><b id="cRel">0</b><span>e⁻ dibebaskan di X</span></div>
+    <div><b id="cWire">0</b><span>e⁻ dalam litar luar</span></div>
+    <div><b id="cAcc">0</b><span>e⁻ diterima di Y</span></div>
+   </div>
+   <div class="card obs"><div class="ttl">GALVANOMETER</div>
+    <p>Terminal negatif (X) = tempat elektron dibebaskan.</p>
+    <p>Terminal positif (Y) = tempat elektron diterima.</p>
+    <p id="gStat"><b>Jarum:</b> tidak terpesong.</p></div>
+   <div class="card obs" id="obsBox"></div>
+  </div>
+ </div>
+ <div class="split">
+  <div class="card"><div class="ttl">PENERANGAN ELEKTROD X (ANOD · TERMINAL NEGATIF)</div><div id="exX" class="obs"></div></div>
+  <div class="card"><div class="ttl">PENERANGAN ELEKTROD Y (KATOD · TERMINAL POSITIF)</div><div id="exY" class="obs"></div></div>
+ </div>
+</section>
+
+<section id="titian">
+ <h2>3. Fungsi Titian Elektrolit dan Pergerakan Ion</h2>
+ <p class="lead">Pembesaran bahagian bawah tiub-U. Animasi bergerak semasa tindak balas berjalan.</p>
+ <div class="split">
+  <div class="card zoom"><div class="ttl"><span>PEMBESARAN: ASID SULFURIK DALAM TIUB-U</span><span id="zStat">Dijeda</span></div>
+   <svg id="zv" viewBox="0 0 640 300" role="img" aria-label="Ion sulfat bergerak ke arah anod X dan ion hidrogen bergerak ke arah katod Y"></svg></div>
+  <div class="card">
+   <div class="ttl">ARAH PERGERAKAN ION</div>
+   <p class="obs"><b style="color:#1f5fbf">SO₄²⁻ → ke lengan X (anod)</b><br><span id="whySO4"></span></p>
+   <p class="obs"><b style="color:#e53935">H⁺ → ke lengan Y (katod)</b><br><span id="whyH"></span></p>
+   <div class="expl"><b>Penerangan:</b> Titian elektrolit membolehkan ion bergerak antara kedua-dua bahagian sel untuk mengekalkan keseimbangan cas. Tanpa pergerakan ion, pengumpulan cas akan mengganggu aliran elektron dan tindak balas redoks tidak dapat diteruskan secara berterusan.</div>
+   <div class="vs"><div class="e"><b>Elektron</b><br>Bergerak melalui litar luar: elektrod → dawai → galvanometer → elektrod.</div><div class="i"><b>Ion</b><br>Bergerak melalui larutan dan medium elektrolit dalam tiub-U.</div></div>
+  </div>
+ </div>
+</section>
+
+<section id="persamaan">
+ <h2>4. Persamaan Redoks Berperingkat</h2>
+ <p class="lead" id="eqLead"></p>
+ <div class="ctrl"><button id="eqNext" class="primary">Langkah seterusnya ›</button><button id="eqAll">Tunjuk semua</button><button id="eqReset">↺ Ulang</button></div>
+ <div class="eqsteps" id="eqSteps"></div>
+</section>
+
+<section id="kuiz">
+ <h2>5. Kuiz Interaktif</h2>
+ <div class="qtabs" role="group" aria-label="Pilih aktiviti">
+  <button id="tMM" aria-pressed="true">A. MIX AND MATCH</button>
+  <button id="tDR" aria-pressed="false">B. DRAW THE APPARATUS SETUP</button>
+ </div>
+ <div id="pMM" class="card">
+  <div class="ttl"><span>SERET JAWAPAN KOLUM B KE KOTAK KOSONG KOLUM A</span><span>Boleh juga: ketik jawapan, kemudian ketik kotak.</span></div>
+  <div class="mm">
+   <div><div class="ttl">KOLUM A</div><div class="slots" id="mmSlots"></div></div>
+   <div><div class="ttl">KOLUM B</div><div class="pool" id="mmPool"></div><div class="fb" id="mmFb" aria-live="polite"></div></div>
+  </div>
+  <div class="score"><span id="mmScore">Markah: 0 / 10</span><button id="mmNew">↺ Mula semula (soalan diacak)</button></div>
+  <div class="fix" id="mmFix"></div>
+ </div>
+ <div id="pDR" class="card" hidden>
+  <div class="ttl"><span>LUKIS SUSUNAN RADAS PEMINDAHAN ELEKTRON PADA SUATU JARAK</span><span>Contoh: KI (agen penurunan) dan KMnO₄ berasid (agen pengoksidaan)</span></div>
+  <div class="draw">
+   <div><div class="ttl">BANK KOMPONEN</div><div class="bank" id="bank"></div><p class="hint">Seret komponen ke kanvas. Seret keluar dari kanvas untuk buang.</p></div>
+   <div>
+    <div class="tools" role="group" aria-label="Alat lukisan">
+     <button id="toMove" aria-pressed="true">✋ Alih</button>
+     <button id="toWire" aria-pressed="false">〰 Dawai</button>
+     <button id="toArrow" aria-pressed="false">➜ Anak panah e⁻</button>
+     <button id="toDel" aria-pressed="false">🗑 Padam</button>
+    </div>
+    <div class="ws"><svg id="ws" viewBox="0 0 900 560" aria-label="Kanvas susunan radas"></svg></div>
+    <p class="hint" id="wsHint">Mod Alih: seret komponen. Letak larutan dan elektrod ke dalam lengan tiub-U.</p>
+    <div class="ctrl" style="margin-top:8px"><button id="dReset" class="danger">RESET KANVAS</button><button id="dCheck" class="primary">SEMAK SUSUNAN</button><button id="dShow">TUNJUK JAWAPAN</button></div>
+    <div class="res" id="dRes" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="rumusan">
+ <h2>6. Rumusan</h2>
+ <div class="sum">
+  <div><b>AGEN PENGOKSIDAAN</b><span>Penerima elektron dan mengalami penurunan.</span></div>
+  <div><b>AGEN PENURUNAN</b><span>Penderma elektron dan mengalami pengoksidaan.</span></div>
+  <div><b>ANOD</b><span>Elektrod negatif. Pengoksidaan berlaku.</span></div>
+  <div><b>KATOD</b><span>Elektrod positif. Penurunan berlaku.</span></div>
+  <div><b>ELEKTRON</b><span>Mengalir melalui litar luar dari anod ke katod.</span></div>
+  <div><b>ION</b><span>Bergerak melalui larutan dan medium elektrolit.</span></div>
+  <div><b>TITIAN ELEKTROLIT</b><span>Membolehkan pergerakan ion untuk mengekalkan keseimbangan cas.</span></div>
+ </div>
+</section>
+</main>
+
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const rand=(a,b)=>a+Math.random()*(b-a);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ================= DATA KIMIA ================= */
+const CL=[214,228,245,.45]; // tidak berwarna (tona kaca)
+const OX=[
+ {id:'kmno4',nama:'Kalium manganat(VII) berasid',f:'KMnO₄',sp:'MnO₄⁻',E:1.51,cp:'MnO₄⁻/Mn²⁺',n:5,R:[[1,'MnO₄⁻'],[8,'H⁺']],P:[[1,'Mn²⁺'],[4,'H₂O']],
+  c0:[142,36,170,.85],c1:[246,226,238,.5],w0:'ungu',w1:'tidak berwarna',spec:['K⁺'],asid:true,ionN:'Ion manganat(VII), MnO₄⁻',prodN:'ion mangan(II), Mn²⁺',sol:'Larutan kalium manganat(VII) berasid'},
+ {id:'k2cr2o7',nama:'Kalium dikromat(VI) berasid',f:'K₂Cr₂O₇',sp:'Cr₂O₇²⁻',E:1.33,cp:'Cr₂O₇²⁻/Cr³⁺',n:6,R:[[1,'Cr₂O₇²⁻'],[14,'H⁺']],P:[[2,'Cr³⁺'],[7,'H₂O']],
+  c0:[242,140,40,.8],c1:[63,154,82,.7],w0:'jingga',w1:'hijau',spec:['K⁺'],asid:true,ionN:'Ion dikromat(VI), Cr₂O₇²⁻',prodN:'ion kromium(III), Cr³⁺',sol:'Larutan kalium dikromat(VI) berasid'},
+ {id:'cl2',nama:'Air klorin',f:'Cl₂',sp:'Cl₂',E:1.36,cp:'Cl₂/Cl⁻',n:2,R:[[1,'Cl₂']],P:[[2,'Cl⁻']],
+  c0:[214,226,120,.65],c1:CL,w0:'kuning kehijauan pucat',w1:'tidak berwarna',spec:[],ionN:'Molekul klorin, Cl₂',prodN:'ion klorida, Cl⁻',sol:'Air klorin'},
+ {id:'br2',nama:'Air bromin',f:'Br₂',sp:'Br₂',E:1.07,cp:'Br₂/Br⁻',n:2,R:[[1,'Br₂']],P:[[2,'Br⁻']],couple:'Br',
+  c0:[200,100,42,.75],c1:CL,w0:'perang',w1:'tidak berwarna',spec:[],ionN:'Molekul bromin, Br₂',prodN:'ion bromida, Br⁻',sol:'Air bromin'},
+ {id:'fecl3',nama:'Ferum(III) klorida',f:'FeCl₃',sp:'Fe³⁺',E:0.77,cp:'Fe³⁺/Fe²⁺',n:1,R:[[1,'Fe³⁺']],P:[[1,'Fe²⁺']],couple:'Fe',
+  c0:[217,162,27,.75],c1:[185,220,149,.65],w0:'kuning/perang',w1:'hijau pucat',spec:['Cl⁻'],ionN:'Ion ferum(III), Fe³⁺',prodN:'ion ferum(II), Fe²⁺',sol:'Larutan ferum(III) klorida'},
+ {id:'h2o2',nama:'Hidrogen peroksida berasid',f:'H₂O₂',sp:'H₂O₂',E:1.78,cp:'H₂O₂/H₂O',n:2,R:[[1,'H₂O₂'],[2,'H⁺']],P:[[2,'H₂O']],
+  c0:CL,c1:CL,w0:'tidak berwarna',w1:'tidak berwarna',spec:[],asid:true,ionN:'Molekul hidrogen peroksida, H₂O₂',prodN:'air, H₂O',sol:'Larutan hidrogen peroksida berasid'}
+];
+const RED=[
+ {id:'ki',nama:'Kalium iodida',f:'KI',sp:'I⁻',E:0.54,cp:'I₂/I⁻',n:2,R:[[2,'I⁻']],P:[[1,'I₂']],
+  c0:CL,c1:[150,75,22,.8],w0:'tidak berwarna',w1:'perang',spec:['K⁺'],ionN:'Ion iodida, I⁻',prodN:'molekul iodin, I₂',sol:'Larutan kalium iodida',uji:'Ujian pengesahan: titiskan larutan kanji. Warna biru tua menunjukkan iodin hadir.'},
+ {id:'kbr',nama:'Kalium bromida',f:'KBr',sp:'Br⁻',E:1.07,cp:'Br₂/Br⁻',n:2,R:[[2,'Br⁻']],P:[[1,'Br₂']],couple:'Br',
+  c0:CL,c1:[200,110,40,.7],w0:'tidak berwarna',w1:'perang',spec:['K⁺'],ionN:'Ion bromida, Br⁻',prodN:'molekul bromin, Br₂',sol:'Larutan kalium bromida'},
+ {id:'feso4',nama:'Ferum(II) sulfat',f:'FeSO₄',sp:'Fe²⁺',E:0.77,cp:'Fe³⁺/Fe²⁺',n:1,R:[[1,'Fe²⁺']],P:[[1,'Fe³⁺']],couple:'Fe',
+  c0:[185,220,149,.65],c1:[214,160,32,.75],w0:'hijau pucat',w1:'kuning/perang',spec:['SO₄²⁻'],ionN:'Ion ferum(II), Fe²⁺',prodN:'ion ferum(III), Fe³⁺',sol:'Larutan ferum(II) sulfat',uji:'Ujian pengesahan: tambah larutan natrium hidroksida. Mendakan perang menunjukkan ion Fe³⁺ hadir.'},
+ {id:'zn',nama:'Logam zink',f:'Zn',sp:'Zn',E:-0.76,cp:'Zn²⁺/Zn',n:2,R:[[1,'Zn']],P:[[1,'Zn²⁺']],metal:true,
+  c0:CL,c1:CL,w0:'tidak berwarna',w1:'tidak berwarna',spec:['Zn²⁺','SO₄²⁻'],ionN:'Atom zink, Zn',prodN:'ion zink, Zn²⁺',sol:'Larutan zink sulfat, ZnSO₄'},
+ {id:'so2',nama:'Sulfur dioksida',f:'SO₂',sp:'SO₂',E:0.17,cp:'SO₄²⁻/SO₂',n:2,R:[[1,'SO₂'],[2,'H₂O']],P:[[1,'SO₄²⁻'],[4,'H⁺']],
+  c0:CL,c1:CL,w0:'tidak berwarna',w1:'tidak berwarna',spec:[],ionN:'Molekul sulfur dioksida, SO₂',prodN:'ion sulfat, SO₄²⁻',sol:'Larutan sulfur dioksida'}
+];
+const SP={'I⁻':['#5c6bc0',12],'I₂':['#7a3e12',14],'Br⁻':['#c9741f',12],'Br₂':['#8b3a0f',14],'Fe²⁺':['#3f9a4a',12],'Fe³⁺':['#b88300',12],
+ 'Zn²⁺':['#5f7189',12],'SO₂':['#d99a00',13],'SO₄²⁻':['#1f5fbf',13],'MnO₄⁻':['#8e24aa',15],'Mn²⁺':['#d9658c',12],'Cr₂O₇²⁻':['#e46c0a',16],'Cr³⁺':['#2e7d32',12],
+ 'Cl₂':['#7fae2e',14],'Cl⁻':['#4f8a24',12],'H₂O₂':['#0a85c2',14],'H₂O':['#7f95a8',11],'H⁺':['#e53935',8],'K⁺':['#9fb0c3',10]};
+const PILL=s=>s==='H⁺'||s==='H₂O';
+
+function check(o,r){
+ if(o.couple&&o.couple===r.couple) return {ok:false,why:`${o.f} dan ${r.f} ialah pasangan redoks yang sama, iaitu ${o.cp}. ${o.f} ialah bentuk teroksida dan ${r.f} ialah bentuk terturun bagi pasangan yang sama. Tiada perbezaan keupayaan elektrod, jadi tiada pemindahan elektron bersih.`};
+ if(o.E<=r.E) return {ok:false,why:`E° ${o.cp} = ${sg(o.E)} V lebih rendah daripada E° ${r.cp} = ${sg(r.E)} V. Maka ${o.sp} ialah agen pengoksidaan yang lebih lemah daripada ${r.cp.split('/')[0]}. ${o.sp} tidak dapat mengoksidakan ${r.sp}. Tindak balas tidak berlaku.`};
+ return {ok:true,Ec:o.E-r.E,why:`E° ${o.cp} (${sg(o.E)} V) lebih positif daripada E° ${r.cp} (${sg(r.E)} V). Maka ${o.sp} menerima elektron daripada ${r.sp}. E°sel = ${sg(o.E)} − (${sg(r.E)}) = ${sg(o.E-r.E)} V.`};
+}
+function sg(v){return (v>=0?'+':'−')+Math.abs(v).toFixed(2)}
+
+/* Persamaan */
+const term=(k,s)=>(k===1?'':k)+s;
+const fmt=L=>L.map(([k,s])=>term(k,s)).join(' + ');
+const eTerm=n=>n===1?'e⁻':n+'e⁻';
+const scale=(L,m)=>L.map(([k,s])=>[k*m,s]);
+const halfOx=(r,m=1)=>`${fmt(scale(r.R,m))} → ${fmt(scale(r.P,m))} + ${eTerm(r.n*m)}`;
+const halfRed=(o,m=1)=>`${fmt(scale(o.R,m))} + ${eTerm(o.n*m)} → ${fmt(scale(o.P,m))}`;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function overall(o,r){
+ const L=o.n*r.n/gcd(o.n,r.n),a=L/o.n,b=L/r.n,net={},order=[];
+ const add=(list,m,sign)=>list.forEach(([k,s])=>{if(!(s in net)){net[s]=0;order.push(s)}net[s]+=sign*k*m});
+ add(r.R,b,1);add(o.R,a,1);add(r.P,b,-1);add(o.P,a,-1);
+ const lhs=order.filter(s=>net[s]>0).map(s=>[net[s],s]);
+ const rorder=[...r.P.map(x=>x[1]),...o.P.map(x=>x[1]),...order];
+ const rhs=[...new Set(rorder)].filter(s=>net[s]<0).map(s=>[-net[s],s]);
+ return {L,a,b,eq:`${fmt(lhs)} → ${fmt(rhs)}`};
+}
+
+/* ================= BAHAGIAN 1: PILIHAN ================= */
+let cur={o:OX[0],r:RED[0]};
+function drawLists(){
+ $('#oxList').innerHTML=OX.map(o=>`<button data-o="${o.id}" aria-pressed="${o===cur.o}"><b>${o.f}</b><span>${o.nama}</span><small class="eqn">${halfRed(o)}</small></button>`).join('');
+ $('#redList').innerHTML=RED.map(r=>`<button data-r="${r.id}" aria-pressed="${r===cur.r}"><b>${r.f}</b><span>${r.nama}</span><small class="eqn">${halfOx(r)}</small></button>`).join('');
+}
+$('#oxList').onclick=e=>{const b=e.target.closest('button');if(b){cur.o=OX.find(o=>o.id===b.dataset.o);pairChanged()}};
+$('#redList').onclick=e=>{const b=e.target.closest('button');if(b){cur.r=RED.find(r=>r.id===b.dataset.r);pairChanged()}};
+function drawMatrix(){
+ $('#mx').innerHTML=`<tr><th>Agen pengoksidaan ↓ / Agen penurunan →</th>${RED.map(r=>`<th>${r.f}<br><small>${sg(r.E)} V</small></th>`).join('')}</tr>`+
+ OX.map(o=>`<tr><th>${o.f} <small>(${sg(o.E)} V)</small></th>${RED.map(r=>{const c=check(o,r);return `<td><button class="${c.ok?'y':'n'}" data-p="${o.id}|${r.id}" aria-label="${o.f} dengan ${r.f}: ${c.ok?'sah':'tidak sah'}">${c.ok?'✓':'✗'}</button></td>`}).join('')}</tr>`).join('');
+}
+$('#mx').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;const[a,c]=b.dataset.p.split('|');cur.o=OX.find(o=>o.id===a);cur.r=RED.find(r=>r.id===c);pairChanged();$('#pilih').scrollIntoView({behavior:'smooth'})};
+function drawVerdict(){
+ const {o,r}=cur,c=check(o,r),v=$('#verdict');
+ v.className='verdict '+(c.ok?'ok':'bad');
+ const card=(x,role,eq,proc,arm)=>`<div><div class="ttl">${role}</div><dl><dt>Nama</dt><dd>${x.nama}</dd><dt>Formula</dt><dd>${x.f}</dd><dt>Peranan</dt><dd>${role==='AGEN PENGOKSIDAAN'?'Penerima elektron':'Pemberi elektron'}</dd><dt>Proses</dt><dd>${proc}</dd><dt>Kedudukan</dt><dd>${arm}</dd><dt>E°</dt><dd>${x.cp} = ${sg(x.E)} V</dd></dl><p class="eqn" style="margin:8px 0 0">${eq}</p></div>`;
+ v.innerHTML=`<h3>${c.ok?'✓ Pasangan sah: tindak balas redoks berlaku':'✗ Pasangan tidak sah: simulasi disekat'}</h3><p>${c.why}</p>
+  <div class="info2">${card(o,'AGEN PENGOKSIDAAN',halfRed(o),'Mengalami penurunan','Lengan Y · Katod (+)')}${card(r,'AGEN PENURUNAN',halfOx(r),'Mengalami pengoksidaan','Lengan X · Anod (−)')}</div>`;
+}
+
+/* ================= BAHAGIAN 2: RADAS (SVG) ================= */
+const sv=$('#sv');
+const XE=330,YE=670,TOP=170,SOL=250,ACID=420;
+const WIRE=y=>[[XE,128],[XE,104],[468,104],[468,88],[532,88],[532,104],[YE,104],[YE,128]];
+const UPATH=`M${XE},${TOP} V470 A170,170 0 0 0 ${YE},470 V${TOP}`;
+function rgba(c){return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${c[3]})`}
+const lerpC=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+function buildScene(){
+ sv.innerHTML=`
+ <defs>
+  <mask id="mIn" maskUnits="userSpaceOnUse"><path d="${UPATH}" stroke="#fff" stroke-width="106" fill="none"/></mask>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+  <marker id="ahE" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b38f00"/></marker>
+  <radialGradient id="gE"><stop offset="0" stop-color="#fff6a8"/><stop offset=".6" stop-color="#f5c400"/><stop offset="1" stop-color="#c79a00"/></radialGradient>
+ </defs>
+ <rect width="1000" height="730" fill="#fff"/>
+ <!-- kaki retort -->
+ <g data-comp="retort">
+  <rect x="18" y="704" width="210" height="16" rx="4" fill="#5a6475"/>
+  <rect x="64" y="200" width="10" height="506" rx="3" fill="#8a94a6"/>
+  <rect x="58" y="430" width="22" height="22" rx="4" fill="#5a6475"/>
+  <rect x="78" y="436" width="186" height="9" rx="3" fill="#8a94a6"/>
+  <rect x="258" y="420" width="10" height="42" rx="3" fill="#5a6475"/>
+  <text x="70" y="190" font-size="13" fill="#4f5873" text-anchor="middle" font-family="Lexend,system-ui">Kaki retort</text>
+  <text x="170" y="474" font-size="13" fill="#4f5873" text-anchor="middle" font-family="Lexend,system-ui">Pengapit</text>
+ </g>
+ <!-- tiub-U kaca -->
+ <g data-comp="tiub" pointer-events="stroke">
+  <path d="${UPATH}" stroke="#55657d" stroke-width="122" fill="none"/>
+  <path d="${UPATH}" stroke="#f1f7fd" stroke-width="116" fill="none"/>
+ </g>
+ <!-- larutan -->
+ <g mask="url(#mIn)">
+  <rect id="lAcid" data-comp="asid" x="200" y="${ACID}" width="600" height="320" fill="${rgba([205,225,248,.55])}"/>
+  <rect id="lX" data-comp="pen" x="250" y="${SOL}" width="160" height="${ACID-SOL}" fill="${rgba(CL)}"/>
+  <rect id="lY" data-comp="oks" x="590" y="${SOL}" width="160" height="${ACID-SOL}" fill="${rgba(CL)}"/>
+  <line x1="250" x2="410" y1="${SOL}" y2="${SOL}" stroke="#7d93ad" stroke-width="2"/>
+  <line x1="590" x2="750" y1="${SOL}" y2="${SOL}" stroke="#7d93ad" stroke-width="2"/>
+  <line x1="250" x2="750" y1="${ACID}" y2="${ACID}" stroke="#a9b9cc" stroke-width="1.5" stroke-dasharray="6 5"/>
+ </g>
+ <!-- anak panah ion -->
+ <g id="ionArrows" pointer-events="none" opacity="0">
+  <path d="M${YE-35},470 A135,135 0 0 1 ${XE+35},470" transform="translate(0,0)" fill="none" stroke="#1f5fbf" stroke-width="4" stroke-dasharray="10 6" marker-end="url(#ah)"/>
+  <path d="M${XE-35},470 A205,205 0 0 0 ${YE+35},470" fill="none" stroke="#e53935" stroke-width="4" stroke-dasharray="10 6" marker-end="url(#ah)"/>
+  <text x="500" y="500" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5fbf" font-family="Lexend,system-ui">← SO₄²⁻ ke X</text>
+  <text x="500" y="524" text-anchor="middle" font-size="15" font-weight="700" fill="#e53935" font-family="Lexend,system-ui">H⁺ ke Y →</text>
+ </g>
+ <g id="pMig" pointer-events="none"></g>
+ <g id="pSol" pointer-events="none"></g>
+ <!-- elektrod -->
+ <g data-comp="elektrod">
+  <rect id="elX" x="${XE-8}" y="122" width="16" height="280" rx="3" fill="#2f3542"/>
+  <rect id="elY" x="${YE-8}" y="122" width="16" height="280" rx="3" fill="#2f3542"/>
+ </g>
+ <!-- dawai -->
+ <g data-comp="dawai">
+  <path d="M${XE},124 V104 H468 V96" fill="none" stroke="#c0392b" stroke-width="10" stroke-opacity=".0001"/>
+  <path d="M${YE},124 V104 H532 V96" fill="none" stroke="#1f3a93" stroke-width="10" stroke-opacity=".0001"/>
+  <path d="M${XE},124 V104 H468 V96" fill="none" stroke="#b5651d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M${YE},124 V104 H532 V96" fill="none" stroke="#b5651d" stroke-width="4" stroke-linejoin="round"/>
+ </g>
+ <g id="eArrows" opacity="0" pointer-events="none">
+  <path d="M370,104 H430" stroke="#b38f00" stroke-width="3" marker-end="url(#ahE)"/>
+  <path d="M570,104 H630" stroke="#b38f00" stroke-width="3" marker-end="url(#ahE)"/>
+  <text x="400" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6d00" font-family="Lexend,system-ui">e⁻</text>
+  <text x="600" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6d00" font-family="Lexend,system-ui">e⁻</text>
+ </g>
+ <!-- klip buaya -->
+ <g data-comp="klip">
+  <path d="M${XE-12},118 L${XE+12},118 L${XE+9},140 L${XE-9},140 Z" fill="#d43b2f"/><path d="M${XE-12},130 h24" stroke="#7a1d16" stroke-width="2"/>
+  <path d="M${YE-12},118 L${YE+12},118 L${YE+9},140 L${YE-9},140 Z" fill="#1f1f1f"/><path d="M${YE-12},130 h24" stroke="#555" stroke-width="2"/>
+ </g>
+ <!-- galvanometer -->
+ <g data-comp="galv">
+  <rect x="440" y="8" width="120" height="90" rx="12" fill="#0b1f3a"/>
+  <path d="M452,84 A48,48 0 0 1 548,84" fill="#fdfcf7" stroke="#c9cfdb"/>
+  <g stroke="#0b1f3a" stroke-width="1.5">${[-40,-20,0,20,40].map(a=>{const r=a*Math.PI/180;return `<line x1="${500+40*Math.sin(r)}" y1="${84-40*Math.cos(r)}" x2="${500+46*Math.sin(r)}" y2="${84-46*Math.cos(r)}"/>`}).join('')}</g>
+  <text x="500" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#0b1f3a" font-family="Lexend,system-ui">G</text>
+  <line id="needle" x1="500" y1="84" x2="500" y2="44" stroke="#d62828" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="500" cy="84" r="4" fill="#0b1f3a"/>
+  <rect x="463" y="96" width="10" height="10" fill="#c9a227"/><rect x="527" y="96" width="10" height="10" fill="#c9a227"/>
+ </g>
+ <g id="pE" pointer-events="none"></g>
+ <!-- label -->
+ <g font-family="Lexend,system-ui" pointer-events="none">
+  <text x="${XE}" y="${TOP-6}" text-anchor="middle" font-size="0">.</text>
+  <g id="lblX"></g><g id="lblY"></g>
+  <text x="500" y="446" text-anchor="middle" font-size="14" font-weight="700" fill="#33476b">Asid sulfurik cair, H₂SO₄</text>
+  <text x="500" y="464" text-anchor="middle" font-size="12" fill="#4f5873">(titian elektrolit)</text>
+ </g>
+ <g id="hX" font-family="Cambria Math,STIX Two Math,Lexend,serif" pointer-events="none"></g>
+ <g id="hY" font-family="Cambria Math,STIX Two Math,Lexend,serif" pointer-events="none"></g>
+ `;
+ sv.addEventListener('click',onSceneClick);
+}
+function sceneLabels(){
+ const {o,r}=cur, F='Lexend,system-ui';
+ const elName=r.metal?'Elektrod zink X':'Elektrod karbon X';
+ $('#lblX').innerHTML=`<text x="262" y="158" text-anchor="end" font-size="15" font-weight="700" fill="#0b1f3a" font-family="${F}">${elName}</text>
+  <text x="262" y="176" text-anchor="end" font-size="14" font-weight="700" fill="#b42318" font-family="${F}">Anod · terminal negatif (−)</text>
+  <text x="262" y="300" text-anchor="end" font-size="14" font-weight="700" fill="#0b1f3a" font-family="${F}">Lengan X</text>
+  ${wrapTxt(r.metal?r.sol:r.sol+', '+r.f,262,318,'end',22)}
+  <text x="262" y="356" text-anchor="end" font-size="13" fill="#0a7f7a" font-weight="700" font-family="${F}">${r.metal?'Zn: agen penurunan':'Agen penurunan'}</text>`;
+ $('#lblY').innerHTML=`<text x="738" y="158" font-size="15" font-weight="700" fill="#0b1f3a" font-family="${F}">Elektrod karbon Y</text>
+  <text x="738" y="176" font-size="14" font-weight="700" fill="#1f5fbf" font-family="${F}">Katod · terminal positif (+)</text>
+  <text x="738" y="300" font-size="14" font-weight="700" fill="#0b1f3a" font-family="${F}">Lengan Y</text>
+  ${wrapTxt(o.sol+', '+o.f,738,318,'start',22)}
+  <text x="738" y="354" font-size="13" fill="#6d4fc2" font-weight="700" font-family="${F}">Agen pengoksidaan</text>`;
+ const box=(g,x,anchor,title,eq,col)=>{const w=Math.max(220,eq.length*8.6+24);const x0=anchor==='start'?x:x-w;
+  $(g).innerHTML=`<rect x="${x0}" y="14" width="${w}" height="64" rx="10" fill="#fff" stroke="${col}" stroke-width="2"/><text x="${x0+12}" y="36" font-size="13" font-weight="700" fill="${col}" font-family="${F}">${title}</text><text x="${x0+12}" y="64" font-size="17" font-weight="700" fill="#0b1f3a">${eq}</text>`};
+ box('#hX',430,'end','PENGOKSIDAAN di X',halfOx(r),'#b42318');
+ box('#hY',570,'start','PENURUNAN di Y',halfRed(o),'#1f5fbf');
+ $('#elX').setAttribute('fill',r.metal?'#9aabbf':'#2f3542');
+}
+function wrapTxt(t,x,y,anchor,max){const w=t.split(' ');const L=[];let s='';w.forEach(x=>{if((s+' '+x).trim().length>max){L.push(s.trim());s=x}else s+=' '+x});if(s.trim())L.push(s.trim());
+ return L.slice(0,2).map((l,i)=>`<text x="${x}" y="${y+i*17}" text-anchor="${anchor}" font-size="13" fill="#33476b" font-family="Lexend,system-ui">${esc(l)}</text>`).join('')}
+
+/* ================= ENJIN ANIMASI ================= */
+const S={state:'idle',speed:1,lvl:2,view:'both',warna:true,eq:true,parts:[],queue:[],eRel:0,eAcc:0,reserved:0,timerA:0,anodeBusy:0,cathBusy:0,needle:0,last:0,narrT:0,zpar:[]};
+const SPEEDS=[.25,.5,1,1.6,2.5];
+const ZX={x0:284,x1:376,ex:XE},ZY={x0:624,x1:716,ex:YE};const ZY0=264,ZY1=410;
+function mk(layer,label,x,y,o={}){
+ const g=document.createElementNS(NS,'g');let r=0;
+ if(o.e){g.innerHTML=`<circle r="7" fill="url(#gE)" stroke="#8a6d00" stroke-width="1.2"/><text y="3" text-anchor="middle" font-size="8" font-weight="700" fill="#3a2e00" font-family="Lexend,system-ui">e⁻</text>`;r=7}
+ else if(o.pill){const w=12+label.length*7;g.innerHTML=`<rect x="${-w/2}" y="-9" width="${w}" height="18" rx="9" fill="${SP[o.base][0]}"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Lexend,system-ui">${label}</text>`;r=w/2}
+ else{const s=SP[label]||['#888',12];r=s[1]*(o.spec?.8:1);const fs=label.length>4?8.5:label.length>2?9.5:10.5;
+  g.innerHTML=`<circle r="${r}" fill="${s[0]}" stroke="#fff" stroke-width="1.5"/><text y="${fs/3+.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff" font-family="Lexend,system-ui">${label}</text>`}
+ layer.appendChild(g);
+ const p={g,label,x,y,r,op:o.fadeIn?0:1,top:o.spec?.5:1,vx:rand(-8,8),vy:rand(-8,8),idle:true,side:o.side,kind:o.e?'e':o.pill?'pill':o.spec?'spec':'sp',born:S.t||0,...o};
+ S.parts.push(p);place(p);return p;
+}
+function place(p){p.g.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`);p.g.setAttribute('opacity',(p.op*(p.hide?0:1)).toFixed(2))}
+function kill(p){p.dead=true;p.g.remove()}
+function tw(p,tx,ty,d,cb){p.idle=false;p.tw={fx:p.x,fy:p.y,tx,ty,t:0,d,cb}}
+function zone(side){return side==='X'?ZX:ZY}
+function randIn(side){const z=zone(side);let x;do{x=rand(z.x0,z.x1)}while(Math.abs(x-z.ex)<20);return [x,rand(ZY0,ZY1)]}
+
+function resetSim(){
+ S.parts.forEach(p=>p.g.remove());S.parts=[];S.queue=[];S.eRel=S.eAcc=S.reserved=0;S.anodeBusy=S.cathBusy=0;S.timerA=0;S.t=0;S.needle=0;S.state='idle';
+ $('#pSol').innerHTML='';$('#pE').innerHTML='';$('#pMig').innerHTML='';
+ sceneLabels();
+ const {o,r}=cur;
+ if(!r.metal) for(let i=0;i<10;i++){const [x,y]=randIn('X');mk($('#pSol'),r.sp,x,y,{side:'X',role:'R'})}
+ r.spec.forEach(s=>{for(let i=0;i<3;i++){const [x,y]=randIn('X');mk($('#pSol'),s,x,y,{side:'X',spec:true,op:.5})}});
+ for(let i=0;i<6;i++){const [x,y]=randIn('Y');mk($('#pSol'),o.sp,x,y,{side:'Y',role:'R'})}
+ o.spec.forEach(s=>{for(let i=0;i<3;i++){const [x,y]=randIn('Y');mk($('#pSol'),s,x,y,{side:'Y',spec:true})}});
+ if(o.asid) for(let i=0;i<4;i++){const [x,y]=randIn('Y');mk($('#pSol'),'H⁺',x,y,{side:'Y',spec:true,amb:true})}
+ for(let i=0;i<7;i++){mk($('#pMig'),'SO₄²⁻',0,0,{mig:-1,s:Math.random(),off:rand(-38,38)});mk($('#pMig'),'H⁺',0,0,{mig:1,s:Math.random(),off:rand(-38,38)})}
+ S.parts.filter(p=>p.mig).forEach(migPos);
+ S.parts.forEach(p=>{if(p.kind==='spec')p.op=.5;place(p)});
+ if(r.metal)$('#elX').setAttribute('width',16),$('#elX').setAttribute('x',XE-8);
+ paint();updUI();narr('SEDIA','Tekan MULA TINDAK BALAS. Pemerhatian bermula pada elektrod X.');
+ zReset();
+}
+const UL1=50,UA=Math.PI*170,UT=UL1*2+UA;
+function migPos(p){const d=p.s*UT;let x,y;
+ if(d<UL1){x=XE+p.off;y=ACID+d}
+ else if(d<UL1+UA){const f=Math.PI-(d-UL1)/170;x=500+(170+p.off)*Math.cos(f);y=470+(170+p.off)*Math.sin(f)}
+ else{x=YE+p.off;y=470-(d-UL1-UA)}
+ p.x=x;p.y=y;
+ const edge=Math.min(p.s,1-p.s);p.op=Math.min(1,edge*8);
+}
+function expand(list){const out=[];list.forEach(([k,s])=>{if(PILL(s))out.push({label:term(k,s),pill:true,base:s});else for(let i=0;i<k;i++)out.push({label:s})});return out}
+function anodeEvent(){
+ const r=cur.r,y=rand(282,392),sd=Math.random()<.5?-1:1,sx=XE+sd*22;
+ S.anodeBusy++;
+ if(r.metal){
+  narr('ELEKTROD X · PENGOKSIDAAN','Atom zink, Zn pada permukaan elektrod membebaskan 2 elektron dan menjadi ion zink, Zn²⁺.');
+  const p=mk($('#pSol'),'Zn²⁺',XE+sd*10,y,{side:'X',fadeIn:true,prod:true});
+  tw(p,XE+sd*42,y+rand(-10,10),1.2/1,()=>{p.idle=true});
+  release(2,XE,y);S.anodeBusy--;return;
+ }
+ const vis=expand(r.R);const ps=[];
+ vis.forEach((v,i)=>{let p;
+  if(v.pill){p=mk($('#pSol'),v.label,sx+sd*24,y+18,{side:'X',pill:true,base:v.base,fadeIn:true})}
+  else{const c=S.parts.filter(q=>q.idle&&!q.dead&&q.side==='X'&&q.role==='R'&&q.label===v.label&&!q.taken).sort((a,b)=>Math.hypot(a.x-sx,a.y-y)-Math.hypot(b.x-sx,b.y-y))[0];
+   if(c){p=c}else{const [x]=randIn('X');p=mk($('#pSol'),v.label,x,ZY0,{side:'X',role:'R',fadeIn:true})}}
+  p.taken=true;ps.push(p)});
+ narr('ELEKTROD X · LANGKAH 1',`${r.ionN} bergerak menghampiri elektrod X.`);
+ let n=ps.length;
+ ps.forEach((p,i)=>tw(p,sx+(i-(ps.length-1)/2)*0*1,y+(i-(ps.length-1)/2)*(p.pill?0:20),1.6,()=>{if(--n===0)arrive()}));
+ function arrive(){
+  narr('ELEKTROD X · LANGKAH 2',`${r.ionN} membebaskan ${r.n} elektron kepada elektrod X. ${halfOx(r)}`);
+  release(r.n,XE,y,sx);
+  ps.forEach(p=>{p.fade=true});
+  setTimeout(()=>{},0);
+  expand(r.P).forEach((v,i)=>{const p=mk($('#pSol'),v.label,sx,y+i*14,{side:'X',pill:!!v.pill,base:v.base,fadeIn:true,prod:true});
+   const [tx,ty]=randIn('X');tw(p,tx,ty,2.2,()=>{p.idle=true;if(p.pill)p.fade=true})});
+  S.anodeBusy--;
+ }
+}
+function release(n,x,y,sx){
+ for(let i=0;i<n;i++){
+  const p=mk($('#pE'),'e',sx??x,y,{e:true});
+  p.path=[[x,y-i*9],[x,128],...WIRE().slice(1),[YE,240]];p.seg=0;p.delay=i*.28;p.idle=false;p.inWire=true;
+  S.eRel++;
+ }
+ S.narrWire=1;
+}
+function cathodeTry(){
+ const o=cur.o,inTransit=S.parts.filter(p=>p.kind==='e'&&p.inWire&&!p.dead).length,avail=S.queue.length+inTransit-S.reserved;
+ if(avail<o.n||S.cathBusy>=2)return;
+ const c=S.parts.filter(q=>q.idle&&!q.dead&&q.side==='Y'&&q.role==='R'&&!q.taken).sort((a,b)=>Math.abs(a.x-YE)-Math.abs(b.x-YE))[0];
+ const y=rand(282,392),sd=Math.random()<.5?-1:1,sx=YE+sd*24;
+ let p=c;if(!p){const [x]=randIn('Y');p=mk($('#pSol'),o.sp,x,ZY0,{side:'Y',role:'R',fadeIn:true})}
+ p.taken=true;S.reserved+=o.n;S.cathBusy++;
+ const ps=[p];
+ expand(o.R).filter(v=>v.pill).forEach(v=>{const q=mk($('#pSol'),v.label,sx+sd*30,y+24,{side:'Y',pill:true,base:v.base,fadeIn:true});q.taken=true;ps.push(q)});
+ narr('ELEKTROD Y · LANGKAH 3',`${o.ionN}${o.asid?' dan ion hidrogen, H⁺':''} bergerak menghampiri elektrod Y.`);
+ let n=ps.length;
+ ps.forEach((q,i)=>tw(q,sx+(i?sd*6:0),y+(i?20:0),1.8,()=>{if(--n===0){p.waitE={sx,y,sd,ps}}}));
+}
+function cathodeReact(p){
+ const o=cur.o,{sx,y,ps}=p.waitE;p.waitE=null;
+ const es=S.queue.splice(0,o.n);layoutQueue();
+ narr('ELEKTROD Y · LANGKAH 4',`${o.ionN} menerima ${o.n} elektron daripada elektrod Y. ${halfRed(o)}`);
+ let n=es.length;
+ es.forEach((e,i)=>{e.delayT=i*.12;tw(e,sx,y,.5,()=>{kill(e);if(--n===0)done()})});
+ function done(){
+  S.eAcc+=o.n;S.reserved-=o.n;S.cathBusy--;
+  ps.forEach(q=>q.fade=true);
+  expand(o.P).forEach((v,i)=>{const q=mk($('#pSol'),v.label,sx,y+i*14,{side:'Y',pill:!!v.pill,base:v.base,fadeIn:true,prod:true});
+   const [tx,ty]=randIn('Y');tw(q,tx,ty,2.2,()=>{q.idle=true;if(q.pill)q.fade=true})});
+  narr('ELEKTROD Y · PENURUNAN',`${o.ionN} diturunkan kepada ${o.prodN}.`);
+ }
+}
+function layoutQueue(){S.queue.forEach((e,i)=>{tw(e,YE,250+i*15,.35,()=>{})})}
+function step(dt){
+ S.t+=dt;
+ const sp=dt;
+ // tween & idle
+ for(const p of S.parts){if(p.dead)continue;
+  if(p.fadeIn&&p.op<p.top){p.op=Math.min(p.top,p.op+sp*2)}
+  if(p.fade){p.op-=sp*1.2;if(p.op<=0){kill(p);continue}}
+  if(p.mig){p.s+=p.mig*sp*28/UT;if(p.s<0)p.s+=1;if(p.s>1)p.s-=1;migPos(p);place(p);continue}
+  if(p.kind==='e'&&p.path){ if(p.delay>0){p.delay-=sp;place(p);continue}
+   const [tx,ty]=p.path[p.seg+1];const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),v=150*sp;
+   if(d<=v){p.x=tx;p.y=ty;p.seg++;if(p.seg>=p.path.length-1){p.path=null;p.inWire=false;S.queue.push(p);layoutQueue()}}
+   else{p.x+=dx/d*v;p.y+=dy/d*v}
+   p.hide=(p.y<96&&p.x>460&&p.x<540);place(p);continue}
+  if(p.tw){if(p.delayT>0){p.delayT-=sp;continue}const T=p.tw;T.t+=sp;const k=Math.min(1,T.t/T.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+   p.x=T.fx+(T.tx-T.fx)*e;p.y=T.fy+(T.ty-T.fy)*e;if(k>=1){p.tw=null;T.cb&&T.cb()}place(p);continue}
+  if(p.waitE){if(S.queue.length>=cur.o.n)cathodeReact(p);place(p);continue}
+  if(p.idle&&p.side&&p.kind!=='e'){const z=zone(p.side);
+   p.vx+=rand(-30,30)*sp;p.vy+=rand(-30,30)*sp;p.vx*=.98;p.vy*=.98;const m=Math.hypot(p.vx,p.vy);if(m>14){p.vx*=14/m;p.vy*=14/m}
+   p.x+=p.vx*sp;p.y+=p.vy*sp;
+   if(p.x<z.x0){p.x=z.x0;p.vx=Math.abs(p.vx)}if(p.x>z.x1){p.x=z.x1;p.vx=-Math.abs(p.vx)}
+   if(p.y<ZY0){p.y=ZY0;p.vy=Math.abs(p.vy)}if(p.y>ZY1){p.y=ZY1;p.vy=-Math.abs(p.vy)}
+   if(Math.abs(p.x-z.ex)<20){p.x=z.ex+(p.x<z.ex?-20:20);p.vx*=-1}
+   place(p)}
+ }
+ S.parts=S.parts.filter(p=>!p.dead);
+ // pencetus
+ S.timerA-=sp;
+ const inWire=S.eRel-S.eAcc;
+ if(S.timerA<=0&&inWire<14&&S.anodeBusy<2){anodeEvent();S.timerA=2.4}
+ cathodeTry();
+ // isi semula bahan
+ const r=cur.r,o=cur.o;
+ if(!r.metal&&S.parts.filter(p=>p.side==='X'&&p.role==='R'&&!p.taken).length<6){const [x]=randIn('X');mk($('#pSol'),r.sp,x,rand(ZY0,ZY0+40),{side:'X',role:'R',fadeIn:true})}
+ if(S.parts.filter(p=>p.side==='Y'&&p.role==='R'&&!p.taken).length<4){const [x]=randIn('Y');mk($('#pSol'),o.sp,x,rand(ZY0,ZY0+40),{side:'Y',role:'R',fadeIn:true})}
+ ['X','Y'].forEach(sd=>{const pr=S.parts.filter(p=>p.side===sd&&p.prod&&!p.pill&&!p.fade);if(pr.length>9)pr[0].fade=true});
+ if(S.narrWire&&S.eRel>0){S.narrWire=0;setTimeout(()=>{if(S.state==='run')narr('LITAR LUAR','Elektron bergerak dari elektrod X melalui dawai penyambung dan galvanometer ke elektrod Y. Elektron tidak melalui larutan.')},1200/S.speed)}
+}
+function paint(){
+ const {o,r}=cur,pX=Math.min(1,S.eRel/30),pY=Math.min(1,S.eAcc/30),w=S.warna;
+ $('#lX').setAttribute('fill',rgba(w?lerpC(r.c0,r.c1,pX):r.c0));
+ $('#lY').setAttribute('fill',rgba(w?lerpC(o.c0,o.c1,pY):o.c0));
+ if(r.metal){const wd=16-6*pX;$('#elX').setAttribute('width',wd);$('#elX').setAttribute('x',XE-wd/2)}
+}
+function updUI(){
+ $('#cRel').textContent=S.eRel;$('#cAcc').textContent=S.eAcc;$('#cWire').textContent=S.eRel-S.eAcc;
+ const st=S.state,ok=check(cur.o,cur.r).ok;
+ $('#bStart').disabled=!ok||st!=='idle';$('#bPause').disabled=st!=='run';$('#bResume').disabled=st!=='pause';
+ $('#bSlow').disabled=S.lvl===0;$('#bFast').disabled=S.lvl===SPEEDS.length-1;
+ $('#spd').textContent='Kelajuan: '+String(S.speed).replace('.',',')+'×';
+ $('#eArrows').setAttribute('opacity',st==='run'&&S.view!=='ion'?1:st==='pause'&&S.view!=='ion'?.6:0);
+ $('#ionArrows').setAttribute('opacity',st!=='idle'&&S.view!=='e'?1:0);
+ $('#pE').style.display=S.view==='ion'?'none':'';
+ $('#pMig').style.display=S.view==='e'?'none':'';
+ $('#hX').style.display=$('#hY').style.display=S.eq?'':'none';
+ $('#gStat').innerHTML=st==='run'?'<b>Jarum:</b> terpesong. Arus mengalir. Elektron mengalir dari X ke Y.':st==='pause'?'<b>Jarum:</b> berhenti (simulasi dijeda).':'<b>Jarum:</b> tidak terpesong (kedudukan sifar).';
+ $('#zStat').textContent=st==='run'?'Sedang bergerak':'Dijeda';
+}
+let nT=0;function narr(s,t){$('#nStp').textContent=s;$('#nTxt').textContent=t}
+function loop(ts){
+ const dt=Math.min(.05,(ts-(S.last||ts))/1000);S.last=ts;
+ if(S.state==='run'){step(dt*S.speed);paint();updUI();zStep(dt*S.speed)}
+ // jarum
+ const Ec=check(cur.o,cur.r).Ec||0,target=S.state==='run'?Math.min(38,12+Ec*16)+Math.sin(ts/260)*1.2:S.state==='pause'?S.needle:0;
+ if(S.state!=='pause')S.needle+=(target-S.needle)*Math.min(1,dt*3);
+ const a=S.needle*Math.PI/180;$('#needle').setAttribute('x2',500+40*Math.sin(a));$('#needle').setAttribute('y2',84-40*Math.cos(a));
+ requestAnimationFrame(loop);
+}
+$('#bStart').onclick=()=>{if(!check(cur.o,cur.r).ok)return;S.state='run';S.timerA=0;updUI()};
+$('#bPause').onclick=()=>{S.state='pause';narr('DIJEDA','Simulasi dijeda. Jarum galvanometer berhenti. Tekan SAMBUNG untuk teruskan.');updUI()};
+$('#bResume').onclick=()=>{S.state='run';narr('DISAMBUNG','Tindak balas diteruskan.');updUI()};
+$('#bReset').onclick=()=>resetSim();
+const setSpd=d=>{S.lvl=Math.max(0,Math.min(SPEEDS.length-1,S.lvl+d));S.speed=SPEEDS[S.lvl];updUI()};
+$('#bSlow').onclick=()=>setSpd(-1);$('#bFast').onclick=()=>setSpd(1);
+$$('input[name=view]').forEach(i=>i.onchange=()=>{S.view=i.value;updUI()});
+$('#oWarna').onchange=e=>{S.warna=e.target.checked;paint()};
+$('#oEq').onchange=e=>{S.eq=e.target.checked;updUI()};
+
+/* ================= KENALI KOMPONEN ================= */
+const KOMP={
+ elektrod:()=>['Elektrod karbon',cur.r.metal?'Elektrod X ialah kepingan zink. Zink sendiri ialah agen penurunan. Elektrod Y ialah karbon.':'Konduktor lengai.','Membolehkan pemindahan elektron antara bahan dalam larutan dengan litar luar. Karbon tidak bertindak balas.'],
+ dawai:()=>['Dawai penyambung','Laluan elektron.','Membawa elektron dari elektrod X ke elektrod Y di luar larutan.'],
+ galv:()=>['Galvanometer','Mengesan aliran arus elektrik.','Jarum terpesong apabila elektron mengalir dalam litar luar.'],
+ tiub:()=>['Tiub-U','Menempatkan medium elektrolit.','Menghubungkan kedua-dua bahagian larutan supaya ion boleh bergerak.'],
+ asid:()=>['Asid sulfurik cair, H₂SO₄','Titian elektrolit.','Membekalkan ion untuk mengekalkan keseimbangan cas. Membekalkan keadaan berasid bagi tindak balas yang memerlukannya.'],
+ oks:()=>['Larutan agen pengoksidaan',`${cur.o.sol}, ${cur.o.f}.`,'Menerima elektron daripada elektrod Y. Bahan ini mengalami penurunan.'],
+ pen:()=>['Larutan agen penurunan',`${cur.r.sol}${cur.r.metal?'':', '+cur.r.f}.`,cur.r.metal?'Zink pada elektrod X membebaskan elektron. Zink mengalami pengoksidaan.':'Membebaskan elektron kepada elektrod X. Bahan ini mengalami pengoksidaan.'],
+ klip:()=>['Klip buaya','Penyambung.','Mengapit elektrod pada dawai supaya sambungan litar kukuh.'],
+ retort:()=>['Kaki retort dan pengapit','Penyokong.','Memegang tiub-U supaya tegak dan stabil.']
+};
+const KORD=['elektrod','dawai','galv','tiub','asid','oks','pen','klip','retort'];
+let kenali=false;
+$('#bKenali').onclick=()=>{kenali=!kenali;$('#bKenali').setAttribute('aria-pressed',kenali);$('#scene').classList.toggle('kenali',kenali);$('#kinfo').classList.toggle('on',kenali);
+ if(kenali){$('#kH').textContent='Kenali Komponen Sel';$('#kF').textContent='Klik komponen pada rajah, atau pilih butang di bawah.';$('#kD').textContent='';
+  $('#kbtns').innerHTML=KORD.map(k=>`<button data-k="${k}">${KOMP[k]()[0]}</button>`).join('')}
+ else $$('#sv .hl').forEach(e=>e.classList.remove('hl'))};
+$('#kbtns').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)showK(b.dataset.k)};
+function onSceneClick(e){if(!kenali)return;const c=e.target.closest('[data-comp]');if(c)showK(c.dataset.comp)}
+function showK(k){const [h,f,d]=KOMP[k]();$('#kH').textContent=h;$('#kF').innerHTML='<b>Fungsi:</b> '+esc(f);$('#kD').textContent=d;
+ $$('#sv .hl').forEach(e=>e.classList.remove('hl'));$$(`#sv [data-comp="${k}"]`).forEach(e=>e.classList.add('hl'))}
+
+/* ================= PENERANGAN ================= */
+const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
+function drawExpl(){
+ const {o,r}=cur,c=check(o,r);
+ if(!c.ok){$('#exX').innerHTML=$('#exY').innerHTML='<p>Pilih pasangan yang sah untuk melihat penerangan.</p>';$('#obsBox').innerHTML='<div class="ttl">PEMERHATIAN</div><p>Tiada.</p>';return}
+ $('#exX').innerHTML=`<p class="eqn">${halfOx(r)}</p><p>Pengoksidaan berlaku pada elektrod X. ${r.ionN} kehilangan elektron untuk membentuk ${r.prodN}. Oleh itu, ${lc(r.nama)} bertindak sebagai agen penurunan.</p>`;
+ $('#exY').innerHTML=`<p class="eqn">${halfRed(o)}</p><p>Penurunan berlaku pada elektrod Y. ${o.ionN} menerima elektron untuk membentuk ${o.prodN}. Oleh itu, ${lc(o.nama)} bertindak sebagai agen pengoksidaan.</p>`;
+ const ob=(x,w0,w1,side)=>x.metal?'Kepingan zink semakin menipis. Larutan kekal tidak berwarna.':w0===w1?`Larutan kekal ${w0}.`:`Larutan ${w0} bertukar ${w1}.`;
+ $('#obsBox').innerHTML=`<div class="ttl">PEMERHATIAN</div><p><b>Lengan X:</b> ${ob(r,r.w0,r.w1)}</p>${r.uji?`<p style="color:var(--mut)">${r.uji}</p>`:''}<p><b>Lengan Y:</b> ${ob(o,o.w0,o.w1)}</p><p><b>Galvanometer:</b> jarum terpesong.</p>`;
+ $('#whySO4').textContent=`Di X, ${r.metal?'ion Zn²⁺ terhasil':r.id==='so2'?'ion H⁺ terhasil':r.id==='feso4'?'Fe²⁺ bertukar Fe³⁺':'ion '+r.sp+' digunakan'}. Larutan di X mendapat lebihan cas positif. Ion sulfat, SO₄²⁻ bergerak ke X untuk mengimbangi cas itu.`;
+ $('#whyH').textContent=o.asid?`Di Y, ion H⁺ digunakan dalam penurunan ${o.sp}. Ion hidrogen, H⁺ bergerak ke Y untuk membekalkan ion H⁺ dan mengimbangi cas.`:`Di Y, ${o.id==='fecl3'?'Fe³⁺ bertukar Fe²⁺':'ion '+o.P[0][1]+' terhasil'}. Larutan di Y mendapat lebihan cas negatif. Ion hidrogen, H⁺ bergerak ke Y untuk mengimbangi cas itu.`;
+}
+
+/* ================= ZOOM TITIAN ================= */
+const zv=$('#zv');let Z=[];
+function zReset(){
+ zv.innerHTML=`<rect x="0" y="0" width="640" height="300" fill="#fff"/>
+ <rect x="20" y="60" width="600" height="180" rx="20" fill="rgba(205,225,248,.6)" stroke="#55657d" stroke-width="4"/>
+ <text x="30" y="40" font-size="15" font-weight="700" fill="#b42318" font-family="Lexend,system-ui">← ke lengan X (anod −)</text>
+ <text x="610" y="40" font-size="15" font-weight="700" fill="#1f5fbf" text-anchor="end" font-family="Lexend,system-ui">ke lengan Y (katod +) →</text>
+ <path d="M440,80 H200" stroke="#1f5fbf" stroke-width="5" marker-end="url(#zah)"/><path d="M200,220 H440" stroke="#e53935" stroke-width="5" marker-end="url(#zah)"/>
+ <defs><marker id="zah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+ <text x="320" y="272" text-anchor="middle" font-size="14" fill="#4f5873" font-family="Lexend,system-ui">Tiada elektron dalam larutan. Hanya ion bergerak.</text>
+ <g id="zp"></g>`;
+ Z=[];const g=zv.querySelector('#zp');
+ for(let i=0;i<9;i++){Z.push(zMk(g,'SO₄²⁻',rand(40,600),rand(100,190),-1));Z.push(zMk(g,'H⁺',rand(40,600),rand(110,225),1))}
+ Z.forEach(zPl);
+}
+function zMk(g,l,x,y,d){const e=document.createElementNS(NS,'g');const s=SP[l],r=l==='H⁺'?12:20;
+ e.innerHTML=`<circle r="${r}" fill="${s[0]}" stroke="#fff" stroke-width="2"/><text y="${l==='H⁺'?4:5}" text-anchor="middle" font-size="${l==='H⁺'?11:12}" font-weight="700" fill="#fff" font-family="Lexend,system-ui">${l}</text>`;g.appendChild(e);return {e,x,y,d,ph:Math.random()*6}}
+function zPl(p){p.e.setAttribute('transform',`translate(${p.x.toFixed(1)},${(p.y+Math.sin(p.ph)*4).toFixed(1)})`)}
+function zStep(dt){Z.forEach(p=>{p.x+=p.d*45*dt;p.ph+=dt*3;if(p.x<40)p.x=600;if(p.x>600)p.x=40;zPl(p)})}
+
+/* ================= BAHAGIAN 8: PERSAMAAN ================= */
+let eqStep=0;
+function drawEq(){
+ const {o,r}=cur,c=check(o,r);
+ if(!c.ok){$('#eqLead').textContent='Pasangan semasa tidak sah. Pilih pasangan yang sah di Bahagian 1.';$('#eqSteps').innerHTML='';$('#eqNext').disabled=$('#eqAll').disabled=true;return}
+ $('#eqNext').disabled=$('#eqAll').disabled=false;
+ const ov=overall(o,r),same=ov.a===1&&ov.b===1;
+ $('#eqLead').textContent=`Pasangan: ${r.f} (agen penurunan) dan ${o.f} (agen pengoksidaan). Tekan Langkah seterusnya.`;
+ const dots=(n,lbl)=>`<div class="dots">${Array.from({length:n},(_,i)=>`<i style="animation-delay:${i*60}ms">e</i>`).join('')} <span>${lbl}</span></div>`;
+ const steps=[
+  ['LANGKAH 1 · PENGOKSIDAAN (ELEKTROD X)',`<p class="eqn">${halfOx(r)}</p>${dots(r.n,r.n+' elektron dibebaskan')}`],
+  ['LANGKAH 2 · PENURUNAN (ELEKTROD Y)',`<p class="eqn">${halfRed(o)}</p>${dots(o.n,o.n+' elektron diterima')}`],
+  ['LANGKAH 3 · SAMAKAN BILANGAN ELEKTRON',same?`<p>Bilangan elektron sudah sama (${o.n}e⁻). Tiada pendaraban diperlukan.</p>`:`<p>Gandaan sepunya terkecil bagi ${r.n} dan ${o.n} ialah ${ov.L}. Darab pengoksidaan dengan ${ov.b} dan penurunan dengan ${ov.a}.</p><p class="eqn">${halfOx(r,ov.b)}</p>${dots(ov.L,ov.L+' elektron dibebaskan')}<p class="eqn" style="margin-top:8px">${halfRed(o,ov.a)}</p>${dots(ov.L,ov.L+' elektron diterima')}`],
+  ['LANGKAH 4 · PERSAMAAN ION KESELURUHAN',`<p class="eqn" style="font-size:20px">${ov.eq}</p><p>Elektron dibebaskan = elektron diterima = ${ov.L}. Elektron dibatalkan.${r.id==='so2'?' Ion H⁺ dan molekul H₂O yang sama pada kedua-dua belah dipermudahkan.':''}</p>`]
+ ];
+ $('#eqSteps').innerHTML=steps.map(([h,b],i)=>`<div class="eqs${i===3?' final':''}${i<eqStep?' on':''}"><small>${h}</small>${b}</div>`).join('');
+ $('#eqNext').disabled=eqStep>=4;
+}
+$('#eqNext').onclick=()=>{eqStep=Math.min(4,eqStep+1);const el=$$('.eqs')[eqStep-1];el&&el.classList.add('on');$('#eqNext').disabled=eqStep>=4};
+$('#eqAll').onclick=()=>{eqStep=4;$$('.eqs').forEach(e=>e.classList.add('on'));$('#eqNext').disabled=true};
+$('#eqReset').onclick=()=>{eqStep=0;drawEq()};
+
+function pairChanged(){
+ drawLists();drawVerdict();const c=check(cur.o,cur.r);
+ $('#block').classList.toggle('on',!c.ok);$('#blockTxt').textContent=c.ok?'':c.why;
+ resetSim();drawExpl();eqStep=0;drawEq();
+ if(kenali)$('#kbtns').innerHTML=KORD.map(k=>`<button data-k="${k}">${KOMP[k]()[0]}</button>`).join('');
+}
+
+/* ================= KUIZ A: MIX AND MATCH ================= */
+const MM=[['Agen pengoksidaan','Menerima elektron.'],['Agen penurunan','Membebaskan elektron.'],['Anod','Tempat berlakunya pengoksidaan.'],['Katod','Tempat berlakunya penurunan.'],
+ ['Galvanometer','Mengesan aliran arus elektrik.'],['Dawai penyambung','Laluan elektron dalam litar luar.'],['Elektrod karbon','Konduktor lengai.'],['Titian elektrolit','Mengekalkan keseimbangan cas.'],
+ ['Pengoksidaan','Kehilangan elektron.'],['Penurunan','Penerimaan elektron.']];
+let mm={wrong:new Set(),done:new Set(),sel:null};
+function mmStart(){
+ mm={wrong:new Set(),done:new Set(),sel:null,miss:{}};
+ $('#mmSlots').innerHTML=shuffle(MM.map((x,i)=>i)).map(i=>`<div class="slot"><div class="a">${MM[i][0]}</div><div class="d" data-i="${i}">Letak jawapan di sini</div></div>`).join('');
+ $('#mmPool').innerHTML=shuffle(MM.map((x,i)=>i)).map(i=>`<span class="chip" data-i="${i}" tabindex="0" role="button">${MM[i][1]}</span>`).join('');
+ $('#mmFb').textContent='';$('#mmFb').className='fb';$('#mmFix').innerHTML='';mmScore();
+}
+function mmScore(){const s=[...mm.done].filter(i=>!mm.wrong.has(i)).length;$('#mmScore').textContent=`Markah: ${s} / 10`+(mm.done.size===10?' · Selesai!':` · Dipadankan: ${mm.done.size}/10`);
+ if(mm.done.size===10){const w=[...mm.wrong];$('#mmFix').innerHTML=w.length?`<b>Pembetulan (padanan salah pada cubaan pertama):</b><ul>${w.map(i=>`<li><b>${MM[i][0]}</b>: ${MM[i][1]}${mm.miss[i]?` <span style="color:var(--bad)">(anda pilih: ${esc(mm.miss[i])})</span>`:''}</li>`).join('')}</ul>`:'<b style="color:var(--ok)">Tahniah! Semua padanan betul pada cubaan pertama.</b>'}}
+function mmDrop(ci,slot){
+ const si=+slot.dataset.i;if(mm.done.has(si))return;
+ const fb=$('#mmFb'),chip=$(`#mmPool .chip[data-i="${ci}"]`);
+ if(ci===si){mm.done.add(si);slot.className='d ok';slot.textContent='✓ '+MM[si][1];chip&&chip.remove();fb.className='fb ok';fb.textContent=`Betul! ${MM[si][0]}: ${MM[si][1]}`}
+ else{if(!mm.wrong.has(si)){mm.wrong.add(si);mm.miss[si]=MM[ci][1]}slot.className='d bad';setTimeout(()=>{if(!mm.done.has(si))slot.className='d'},500);
+  fb.className='fb bad';fb.textContent=`Salah. "${MM[ci][1]}" bukan padanan untuk ${MM[si][0]}. Cuba lagi.`}
+ mm.sel=null;$$('.chip.sel').forEach(c=>c.classList.remove('sel'));mmScore();
+}
+(function(){
+ let drag=null;
+ $('#mmPool').addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c)return;e.preventDefault();
+  drag={c,x0:e.clientX,y0:e.clientY,g:null,id:e.pointerId}});
+ window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.g&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>6){drag.g=drag.c.cloneNode(true);drag.g.classList.add('ghost');document.body.appendChild(drag.g);drag.c.style.opacity=.35}
+  if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';$$('.slot .d.hov').forEach(d=>d.classList.remove('hov'));const t=document.elementFromPoint(e.clientX,e.clientY);const d=t&&t.closest('.slot .d');d&&!d.classList.contains('ok')&&d.classList.add('hov')}});
+ window.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const D=drag;drag=null;
+  if(D.g){D.g.remove();D.c.style.opacity='';$$('.slot .d.hov').forEach(d=>d.classList.remove('hov'));const t=document.elementFromPoint(e.clientX,e.clientY);const d=t&&t.closest('.slot .d');if(d)mmDrop(+D.c.dataset.i,d)}
+  else{ $$('.chip.sel').forEach(c=>c.classList.remove('sel'));if(mm.sel===D.c){mm.sel=null}else{mm.sel=D.c;D.c.classList.add('sel');$('#mmFb').className='fb';$('#mmFb').textContent='Jawapan dipilih. Ketik kotak di Kolum A.'}}});
+ $('#mmPool').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.chip')){e.preventDefault();const c=e.target;$$('.chip.sel').forEach(x=>x.classList.remove('sel'));mm.sel=c;c.classList.add('sel')}});
+ $('#mmSlots').addEventListener('click',e=>{const d=e.target.closest('.d');if(d&&mm.sel)mmDrop(+mm.sel.dataset.i,d)});
+})();
+$('#mmNew').onclick=mmStart;
+$('#tMM').onclick=()=>{$('#tMM').setAttribute('aria-pressed',true);$('#tDR').setAttribute('aria-pressed',false);$('#pMM').hidden=false;$('#pDR').hidden=true};
+$('#tDR').onclick=()=>{$('#tDR').setAttribute('aria-pressed',true);$('#tMM').setAttribute('aria-pressed',false);$('#pDR').hidden=false;$('#pMM').hidden=true;wsRender()};
+
+/* ================= KUIZ B: LUKIS SUSUNAN RADAS ================= */
+const ws=$('#ws');
+const BANK=[['tube','Tiub-U',1],['eX','Elektrod karbon X',1],['eY','Elektrod karbon Y',1],['galv','Galvanometer',1],['wire','Dawai penyambung',0],['ki','Larutan KI',1],['mno4','Larutan KMnO₄ berasid',1],['acid','Asid sulfurik',1],['clip','Klip buaya',2],['retort','Kaki retort',1],['anod','Label: Anod',1],['katod','Label: Katod',1]];
+const SOLC={ki:['#dfe8f5','KI'],mno4:['#9b3fb5','KMnO₄'],acid:['#cfe2f7','H₂SO₄']};
+let W={items:[],wires:[],arrows:[],tool:'move',pend:null,nid:1};
+const byT=t=>W.items.filter(i=>i.t===t);
+function wsPt(e){const p=ws.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(ws.getScreenCTM().inverse())}
+function tube(){return byT('tube')[0]}
+function tubeZone(x,y){const t=tube();if(!t)return null;const lx=x-t.x,ly=y-t.y;
+ if(ly>40&&Math.hypot(lx,ly-40)<150)return 'B';
+ if(Math.abs(lx+110)<45&&ly>-150&&ly<=40)return 'L';if(Math.abs(lx-110)<45&&ly>-150&&ly<=40)return 'R';return null}
+function snap(it){
+ const t=tube();it.slot=null;it.arm=null;it.on=null;it.held=false;
+ if(['ki','mno4','acid'].includes(it.t)&&t){const z=tubeZone(it.x,it.y);if(z){W.items.filter(o=>o!==it&&o.slot===z).forEach(o=>{o.slot=null;o.x=t.x+240;o.y=t.y-120+Math.random()*60});it.slot=z;it.x=t.x+(z==='L'?-110:z==='R'?110:0);it.y=t.y+(z==='B'?110:-10)}}
+ if((it.t==='eX'||it.t==='eY')&&t){const z=tubeZone(it.x,it.y);if(z==='L'||z==='R'){it.arm=z;it.x=t.x+(z==='L'?-110:110);it.y=t.y+20}}
+ if(it.t==='clip'){const e=[...byT('eX'),...byT('eY')].find(e=>Math.hypot(e.x-it.x,e.y-185-it.y)<50);if(e&&!W.items.some(o=>o!==it&&o.t==='clip'&&o.on===e.id)){it.on=e.id;it.x=e.x;it.y=e.y-178}}
+ if(it.t==='anod'||it.t==='katod'){const e=[...byT('eX'),...byT('eY')].map(e=>[e,Math.hypot(e.x-it.x,(e.y-90)-it.y)]).filter(a=>a[1]<110).sort((a,b)=>a[1]-b[1])[0];if(e){it.on=e[0].id;it.x=e[0].x+(e[0].x<(t?t.x:450)?-62:62);it.y=e[0].y-120}}
+ if(it.t==='retort'&&t){[[-1,'L'],[1,'R']].forEach(([s,a])=>{const jx=t.x+s*143;if(!it.held&&Math.abs(it.x-jx)<45&&it.y>t.y-150&&it.y<t.y+45){it.held=a;it.x=jx;it.y=Math.max(t.y-130,Math.min(t.y+30,it.y))}})}
+}
+function resnapAll(){W.items.forEach(snap)}
+function terms(it){if(it.t==='eX'||it.t==='eY')return [[it.id+':t',it.x,it.y-186]];if(it.t==='galv')return [[it.id+':a',it.x-30,it.y+44],[it.id+':b',it.x+30,it.y+44]];return []}
+function termPos(id){for(const it of W.items)for(const t of terms(it))if(t[0]===id)return t;return null}
+function wsRender(){
+ const t=tube(),F='font-family="Lexend,system-ui"';let s=`<defs><marker id="wah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c79a00"/></marker>
+  <mask id="wm" maskUnits="userSpaceOnUse"><path d="M-110,-130 V40 A110,110 0 0 0 110,40 V-130" stroke="#fff" stroke-width="56" fill="none"/></mask></defs>
+  <rect width="900" height="560" fill="#fff"/><text x="450" y="300" text-anchor="middle" font-size="18" fill="#c9cfdb" ${F}>${W.items.length?'':'Seret komponen dari bank ke sini'}</text>`;
+ const order=['retort','tube','ki','mno4','acid','eX','eY','clip','galv','anod','katod'];
+ W.items.slice().sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)).forEach(it=>{const g=`<g data-id="${it.id}" transform="translate(${it.x},${it.y})" style="cursor:${W.tool==='del'?'not-allowed':'grab'}">`;
+  if(it.t==='tube'){const sl=z=>W.items.find(o=>o.slot===z);const L=sl('L'),R=sl('R'),B=sl('B');
+   s+=g+`<path d="M-110,-130 V40 A110,110 0 0 0 110,40 V-130" stroke="#55657d" stroke-width="66" fill="none"/><path d="M-110,-130 V40 A110,110 0 0 0 110,40 V-130" stroke="#f3f8fd" stroke-width="58" fill="none"/>
+   <g mask="url(#wm)">${B?`<rect data-id="${B.id}" x="-200" y="30" width="400" height="200" fill="${SOLC[B.t][0]}"/>`:''}${L?`<rect data-id="${L.id}" x="-145" y="-70" width="70" height="100" fill="${SOLC[L.t][0]}"/>`:''}${R?`<rect data-id="${R.id}" x="75" y="-70" width="70" height="100" fill="${SOLC[R.t][0]}"/>`:''}</g>
+   ${L?`<text x="-150" y="-20" text-anchor="end" font-size="14" font-weight="700" fill="#33476b" ${F}>${SOLC[L.t][1]}</text>`:''}${R?`<text x="150" y="-20" font-size="14" font-weight="700" fill="#33476b" ${F}>${SOLC[R.t][1]}</text>`:''}${B?`<text x="0" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#33476b" ${F}>${SOLC[B.t][1]}</text>`:''}</g>`}
+  else if(['ki','mno4','acid'].includes(it.t)){if(!it.slot)s+=g+`<path d="M-22,-30 V22 a6,6 0 0 0 6,6 H16 a6,6 0 0 0 6,-6 V-30" fill="#fff" stroke="#55657d" stroke-width="2.5"/><rect x="-20" y="-6" width="40" height="32" rx="4" fill="${SOLC[it.t][0]}"/><text y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#33476b" ${F}>${SOLC[it.t][1]}</text></g>`}
+  else if(it.t==='eX'||it.t==='eY'){s+=g+`<rect x="-6" y="-190" width="12" height="190" rx="2" fill="#2f3542"/><circle cy="-200" r="11" fill="#0b1f3a"/><text y="-196" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" ${F}>${it.t==='eX'?'X':'Y'}</text></g>`}
+  else if(it.t==='galv'){s+=g+`<rect x="-55" y="-40" width="110" height="84" rx="10" fill="#0b1f3a"/><path d="M-40,22 A40,40 0 0 1 40,22" fill="#fdfcf7"/><line x1="0" y1="22" x2="12" y2="-12" stroke="#d62828" stroke-width="3"/><text y="-22" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" ${F}>G</text></g>`}
+  else if(it.t==='clip'){s+=g+`<path d="M-12,-8 L12,-8 L9,10 L-9,10 Z" fill="#d43b2f"/><path d="M-12,1 h24" stroke="#7a1d16" stroke-width="2"/></g>`}
+  else if(it.t==='retort'){s+=g+`<rect x="-150" y="-200" width="9" height="${it.held?380:420}" fill="#8a94a6"/><rect x="-230" y="${it.held?178:218}" width="170" height="14" rx="4" fill="#5a6475"/><rect x="-152" y="-8" width="20" height="16" rx="3" fill="#5a6475"/><rect x="-136" y="-4" width="132" height="8" fill="#8a94a6"/><rect x="-6" y="-16" width="8" height="32" rx="2" fill="#5a6475"/></g>`}
+  else if(it.t==='anod'||it.t==='katod'){s+=g+`<rect x="-40" y="-15" width="80" height="30" rx="15" fill="${it.t==='anod'?'#fdecea':'#e6f0ff'}" stroke="${it.t==='anod'?'#b42318':'#1f5fbf'}" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="${it.t==='anod'?'#b42318':'#1f5fbf'}" ${F}>${it.t==='anod'?'Anod':'Katod'}</text></g>`}
+ });
+ W.wires.forEach((w,i)=>{const a=termPos(w[0]),b=termPos(w[1]);if(!a||!b)return;s+=`<path data-w="${i}" d="M${a[1]},${a[2]} C${a[1]},${a[2]-60} ${b[1]},${b[2]+60} ${b[1]},${b[2]}" fill="none" stroke="#b5651d" stroke-width="4"/><path data-w="${i}" d="M${a[1]},${a[2]} C${a[1]},${a[2]-60} ${b[1]},${b[2]+60} ${b[1]},${b[2]}" fill="none" stroke="transparent" stroke-width="16"/>`});
+ W.arrows.forEach((a,i)=>{s+=`<line data-a="${i}" x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="#c79a00" stroke-width="4" marker-end="url(#wah)"/><text x="${(a[0]+a[2])/2}" y="${(a[1]+a[3])/2-8}" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6d00" ${F}>e⁻</text><line data-a="${i}" x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="transparent" stroke-width="16"/>`});
+ if(W.drawA)s+=`<line x1="${W.drawA[0]}" y1="${W.drawA[1]}" x2="${W.drawA[2]}" y2="${W.drawA[3]}" stroke="#c79a00" stroke-width="4" stroke-dasharray="6 4" marker-end="url(#wah)"/>`;
+ if(W.tool==='wire')W.items.forEach(it=>terms(it).forEach(([id,x,y])=>{s+=`<circle data-t="${id}" cx="${x}" cy="${y}" r="11" fill="${W.pend===id?'#14b8b0':'#fff'}" stroke="#14b8b0" stroke-width="3" style="cursor:pointer"/>`}));
+ ws.innerHTML=s;
+ $('#bank').innerHTML=BANK.map(([k,n,max])=>{const c=W.items.filter(i=>i.t===k).length;const left=max-c;return `<button data-b="${k}" ${max&&left<=0?'disabled':''}>${n}<em>${k==='wire'?(W.tool==='wire'?'aktif':'alat'):left+' lagi'}</em></button>`}).join('');
+}
+function setTool(t){W.tool=t;W.pend=null;[['move','#toMove'],['wire','#toWire'],['arrow','#toArrow'],['del','#toDel']].forEach(([k,s])=>$(s).setAttribute('aria-pressed',k===t));
+ $('#wsHint').textContent={move:'Mod Alih: seret komponen. Letak larutan dan elektrod ke dalam lengan tiub-U.',wire:'Mod Dawai: ketik terminal bulat pada elektrod, kemudian ketik terminal galvanometer.',arrow:'Mod Anak panah: seret pada kanvas untuk melukis arah aliran elektron di sepanjang dawai.',del:'Mod Padam: ketik komponen, dawai atau anak panah untuk membuangnya.'}[t];wsRender()}
+$('#toMove').onclick=()=>setTool('move');$('#toWire').onclick=()=>setTool('wire');$('#toArrow').onclick=()=>setTool('arrow');$('#toDel').onclick=()=>setTool('del');
+(function(){
+ let D=null;
+ $('#bank').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-b]');if(!b||b.disabled)return;const k=b.dataset.b;
+  if(k==='wire'){setTool(W.tool==='wire'?'move':'wire');return}
+  e.preventDefault();if(W.tool!=='move')setTool('move');
+  const it={id:'c'+(W.nid++),t:k,x:-999,y:-999};W.items.push(it);D={it,fromBank:true,moved:false,x0:e.clientX,y0:e.clientY,id:e.pointerId}});
+ ws.addEventListener('pointerdown',e=>{const p=wsPt(e);
+  if(W.tool==='arrow'){W.drawA=[p.x,p.y,p.x,p.y];D={arrow:true,id:e.pointerId};return}
+  if(W.tool==='wire'){const t=e.target.closest('[data-t]');if(!t)return;const id=t.dataset.t;
+   if(!W.pend)W.pend=id;else if(W.pend!==id&&W.pend.split(':')[0]!==id.split(':')[0]){if(!W.wires.some(w=>(w[0]===W.pend&&w[1]===id)||(w[1]===W.pend&&w[0]===id)))W.wires.push([W.pend,id]);W.pend=null}else W.pend=null;wsRender();return}
+  if(W.tool==='del'){const w=e.target.closest('[data-w]'),a=e.target.closest('[data-a]'),g=e.target.closest('[data-id]');
+   if(w)W.wires.splice(+w.dataset.w,1);else if(a)W.arrows.splice(+a.dataset.a,1);else if(g)removeItem(g.dataset.id);resnapAll();wsRender();return}
+  const g=e.target.closest('[data-id]');if(!g)return;const it=W.items.find(i=>i.id===g.dataset.id);if(!it)return;e.preventDefault();
+  if(it.slot){it.slot=null}
+  D={it,dx:it.x-p.x,dy:it.y-p.y,id:e.pointerId,moved:false,x0:e.clientX,y0:e.clientY}});
+ window.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;const p=wsPt(e);
+  if(D.arrow){W.drawA[2]=p.x;W.drawA[3]=p.y;wsRender();return}
+  if(Math.hypot(e.clientX-D.x0,e.clientY-D.y0)>4)D.moved=true;
+  D.it.x=p.x+(D.dx||0);D.it.y=p.y+(D.dy||0);
+  if(D.it.t==='tube'){/* bawa bersama */}
+  wsRender()});
+ window.addEventListener('pointerup',e=>{if(!D||e.pointerId!==D.id)return;const d=D;D=null;const p=wsPt(e);
+  if(d.arrow){const a=W.drawA;W.drawA=null;if(Math.hypot(a[2]-a[0],a[3]-a[1])>30)W.arrows.push(a.map(v=>Math.round(v)));wsRender();return}
+  const it=d.it,inside=p.x>=0&&p.x<=900&&p.y>=0&&p.y<=560;
+  if(d.fromBank&&!d.moved){const def={tube:[450,300],eX:[240,200],eY:[660,200],galv:[450,70],ki:[120,470],mno4:[780,470],acid:[450,520],clip:[180,90],retort:[260,300],anod:[100,120],katod:[800,120]}[it.t];it.x=def[0];it.y=def[1]}
+  else if(!inside){removeItem(it.id)}
+  if(it.t==='tube'){const prev=d.prev;}
+  resnapAll();wsRender()});
+})();
+function removeItem(id){W.items=W.items.filter(i=>i.id!==id);W.wires=W.wires.filter(w=>w[0].split(':')[0]!==id&&w[1].split(':')[0]!==id)}
+$('#dReset').onclick=()=>{W={items:[],wires:[],arrows:[],tool:W.tool,pend:null,nid:1};$('#dRes').innerHTML='';wsRender()};
+$('#dShow').onclick=()=>{
+ const T={x:450,y:330};W={items:[],wires:[],arrows:[],tool:'move',pend:null,nid:1};
+ const add=(t,x,y)=>{const it={id:'c'+(W.nid++),t,x,y};W.items.push(it);return it};
+ add('tube',T.x,T.y);add('retort',T.x-146,T.y-40);add('acid',T.x,T.y+110);add('ki',T.x-110,T.y-10);add('mno4',T.x+110,T.y-10);
+ const x=add('eX',T.x-110,T.y+20),y=add('eY',T.x+110,T.y+20),g=add('galv',T.x,T.y-260);
+ add('clip',x.x,x.y-178);add('clip',y.x,y.y-178);add('anod',x.x-62,x.y-120);add('katod',y.x+62,y.y-120);
+ resnapAll();W.wires=[[x.id+':t',g.id+':a'],[y.id+':t',g.id+':b']];W.arrows=[[T.x-95,T.y-232,T.x-45,T.y-232]];
+ setTool('move');$('#dRes').innerHTML='<p><b>Jawapan contoh dipaparkan.</b> Tekan RESET KANVAS dan cuba sendiri.</p>';
+};
+$('#dCheck').onclick=()=>{
+ const R=[],ok=(c,y,n)=>R.push([c,c?y:n]);
+ const t=tube(),X=byT('eX')[0],Y=byT('eY')[0],G=byT('galv')[0],ki=byT('ki')[0],mn=byT('mno4')[0],ac=byT('acid')[0],rt=byT('retort')[0];
+ ok(!!t,'Tiub-U diletakkan.','Letakkan tiub-U pada kanvas.');
+ ok(!!(rt&&rt.held),'Kaki retort dan pengapit memegang tiub-U.','Seret kaki retort supaya pengapit menyentuh sisi lengan tiub-U.');
+ ok(!!(ac&&ac.slot==='B'),'Asid sulfurik di bahagian bawah tiub-U (titian elektrolit).','Letakkan asid sulfurik di bahagian bawah lengkung tiub-U.');
+ ok(!!(ki&&mn&&(ki.slot==='L'||ki.slot==='R')&&(mn.slot==='L'||mn.slot==='R')&&ki.slot!==mn.slot),'Larutan KI dan KMnO₄ berasid berada dalam lengan berbeza.','Letakkan larutan KI dalam satu lengan dan larutan KMnO₄ berasid dalam lengan yang satu lagi.');
+ ok(!!(X&&X.arm&&ki&&X.arm===ki.slot),'Elektrod X dicelup dalam larutan KI (agen penurunan).','Elektrod X (anod) mesti dicelup dalam larutan agen penurunan, KI.');
+ ok(!!(Y&&Y.arm&&mn&&Y.arm===mn.slot),'Elektrod Y dicelup dalam larutan KMnO₄ berasid (agen pengoksidaan).','Elektrod Y (katod) mesti dicelup dalam larutan agen pengoksidaan, KMnO₄ berasid.');
+ ok(!!(G&&t&&G.y<t.y-140),'Galvanometer di atas tiub-U, di luar larutan.','Letakkan galvanometer di atas tiub-U, di luar larutan.');
+ const clips=byT('clip');ok(!!(X&&Y&&clips.some(c=>c.on===X.id)&&clips.some(c=>c.on===Y.id)),'Klip buaya mengapit kedua-dua elektrod.','Seret klip buaya ke hujung atas setiap elektrod.');
+ const has=(e,g)=>W.wires.some(w=>{const a=w[0].split(':')[0],b=w[1].split(':')[0];return (a===e&&b===g)||(a===g&&b===e)});
+ const short=X&&Y&&has(X.id,Y.id);
+ const gT=G?W.wires.flatMap(w=>w.filter(x=>x.startsWith(G.id+':'))):[];
+ ok(!!(X&&Y&&G&&has(X.id,G.id)&&has(Y.id,G.id)&&!short&&new Set(gT).size===2),'Litar luar lengkap: X → galvanometer → Y.',short?'Jangan sambung X terus ke Y. Sambung melalui galvanometer.':'Guna alat Dawai: sambung elektrod X ke satu terminal galvanometer dan elektrod Y ke terminal yang satu lagi.');
+ const lA=byT('anod')[0],lK=byT('katod')[0];
+ ok(!!(lA&&X&&lA.on===X.id&&lK&&Y&&lK.on===Y.id),'Label Anod pada X dan Katod pada Y.','Anod ialah elektrod X (pengoksidaan, terminal negatif). Katod ialah elektrod Y (penurunan, terminal positif).');
+ let aOk=false,aMsg='Guna alat Anak panah: lukis anak panah pada dawai dari X ke Y.';
+ if(W.arrows.length&&X&&Y&&t){const dir=Math.sign(Y.x-X.x);const good=W.arrows.every(a=>(a[2]-a[0])*dir>0&&Math.max(a[1],a[3])<t.y-140);
+  aOk=good;if(!good){const inSol=W.arrows.some(a=>Math.max(a[1],a[3])>=t.y-140);aMsg=inSol?'Elektron tidak bergerak dalam larutan. Lukis anak panah pada dawai di atas tiub-U.':'Arah salah. Elektron mengalir dari anod X ke katod Y.'}}
+ ok(aOk,'Anak panah elektron dari X ke Y melalui dawai.',aMsg);
+ const sc=R.filter(r=>r[0]).length;
+ $('#dRes').innerHTML=`<div class="score" style="margin-top:0">Skor susunan: ${sc} / ${R.length}${sc===R.length?' · Cemerlang! 🌸':''}</div><ul>${R.map(([c,m])=>`<li class="${c?'y':'n'}">${c?'✓':'✗'} ${m}</li>`).join('')}</ul>`;
+};
+
+/* ================= JAM ================= */
+const HARI=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'],BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
+function tick(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+ $('#clkT').textContent=`${p.hour}:${p.minute}:${p.second}`;$('#clkD').textContent=`${HARI[wd]}, ${p.day.padStart(2,'0')} ${BLN[+p.month-1]} ${p.year}`}
+tick();setInterval(tick,1000);
+
+/* ================= MULA ================= */
+buildScene();drawMatrix();pairChanged();mmStart();wsRender();requestAnimationFrame(loop);
+if(location.hash==='#kuiz')$('#kuiz').scrollIntoView();
+</script>
+</body>
+</html>
