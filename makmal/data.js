@@ -27,7 +27,10 @@ const BAB=[
 const SIMULASI=[
  {bab:'T5B1',tajuk:'Tindak Balas Penyesaran Logam',sub:'1.1 Pengoksidaan dan Penurunan',
   ringkas:'Pilih logam dan larutan garam. Lihat pemindahan elektron, perubahan warna dan persamaan kimia.',
-  fail:'sims/penyesaran-logam.html',warna:'#1c6ce6',simbol:'Zn + Cu²⁺',kuiz:'sims/penyesaran-logam.html#cabaran'}
+  fail:'sims/penyesaran-logam.html',warna:'#1c6ce6',simbol:'Zn + Cu²⁺',kuiz:'sims/penyesaran-logam.html#cabaran'},
+ {bab:'T4B2',tajuk:'Lengkung Pemanasan dan Penyejukan Naftalena',sub:'2.1 Konsep Jirim',
+  ringkas:'Panaskan dan sejukkan naftalena. Lihat zarah, termometer dan graf suhu melawan masa. Fahami mengapa suhu malar pada 80 °C.',
+  fail:'sims/lengkung-naftalena.html',warna:'#c2410c',simbol:'C₁₀H₈',kuiz:'sims/lengkung-naftalena.html#kuiz'}
 ];
 
 /* B. EKSPERIMEN MAYA (radas, bahan, prosedur, pemerhatian)
