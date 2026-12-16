@@ -5,21 +5,21 @@
    ========================================================= */
 
 /* Bab Kimia KSSM (urutan buku teks)
-   pdf: pautan PDF bab buku teks (contoh pautan Google Drive). Kosong = belum ada. */
+   pdf: senarai PDF bab buku teks dari Google Drive, [['Label','pautan'], ...]. Kosong [] = belum ada. */
 const BAB=[
- {id:'T4B1',t:'Tingkatan 4',n:1,nama:'Pengenalan kepada Kimia',pdf:''},
- {id:'T4B2',t:'Tingkatan 4',n:2,nama:'Jirim dan Struktur Atom',pdf:''},
- {id:'T4B3',t:'Tingkatan 4',n:3,nama:'Konsep Mol, Formula dan Persamaan Kimia',pdf:''},
- {id:'T4B4',t:'Tingkatan 4',n:4,nama:'Jadual Berkala Unsur',pdf:''},
- {id:'T4B5',t:'Tingkatan 4',n:5,nama:'Ikatan Kimia',pdf:''},
- {id:'T4B6',t:'Tingkatan 4',n:6,nama:'Asid, Bes dan Garam',pdf:''},
- {id:'T4B7',t:'Tingkatan 4',n:7,nama:'Kadar Tindak Balas',pdf:''},
- {id:'T4B8',t:'Tingkatan 4',n:8,nama:'Bahan Buatan dalam Industri',pdf:''},
- {id:'T5B1',t:'Tingkatan 5',n:1,nama:'Keseimbangan Redoks',pdf:''},
- {id:'T5B2',t:'Tingkatan 5',n:2,nama:'Sebatian Karbon',pdf:''},
- {id:'T5B3',t:'Tingkatan 5',n:3,nama:'Termokimia',pdf:''},
- {id:'T5B4',t:'Tingkatan 5',n:4,nama:'Polimer',pdf:''},
- {id:'T5B5',t:'Tingkatan 5',n:5,nama:'Kimia Konsumer dan Industri',pdf:''}
+ {id:'T4B1',t:'Tingkatan 4',n:1,nama:'Pengenalan kepada Kimia',pdf:[['PDF','https://drive.google.com/file/d/1co9xG21W2ajZdUJy21-7txukcRRu-3f7/view']]},
+ {id:'T4B2',t:'Tingkatan 4',n:2,nama:'Jirim dan Struktur Atom',pdf:[['PDF','https://drive.google.com/file/d/1FfK08-ww-59kjiEQYCiPCWn-cBxvPmi5/view']]},
+ {id:'T4B3',t:'Tingkatan 4',n:3,nama:'Konsep Mol, Formula dan Persamaan Kimia',pdf:[['PDF','https://drive.google.com/file/d/1W3ppUSkQorQgpwGwUMzaa3sJqaasZvOJ/view']]},
+ {id:'T4B4',t:'Tingkatan 4',n:4,nama:'Jadual Berkala Unsur',pdf:[['PDF','https://drive.google.com/file/d/1_-jtqUSaK7IqbXBlKqMYWO5M7-LlFYBN/view']]},
+ {id:'T4B5',t:'Tingkatan 4',n:5,nama:'Ikatan Kimia',pdf:[]},
+ {id:'T4B6',t:'Tingkatan 4',n:6,nama:'Asid, Bes dan Garam',pdf:[]},
+ {id:'T4B7',t:'Tingkatan 4',n:7,nama:'Kadar Tindak Balas',pdf:[['PDF','https://drive.google.com/file/d/1KhmIMZWQeEj317UCIjpYZZ3Hdcv85Lzn/view']]},
+ {id:'T4B8',t:'Tingkatan 4',n:8,nama:'Bahan Buatan dalam Industri',pdf:[['PDF','https://drive.google.com/file/d/1rdKPiib7rppf8HhVv7WCGOvXWaMWlcHV/view']]},
+ {id:'T5B1',t:'Tingkatan 5',n:1,nama:'Keseimbangan Redoks',pdf:[['Bahagian 1','https://drive.google.com/file/d/1e4E6VBgqDbcIvK9IZPjVVQCupOXrQTeB/view'],['Bahagian 2','https://drive.google.com/file/d/1lK2MPyq6DDVrR543xlzZfQUJ1b2VHeV5/view']]},
+ {id:'T5B2',t:'Tingkatan 5',n:2,nama:'Sebatian Karbon',pdf:[['Bahagian 1','https://drive.google.com/file/d/1V2rXyGmZstF6R7bgkKJ4w-agaKcEbq6o/view'],['Bahagian 2','https://drive.google.com/file/d/1afu4EvWDIZAwd9L-GHkaRyrGJCaWMYL9/view']]},
+ {id:'T5B3',t:'Tingkatan 5',n:3,nama:'Termokimia',pdf:[['PDF','https://drive.google.com/file/d/1E0-UTzuCKVUq68MahWRcrpsCkxmxm3vn/view']]},
+ {id:'T5B4',t:'Tingkatan 5',n:4,nama:'Polimer',pdf:[['PDF','https://drive.google.com/file/d/1RKYTKIEIb6fnWvJRH0uSm6vjT5Rpeweo/view']]},
+ {id:'T5B5',t:'Tingkatan 5',n:5,nama:'Kimia Konsumer dan Industri',pdf:[['PDF','https://drive.google.com/file/d/1YXQuCZZJfQ-8vqMMNOgr6JeX_9PKNecC/view']]}
 ];
 
 /* A. SIMULASI KIMIA (animasi dan model zarah)
