@@ -48,7 +48,7 @@
 <script>
 {
 $('#chapList').innerHTML=BAB.map(b=>{const n=SIMULASI.filter(s=>s.bab===b.id).length+EKSPERIMEN.filter(s=>s.bab===b.id).length;
- return `<div><small>${esc(b.t)}</small><br><b>${esc(label(b))}</b>${n?`<br><small>${n} bahan Makmal Maya</small>`:''}</div>`}).join('');
+ return `<div><small>${esc(b.t)}</small><br><b>${esc(label(b))}</b>${n?`<br><small>${n} bahan Makmal Maya</small>`:''}<br>${b.pdf?`<a class="pdf" href="${esc(b.pdf)}" target="_blank" rel="noopener">Buka PDF bab →</a>`:'<span class="nopdf">PDF belum dimasukkan</span>'}</div>`}).join('');
 babPicker('#vbab','#vidList',VIDEO,'Tonton video','video','hubVid','pautan');
 const P=[...SIMULASI,...EKSPERIMEN].filter(s=>s.kuiz);
 $('#praList').innerHTML=P.length?P.map(s=>card(s,s.kuiz,'Mula praktis')).join(''):'<div class="empty">Belum ada praktis.</div>';

@@ -66,3 +66,5 @@ footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;fon
 .menu .mbtn:hover{border-color:var(--tq)}
 .menu .mbtn[aria-pressed=true]{border-color:var(--tq);box-shadow:0 0 0 3px var(--tq) inset}
 main>h2{margin:0 0 6px;line-height:1.1}
+.chap .pdf{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:999px;background:var(--tq);color:#04231f;font-weight:700;font-size:14px;text-decoration:none;min-height:36px}
+.chap .nopdf{display:inline-block;margin-top:6px;font-size:13px;color:var(--mut)}
