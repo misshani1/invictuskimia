@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kimia with Miss Hani – Dashboard Simulasi Makmal</title>
-<meta name="claude:search" content="Dashboard simulasi makmal kimia maya untuk kelas. Setiap kad membuka satu simulasi eksperimen interaktif, bermula dengan tindak balas penyesaran logam. Ada jam masa nyata, carian dan penapis tingkatan. Latar ungu-putih lembut dengan header biru navy.">
+<title>KIMIA – Interactive Learning Hub</title>
+<meta name="claude:search" content="Dashboard pembelajaran kimia SPM dengan empat menu: Buku Teks Kimia, Simulasi Kimia, Eksperimen Maya dan Praktis SPM. Menu Simulasi Kimia ada pilihan bab Tingkatan 4 dan 5 mengikut urutan KSSM, termasuk simulasi penyesaran logam. Ada jam dan tarikh masa nyata. Latar ungu-putih lembut dengan header biru navy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -15,89 +15,172 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px;width:100%}
 header{background:var(--navy);color:#fff;padding:22px 0 26px}
-.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
-.brand{font-weight:700;font-size:20px;color:#7fe6df}.sub{font-size:14px;color:#c4d6ea}
-h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:14px 0 0}
-.clock{text-align:right;background:#ffffff14;border:1px solid #ffffff2a;border-radius:12px;padding:8px 14px}
-.clock b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
-.clock span{font-size:14px;color:#c4d6ea}
-main.wrap{flex:1;padding:22px 16px 40px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
-input{font:16px Lexend,system-ui,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;flex:1 1 220px}
-button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{border-color:var(--pu);color:var(--pu);font-weight:600}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0;letter-spacing:.02em}
+.hub{font-size:clamp(15px,2vw,18px);font-weight:600;color:#7fe6df;margin-top:4px}
+.sub{font-size:15px;color:#c4d6ea;margin-top:6px}
+.clock{text-align:right;background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:12px 18px}
+.clock b{display:block;font-size:clamp(28px,4vw,38px);font-variant-numeric:tabular-nums;line-height:1.1}
+.clock span{font-size:15px;font-weight:600;color:#c4d6ea}
+@media(max-width:600px){.clock{text-align:left;width:100%}}
+main.wrap{flex:1;padding:24px 16px 40px}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.menu button{font:inherit;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:44px}
+.menu button:hover{border-color:var(--tq)}
+.menu button[aria-pressed=true]{border-color:var(--tq);box-shadow:0 0 0 3px var(--tq) inset}
+.menu .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
+.menu b{font-size:17px;line-height:1.2}
+.menu span{font-size:14px;color:var(--mut)}
 :focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.view{display:none;margin-top:22px}.view.on{display:block}
+.view h2{font-size:24px;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 16px}
+.pick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.pick label{font-weight:600}
+select{font:16px Lexend,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;flex:1 1 280px;max-width:520px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none}
-a.card:hover{border-color:var(--tq);transform:translateY(-2px)}
 a.card{transition:transform .15s,border-color .15s}
-.card .art{height:120px;border-radius:12px;display:grid;place-items:center;font-size:40px;font-weight:700;color:#fff}
+a.card:hover{border-color:var(--tq);transform:translateY(-2px)}
+.card .art{height:110px;border-radius:12px;display:grid;place-items:center;font-size:32px;font-weight:700;color:#fff}
 .card small{font-size:13px;font-weight:600;color:var(--tqt)}
-.card b{font-size:20px;line-height:1.2}
+.card b{font-size:19px;line-height:1.2}
 .card span{font-size:15px;color:var(--mut)}
 .card .go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--tqt)}
-.card.soon{border-style:dashed;opacity:.7}
-.none{color:var(--mut)}
-footer{background:var(--navy);color:#fff;text-align:center;padding:18px 0;font-weight:600}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:22px;color:var(--mut)}
+.chap{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.chap div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.chap small{color:var(--tqt);font-weight:600}
+footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
- <div class="top"><div><div class="brand">Kimia with Miss Hani</div><div class="sub">Interactive Learning Lab</div></div>
- <div class="clock"><b id="clkT">--:--:--</b><span id="clkD">&nbsp;</span></div></div>
- <h1>Dashboard Simulasi Makmal</h1>
+<header><div class="wrap top">
+ <div>
+  <h1>KIMIA</h1>
+  <div class="hub">INTERACTIVE LEARNING HUB</div>
+  <div class="sub">Pusat Pembelajaran Digital Kimia SPM</div>
+ </div>
+ <div class="clock" aria-live="off"><span id="clkD">&nbsp;</span><b id="clkT">--:--:--</b></div>
 </div></header>
 
 <main class="wrap">
- <div class="bar">
-  <input id="q" type="search" placeholder="Cari simulasi…" aria-label="Cari simulasi">
-  <div id="f" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+ <div class="menu" id="menu">
+  <button data-v="buku" aria-pressed="false"><span class="ic" style="background:#e9e2fb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d4fc2" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></span><b>BUKU TEKS KIMIA</b><span>Bab Tingkatan 4 dan 5</span></button>
+  <button data-v="simulasi" aria-pressed="false"><span class="ic" style="background:#d9f5f3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a7f7a" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></span><b>SIMULASI KIMIA</b><span>Pilih bab, buka simulasi</span></button>
+  <button data-v="eksperimen" aria-pressed="false"><span class="ic" style="background:#dbe8fd"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1c6ce6" stroke-width="2"><path d="M6 3v14a4 4 0 0 0 8 0V3M5 3h10M6 10h8"/></svg></span><b>EKSPERIMEN MAYA</b><span>Makmal maya</span></button>
+  <button data-v="praktis" aria-pressed="false"><span class="ic" style="background:#fde8dc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c4521d" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><b>PRAKTIS SPM</b><span>Soalan dan kuiz</span></button>
  </div>
- <div class="grid" id="grid"></div>
+
+ <section class="view" id="v-buku">
+  <h2>Buku Teks Kimia</h2>
+  <p class="lead">Bab Kimia KSSM mengikut urutan buku teks.</p>
+  <div class="chap" id="chapList"></div>
+ </section>
+
+ <section class="view" id="v-simulasi">
+  <h2>Simulasi Kimia</h2>
+  <p class="lead">Pilih tingkatan dan bab. Simulasi untuk bab itu akan dipaparkan.</p>
+  <div class="pick"><label for="bab">Bab:</label><select id="bab"></select></div>
+  <div id="simList"></div>
+ </section>
+
+ <section class="view" id="v-eksperimen">
+  <h2>Eksperimen Maya</h2>
+  <p class="lead">Eksperimen makmal maya yang boleh dijalankan oleh pelajar.</p>
+  <div class="grid" id="eksList"></div>
+ </section>
+
+ <section class="view" id="v-praktis">
+  <h2>Praktis SPM</h2>
+  <p class="lead">Soalan objektif dan struktur dengan maklum balas serta-merta.</p>
+  <div class="grid" id="praList"></div>
+ </section>
 </main>
 
-<footer><div class="wrap">Miss Hani 🌸 MRSM Gerik</div></footer>
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
 
 <script>
 {
 /* ======================================================
+   BAB KIMIA KSSM (urutan buku teks)
+   ====================================================== */
+const BAB=[
+ {id:'T4B1',t:'Tingkatan 4',n:1,nama:'Pengenalan kepada Kimia'},
+ {id:'T4B2',t:'Tingkatan 4',n:2,nama:'Jirim dan Struktur Atom'},
+ {id:'T4B3',t:'Tingkatan 4',n:3,nama:'Konsep Mol, Formula dan Persamaan Kimia'},
+ {id:'T4B4',t:'Tingkatan 4',n:4,nama:'Jadual Berkala Unsur'},
+ {id:'T4B5',t:'Tingkatan 4',n:5,nama:'Ikatan Kimia'},
+ {id:'T4B6',t:'Tingkatan 4',n:6,nama:'Asid, Bes dan Garam'},
+ {id:'T4B7',t:'Tingkatan 4',n:7,nama:'Kadar Tindak Balas'},
+ {id:'T4B8',t:'Tingkatan 4',n:8,nama:'Bahan Buatan dalam Industri'},
+ {id:'T5B1',t:'Tingkatan 5',n:1,nama:'Keseimbangan Redoks'},
+ {id:'T5B2',t:'Tingkatan 5',n:2,nama:'Sebatian Karbon'},
+ {id:'T5B3',t:'Tingkatan 5',n:3,nama:'Termokimia'},
+ {id:'T5B4',t:'Tingkatan 5',n:4,nama:'Polimer'},
+ {id:'T5B5',t:'Tingkatan 5',n:5,nama:'Kimia Konsumer dan Industri'}
+];
+
+/* ======================================================
    SENARAI SIMULASI
    Untuk tambah simulasi baharu:
    1. Letak fail baharu dalam folder sims/
-   2. Salin satu baris di bawah dan tukar maklumatnya.
+   2. Salin satu baris di bawah. Tukar maklumat dan kod bab.
    ====================================================== */
 const SIMS=[
- {no:'01',tajuk:'Tindak Balas Penyesaran Logam',ting:'Tingkatan 4',bab:'Elektrokimia / Redoks',
+ {bab:'T5B1',no:'01',tajuk:'Tindak Balas Penyesaran Logam',sub:'1.1 Pengoksidaan dan Penurunan',
   ringkas:'Pilih logam dan larutan garam. Lihat pemindahan elektron, perubahan warna dan persamaan kimia.',
-  fail:'sims/penyesaran-logam.html',warna:'#1c6ce6',simbol:'Zn + Cu²⁺'},
- {no:'02',tajuk:'Simulasi seterusnya',ting:'',bab:'',ringkas:'Ruang untuk eksperimen akan datang.',fail:'',warna:'#8c7bc4',simbol:'?'}
+  fail:'sims/penyesaran-logam.html',warna:'#1c6ce6',simbol:'Zn + Cu²⁺',jenis:['simulasi','eksperimen'],kuiz:'sims/penyesaran-logam.html#cabaran'}
 ];
 
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let tf='Semua';
-const tings=['Semua',...new Set(SIMS.map(s=>s.ting).filter(Boolean))];
-$('#f').innerHTML=tings.map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===tf}">${esc(t)}</button>`).join('');
-function draw(){
- const q=$('#q').value.toLowerCase();
- const L=SIMS.filter(s=>(tf==='Semua'||s.ting===tf||!s.fail)&&(s.tajuk+s.bab+s.ringkas).toLowerCase().includes(q));
- $('#grid').innerHTML=L.length?L.map(s=>{
-  const inner=`<div class="art" style="background:${esc(s.warna)}">${esc(s.simbol)}</div>
-   <small>Misi ${esc(s.no)}${s.ting?' · '+esc(s.ting):''}</small><b>${esc(s.tajuk)}</b>
-   ${s.bab?`<span>${esc(s.bab)}</span>`:''}<span>${esc(s.ringkas)}</span>
-   ${s.fail?'<span class="go">Buka simulasi →</span>':''}`;
-  return s.fail?`<a class="card" href="${esc(s.fail)}">${inner}</a>`:`<div class="card soon">${inner}</div>`}).join('')
-  :'<p class="none">Tiada simulasi dijumpai.</p>';
-}
-$('#q').oninput=draw;
-$('#f').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tf=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===tf));draw()};
-draw();
+const babOf=id=>BAB.find(b=>b.id===id);
+const label=b=>`Bab ${b.n}: ${b.nama}`;
+function card(s,href,go){const b=babOf(s.bab);
+ return `<a class="card" href="${esc(href)}"><div class="art" style="background:${esc(s.warna)}">${esc(s.simbol)}</div>
+ <small>${esc(b.t)} · ${esc(label(b))}</small><b>${esc(s.tajuk)}</b><span>${esc(s.sub)}</span><span>${esc(s.ringkas)}</span><span class="go">${go} →</span></a>`}
 
-const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],BLN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
-function tick(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kuala_Lumpur'}));const z=n=>String(n).padStart(2,'0');
- $('#clkT').textContent=`${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`;
- $('#clkD').textContent=`${HARI[d.getDay()]}, ${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}`}
+/* Buku teks */
+$('#chapList').innerHTML=BAB.map(b=>{const n=SIMS.filter(s=>s.bab===b.id).length;
+ return `<div><small>${esc(b.t)}</small><br><b>${esc(label(b))}</b>${n?`<br><small>${n} simulasi</small>`:''}</div>`}).join('');
+
+/* Simulasi: dropdown bab */
+$('#bab').innerHTML='<option value="">Semua bab</option>'+['Tingkatan 4','Tingkatan 5'].map(t=>`<optgroup label="${t}">${BAB.filter(b=>b.t===t).map(b=>{const n=SIMS.filter(s=>s.bab===b.id).length;return `<option value="${b.id}">${esc(label(b))}${n?` (${n})`:''}</option>`}).join('')}</optgroup>`).join('');
+function drawSims(){
+ const v=$('#bab').value;const L=SIMS.filter(s=>!v||s.bab===v);
+ try{localStorage.setItem('hubBab',v)}catch(e){}
+ $('#simList').innerHTML=L.length?`<div class="grid">${L.map(s=>card(s,s.fail,'Buka simulasi')).join('')}</div>`
+  :`<div class="empty">Belum ada simulasi untuk ${esc(label(babOf(v)))}. Simulasi baharu akan ditambah di sini.</div>`;
+}
+try{const s=localStorage.getItem('hubBab');if(s!==null&&(!s||babOf(s)))$('#bab').value=s}catch(e){}
+$('#bab').onchange=drawSims;drawSims();
+
+/* Eksperimen dan praktis */
+const E=SIMS.filter(s=>s.jenis.includes('eksperimen'));
+$('#eksList').innerHTML=E.length?E.map(s=>card(s,s.fail,'Mula eksperimen')).join(''):'<div class="empty">Belum ada eksperimen.</div>';
+const P=SIMS.filter(s=>s.kuiz);
+$('#praList').innerHTML=P.length?P.map(s=>card(s,s.kuiz,'Mula praktis')).join(''):'<div class="empty">Belum ada praktis.</div>';
+
+/* Menu */
+const VIEWS=['buku','simulasi','eksperimen','praktis'];
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+$('#menu').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v);try{history.replaceState(null,'','#'+b.dataset.v)}catch(x){}
+ $('#v-'+b.dataset.v).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+const h=location.hash.slice(1);show(VIEWS.includes(h)?h:'simulasi');
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h))show(h)});
+
+/* Jam masa nyata (Asia/Kuala_Lumpur) */
+const HARI=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'],BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
+function tick(){
+ const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+ $('#clkT').textContent=`${p.hour}:${p.minute}:${p.second}`;
+ $('#clkD').textContent=`${HARI[wd]}, ${p.day.padStart(2,'0')} ${BLN[+p.month-1]} ${p.year}`;
+}
 tick();setInterval(tick,1000);
 }
 </script>

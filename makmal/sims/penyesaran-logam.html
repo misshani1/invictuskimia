@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Misi 01: Penyesaran Logam – Kimia with Miss Hani</title>
+<title>Penyesaran Logam – KIMIA Interactive Learning Hub</title>
 <meta name="claude:search" content="Dashboard simulasi makmal kimia maya untuk kelas Tingkatan 4. Misi pertama ialah tindak balas penyesaran logam. Pelajar pilih satu logam dan satu larutan garam, masukkan jalur logam ke dalam bikar dan lihat animasi zarah, pemindahan elektron, perubahan warna dan persamaan kimia. Ada siri kereaktifan, jadual pemerhatian, rekod eksperimen, kuiz cabaran SPM dan nota konsep. Tema biru navy, putih dan turquoise.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@ header .brand{font-weight:700;font-size:20px;color:#7fe6df}
 .clock{text-align:right;background:#ffffff14;border:1px solid #ffffff2a;border-radius:12px;padding:8px 14px}
 .clock b{display:block;font-size:26px;font-variant-numeric:tabular-nums;color:#fff;line-height:1.1}
 .clock span{font-size:14px;color:#c4d6ea}
-footer{background:var(--navy);color:#fff;text-align:center;padding:18px 0;font-weight:600;font-size:16px}
+footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 .dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .mcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none}
 .mcard.live{border-color:var(--tq)}
@@ -143,11 +143,11 @@ ul.pr{padding-left:20px;margin:0}ul.pr li{margin-bottom:6px}
 <body>
 <header>
  <div class="wrap">
-  <div class="top"><div><div class="brand">Kimia with Miss Hani</div><div class="sub">Interactive Learning Lab</div></div>
+  <div class="top"><div><div class="brand">KIMIA</div><div class="sub">INTERACTIVE LEARNING HUB · Pusat Pembelajaran Digital Kimia SPM</div></div>
    <div class="clock"><b id="clkT">--:--:--</b><span id="clkD">&nbsp;</span></div></div>
   <h1 id="h1">Misi Makmal 01: Tindak Balas Penyesaran Logam</h1>
   <nav>
-   <a href="../index.html" class="back">← Dashboard</a>
+   <a href="../index.html#simulasi" class="back">← Dashboard</a>
    <a href="#makmal" data-v="makmal">Misi 01: Makmal Maya</a>
    <a href="#cabaran" data-v="cabaran">Cabaran SPM</a>
    <a href="#nota" data-v="nota">Nota Konsep</a>
@@ -306,7 +306,7 @@ ul.pr{padding-left:20px;margin:0}ul.pr li{margin-bottom:6px}
  </div>
 </section>
 </main>
-<footer><div class="wrap">Miss Hani 🌸 MRSM Gerik</div></footer>
+<footer><div class="wrap">MISS HANI 🌸 MRSM GERIK</div></footer>
 
 <script>
 {
@@ -726,12 +726,12 @@ $('#resetQ').onclick=()=>{qans.fill(null);drawMCQ();drawSQ()};
 
 /* ---------- Jam masa nyata ---------- */
 const TZ={timeZone:'Asia/Kuala_Lumpur'};
-const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],BLN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const HARI=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'],BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
 function tick(){
  const d=new Date(new Date().toLocaleString('en-US',TZ));
  const z=n=>String(n).padStart(2,'0');
  $('#clkT').textContent=`${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`;
- $('#clkD').textContent=`${HARI[d.getDay()]}, ${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}`;
+ $('#clkD').textContent=`${HARI[d.getDay()]}, ${String(d.getDate()).padStart(2,'0')} ${BLN[d.getMonth()]} ${d.getFullYear()}`;
 }
 tick();setInterval(tick,1000);
 
