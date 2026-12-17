@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Konsep Mol Asas – KIMIA Interactive Learning Hub</title>
-<meta name="claude:search" content="Simulasi asas konsep mol Kimia Tingkatan 4 KSSM Bab 3, topik 3.1 dan 3.2 (mol dan bilangan zarah: atom, unit formula, molekul). Analogi dozen kepada mol, pemalar Avogadro 6.02 darab 10 kuasa 23, satu mol Cu dan satu mol H2O ada bilangan zarah sama tetapi jisim berbeza, bilangan zarah sama dengan mol darab pemalar Avogadro, kuiz berperingkat dengan petunjuk.">
+<meta name="claude:search" content="Simulasi asas konsep mol Kimia Tingkatan 4 KSSM Bab 3, topik 3.1 dan 3.2 (mol dan bilangan zarah: atom, unit formula, molekul) serta jisim molar dan hubungan mol dengan jisim. Analogi dozen kepada mol, pemalar Avogadro 6.02 darab 10 kuasa 23, satu mol Cu dan satu mol H2O ada bilangan zarah sama tetapi jisim berbeza, bilangan zarah sama dengan mol darab pemalar Avogadro, kuiz berperingkat dengan petunjuk.">
 <style>
 @font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400;font-display:swap;src:url(../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible Next";font-weight:600;font-display:swap;src:url(../fonts/atkinson-hyperlegible-next-latin-600-normal.woff2) format("woff2")}
@@ -27,6 +27,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 button.pri{background:var(--tq);border-color:var(--tq);color:#fff}
 :focus-visible{outline:3px solid var(--tq);outline-offset:2px}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+button[aria-pressed=true]{background:var(--tq);border-color:var(--tq);color:#fff}
 nav button[aria-selected=true]{background:var(--tq);border-color:var(--tq);color:#fff}
 main.wrap{flex:1;padding-bottom:36px}
 section{display:none}section.on{display:block}
@@ -59,6 +60,7 @@ label{font-weight:600}
 .fb{min-height:28px;font-weight:600}
 .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px}
 .bar i{display:block;height:100%;background:var(--tq);width:0;transition:width .3s}
+#j5-out p,#m-out p{margin:6px 0}.eq{font-weight:700;color:var(--head)}
 footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 </style>
 </head>
@@ -69,7 +71,7 @@ footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;fon
   <div class="clock"><b id="jam">--:--:--</b><span id="tarikh"></span></div>
  </div>
  <h1>Konsep Mol Asas</h1>
- <p class="obj">Tingkatan 4 · Bab 3 · 3.1 dan 3.2 Konsep Mol. Fahami mol dan bilangan zarah. Belum ada jisim dan isi padu gas.</p>
+ <p class="obj">Tingkatan 4 · Bab 3 · 3.1 dan 3.2 Konsep Mol. Fahami mol, bilangan zarah dan jisim molar. Belum ada isi padu gas.</p>
 </header>
 <main class="wrap">
 <nav role="tablist" aria-label="Aktiviti">
@@ -77,7 +79,9 @@ footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;fon
  <button role="tab" id="t2" aria-selected="false" data-s="s2">2. Dua bakul</button>
  <button role="tab" id="t3" aria-selected="false" data-s="s3">3. Mol → Zarah</button>
  <button role="tab" id="t4" aria-selected="false" data-s="s4">4. Jenis zarah</button>
- <button role="tab" id="t5" aria-selected="false" data-s="s5">5. Kuiz</button>
+ <button role="tab" id="t5" aria-selected="false" data-s="s5">5. Jisim molar</button>
+ <button role="tab" id="t6" aria-selected="false" data-s="s6">6. Mol ↔ Jisim</button>
+ <button role="tab" id="t7" aria-selected="false" data-s="s7">7. Kuiz</button>
 </nav>
 
 <!-- 1 -->
@@ -165,8 +169,8 @@ footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;fon
   <table>
    <tr><th>Bahan</th><th>Zarah asas</th><th>Contoh</th></tr>
    <tr><td>Unsur logam dan gas adi</td><td>Atom</td><td>Cu, Mg, He</td></tr>
-   <tr><td>Sebatian ion</td><td>Unit formula</td><td>NaCl, MgO</td></tr>
-   <tr><td>Sebatian kovalen</td><td>Molekul</td><td>H₂O, CO₂, NH₃</td></tr>
+   <tr><td>Sebatian ion</td><td>Unit formula</td><td>NaCl, MgO, CuSO₄, K₂SO₄, Al₂O₃, Ba(OH)₂, Zn(NO₃)₂, (NH₄)₂CO₃</td></tr>
+   <tr><td>Sebatian kovalen</td><td>Molekul</td><td>H₂O, CO₂, NH₃, C₁₀H₈, H₃PO₄</td></tr>
    <tr><td>Unsur bukan logam diatom</td><td>Molekul</td><td>O₂, N₂</td></tr>
   </table>
  </div>
@@ -178,8 +182,54 @@ footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;fon
 
 <!-- 5 -->
 <section id="s5">
+ <h2>Jisim molar</h2>
+ <p class="lead">Jisim molar ialah jisim 1 mol bahan. Unitnya g mol⁻¹. Nilainya sama dengan jumlah jisim atom relatif (Ar) dalam formula.</p>
+ <div class="card">
+  <div class="row">
+   <label for="j5-bahan">Bahan</label>
+   <select id="j5-bahan" aria-label="Bahan jisim molar"></select>
+  </div>
+  <div class="row">
+   <button class="pri" id="j5-mula">Mula</button>
+   <button id="j5-next">Langkah seterusnya</button>
+   <button id="j5-reset">Reset</button>
+  </div>
+  <div class="two">
+   <div><svg id="j5-svg" viewBox="0 0 320 150" role="img" aria-label="Rajah zarah" style="width:100%;background:#fff;border-radius:12px;border:1px solid var(--line)"></svg></div>
+   <div id="j5-out" aria-live="polite"></div>
+  </div>
+  <p class="note">Ar yang digunakan: H = 1, He = 4, C = 12, N = 14, O = 16, Na = 23, Mg = 24, Al = 27, P = 31, S = 32, Cl = 35.5, K = 39, Cu = 64, Zn = 65, Ba = 137.</p>
+ </div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+ <h2>Mol dan jisim: penimbang maya</h2>
+ <p class="lead">Mol = jisim ÷ jisim molar. Pilih arah pengiraan, kemudian pilih nilai.</p>
+ <div class="card">
+  <div class="row">
+   <label for="m-bahan">Bahan</label>
+   <select id="m-bahan" aria-label="Bahan penimbang"></select>
+   <button id="m-a" aria-pressed="true">Mol → jisim</button>
+   <button id="m-b" aria-pressed="false">Jisim → mol</button>
+  </div>
+  <div class="row" id="m-amt" aria-label="Nilai diberi"></div>
+  <div class="row">
+   <button class="pri" id="m-mula">Mula</button>
+   <button id="m-next">Langkah seterusnya</button>
+   <button id="m-reset">Reset</button>
+  </div>
+  <div class="two">
+   <div><svg id="m-svg" viewBox="0 0 320 230" role="img" aria-label="Penimbang maya" style="width:100%;background:#fff;border-radius:12px;border:1px solid var(--line)"></svg></div>
+   <div id="m-out" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
  <h2>Kuiz pendek</h2>
- <p class="lead">8 soalan. Guna Petunjuk jika perlu.</p>
+ <p class="lead">13 soalan. Guna Petunjuk jika perlu.</p>
  <div class="card">
   <div class="bar"><i id="q-bar"></i></div>
   <div id="q-isi"></div>
@@ -221,12 +271,58 @@ $('d-mula').onclick=function(){stopD();nd=0;drawD();$('d-mula').disabled=true;
  dt=setInterval(function(){if(nd<MAXD){nd++;drawD()}else stopD()},700)};
 drawD();
 
+/* data bahan (dikongsi) */
+var SUB=[
+ {n:'Kuprum, Cu',f:'Cu',g:'Atom',u:'atom Cu',k:1,sh:'cu',info:'Kuprum ialah unsur logam. Zarahnya atom.'},
+ {n:'Magnesium, Mg',f:'Mg',g:'Atom',u:'atom Mg',k:1,sh:'mg',info:'Magnesium ialah unsur logam. Zarahnya atom.'},
+ {n:'Helium, He',f:'He',g:'Atom',u:'atom He',k:1,sh:'he',info:'Helium ialah gas adi. Zarahnya atom tunggal.'},
+ {n:'Natrium klorida, NaCl',f:'NaCl',g:'Unit formula',u:'unit formula NaCl',k:2,ion:[['Na⁺',1],['Cl⁻',1]],sh:'nacl'},
+ {n:'Magnesium oksida, MgO',f:'MgO',g:'Unit formula',u:'unit formula MgO',k:2,ion:[['Mg²⁺',1],['O²⁻',1]],sh:'mgo'},
+ {n:'Air, H₂O',f:'H₂O',g:'Molekul',u:'molekul H₂O',k:3,sh:'h2o',info:'H₂O ialah sebatian kovalen. Zarahnya molekul. Satu molekul ada 3 atom (2 H dan 1 O).'},
+ {n:'Karbon dioksida, CO₂',f:'CO₂',g:'Molekul',u:'molekul CO₂',k:3,sh:'co2',info:'CO₂ ialah sebatian kovalen. Zarahnya molekul. Satu molekul ada 3 atom (1 C dan 2 O).'},
+ {n:'Ammonia, NH₃',f:'NH₃',g:'Molekul',u:'molekul NH₃',k:4,sh:'nh3',info:'NH₃ ialah sebatian kovalen. Zarahnya molekul. Satu molekul ada 4 atom (1 N dan 3 H).'},
+ {n:'Oksigen, O₂',f:'O₂',g:'Molekul',u:'molekul O₂',k:2,sh:'o2',info:'Oksigen ialah unsur bukan logam. Zarahnya molekul diatom. Satu molekul ada 2 atom O.'},
+ {n:'Nitrogen, N₂',f:'N₂',g:'Molekul',u:'molekul N₂',k:2,sh:'n2',info:'Nitrogen ialah unsur bukan logam. Zarahnya molekul diatom. Satu molekul ada 2 atom N.'},
+ {n:'Kuprum(II) sulfat, CuSO₄',f:'CuSO₄',g:'Unit formula',u:'unit formula CuSO₄',k:6,ion:[['Cu²⁺',1],['SO₄²⁻',1]],sh:'cuso4'},
+ {n:'Kalium sulfat, K₂SO₄',f:'K₂SO₄',g:'Unit formula',u:'unit formula K₂SO₄',k:7,ion:[['K⁺',2],['SO₄²⁻',1]],sh:'k2so4'},
+ {n:'Aluminium oksida, Al₂O₃',f:'Al₂O₃',g:'Unit formula',u:'unit formula Al₂O₃',k:5,ion:[['Al³⁺',2],['O²⁻',3]],sh:'al2o3'},
+ {n:'Barium hidroksida, Ba(OH)₂',f:'Ba(OH)₂',g:'Unit formula',u:'unit formula Ba(OH)₂',k:5,ion:[['Ba²⁺',1],['OH⁻',2]],sh:'baoh2'},
+ {n:'Zink nitrat, Zn(NO₃)₂',f:'Zn(NO₃)₂',g:'Unit formula',u:'unit formula Zn(NO₃)₂',k:9,ion:[['Zn²⁺',1],['NO₃⁻',2]],sh:'zn'},
+ {n:'Ammonium karbonat, (NH₄)₂CO₃',f:'(NH₄)₂CO₃',g:'Unit formula',u:'unit formula (NH₄)₂CO₃',k:14,ion:[['NH₄⁺',2],['CO₃²⁻',1]],sh:'nh42co3'},
+ {n:'Naftalena, C₁₀H₈',f:'C₁₀H₈',g:'Molekul',u:'molekul C₁₀H₈',k:18,sh:'c10h8',info:'C₁₀H₈ (naftalena) ialah sebatian kovalen. Zarahnya molekul. Satu molekul ada 18 atom (10 C dan 8 H).'},
+ {n:'Asid fosforik, H₃PO₄',f:'H₃PO₄',g:'Molekul',u:'molekul H₃PO₄',k:8,sh:'h3po4',info:'H₃PO₄ ialah sebatian kovalen. Zarahnya molekul. Satu molekul ada 8 atom (3 H, 1 P dan 4 O).'}
+];
+(function(){var sel=$('z-bahan'),gr=['Atom','Unit formula','Molekul'],og;
+ gr.forEach(function(g){og=document.createElement('optgroup');og.label=g==='Atom'?'Unsur: atom':g==='Unit formula'?'Sebatian ion: unit formula':'Sebatian kovalen dan unsur molekul: molekul';
+  SUB.forEach(function(x,i){if(x.g===g)og.appendChild(new Option(x.n,i))});sel.appendChild(og)});sel.value='0'})();
+var COMP=[[['Cu',64,1]],[['Mg',24,1]],[['He',4,1]],[['Na',23,1],['Cl',35.5,1]],[['Mg',24,1],['O',16,1]],[['H',1,2],['O',16,1]],[['C',12,1],['O',16,2]],[['N',14,1],['H',1,3]],[['O',16,2]],[['N',14,2]],
+ [['Cu',64,1],['S',32,1],['O',16,4]],[['K',39,2],['S',32,1],['O',16,4]],[['Al',27,2],['O',16,3]],[['Ba',137,1],['O',16,2],['H',1,2]],[['Zn',65,1],['N',14,2],['O',16,6]],[['N',14,2],['H',1,8],['C',12,1],['O',16,3]],[['C',12,10],['H',1,8]],[['H',1,3],['P',31,1],['O',16,4]]];
+SUB.forEach(function(x,i){x.c=COMP[i];x.M=x.c.reduce(function(t,a){return t+a[1]*a[2]},0);
+ x.rel=x.g==='Atom'?'jisim atom relatif (Ar)':x.g==='Molekul'?'jisim molekul relatif (Mr)':'jisim formula relatif'});
+function num(v){return String(parseFloat(v.toFixed(2)))}
+function fillSel(sel){var gr=['Atom','Unit formula','Molekul'];
+ gr.forEach(function(g){var og=document.createElement('optgroup');og.label=g==='Atom'?'Unsur: atom':g==='Unit formula'?'Sebatian ion: unit formula':'Molekul';
+  SUB.forEach(function(x,i){if(x.g===g)og.appendChild(new Option(x.n,i))});sel.appendChild(og)});sel.value='0'}
+var RZ={c10h8:4.6,h3po4:5,al2o3:5.2,k2so4:5.5,nh42co3:5.5,zn:5.5};SUB.forEach(function(x){x.r=RZ[x.sh]||6});
+SUB.forEach(function(x){if(x.ion){var t=x.c.map(function(a){return a[2]+' '+a[0]}).join(', ').replace(/, ([^,]*)$/,' dan $1');
+ x.info=x.f+' ialah sebatian ion. Zarahnya unit formula. Satu unit formula ada '+x.ion.map(function(i){return i[1]+' '+i[0]}).join(' dan ')+'. Jumlah atom: '+x.k+' ('+t+').'}});
+fillSel($('j5-bahan'));fillSel($('m-bahan'));
+
 /* 2. bakul */
 var W='#fff',RD='#e0412b',BL='#3b5bdb';
 var SH={cu:[[0,0,1,'#c2703d']],mg:[[0,0,1,'#8a99ab']],he:[[0,0,1,'#b39ddb']],c:[[0,0,1,'#374151']],fe:[[0,0,1,'#6b7280']],
  h2o:[[0,0,1,RD],[-1.1,.9,.5,W],[1.1,.9,.5,W]],co2:[[-1.7,0,.75,RD],[1.7,0,.75,RD],[0,0,.8,'#374151']],
  nh3:[[0,0,1,BL],[-1.2,.8,.5,W],[1.2,.8,.5,W],[0,-1.2,.5,W]],o2:[[-.7,0,.8,RD],[.7,0,.8,RD]],n2:[[-.7,0,.8,BL],[.7,0,.8,BL]],
- nacl:[[-.8,0,.6,'#8e6bd8'],[.9,0,.9,'#2e9e5b']],mgo:[[-.8,0,.6,'#6b7280'],[.8,0,.75,RD]]};
+ nacl:[[-.8,0,.6,'#8e6bd8'],[.9,0,.9,'#2e9e5b']],mgo:[[-.8,0,.6,'#6b7280'],[.8,0,.75,RD]],
+ cuso4:[[-1,0,.6,'#2f6fe0'],[.8,0,.95,'#d6b300']],k2so4:[[-1.7,0,.5,'#8e6bd8'],[-.8,0,.5,'#8e6bd8'],[.9,0,.9,'#d6b300']],
+ al2o3:[[-1.9,0,.45,'#9aa5b1'],[-1,0,.45,'#9aa5b1'],[.1,0,.5,RD],[1.1,0,.5,RD],[2.1,0,.5,RD]],
+ baoh2:[[-1.3,0,.8,'#7a8f3a'],[.5,0,.5,RD],[1.5,0,.5,RD]],zn:[[-1.6,0,.6,'#7e8aa3'],[.1,0,.55,'#2e9e5b'],[1.3,0,.55,'#2e9e5b']],
+ nh42co3:[[-1.9,0,.5,BL],[-.9,0,.5,BL],[.5,0,.9,'#6b4f3a']],
+ h3po4:[[-1.7,0,.7,RD],[1.7,0,.7,RD],[0,-1.7,.7,RD],[0,1.7,.7,RD],[0,0,.9,'#e69a00'],[-2.3,.6,.3,W],[2.3,.6,.3,W],[.6,-2.3,.3,W]]};
+(function(){var a=[],sx=.866;[0,1.732].forEach(function(c){[[0,1],[.866,.5],[.866,-.5],[0,-1],[-.866,-.5],[-.866,.5]].forEach(function(v){
+ if(c>0&&v[0]<0)return;a.push([c+v[0]-sx,v[1],.45,'#374151']);
+ if(!(c===0&&v[0]>0))a.push([c+v[0]*1.8-sx,v[1]*1.8,.3,W])})});
+ SH.c10h8=a})();
 function drw(cx,cy,sh,r){return SH[sh].map(function(a){return '<circle cx="'+(cx+a[0]*r)+'" cy="'+(cy+a[1]*r)+'" r="'+(a[2]*r)+'" fill="'+a[3]+'"'+(a[3]===W?' stroke="#6b7a90" stroke-width="1.2"':'')+'/>'}).join('')}
 var BHN=[
  {n:'Kuprum, Cu',j:'atom',jis:'64',c:'#c2703d',m:''},
@@ -236,13 +332,14 @@ var BHN=[
  {n:'Air, H₂O',j:'molekul',jis:'18',c:'#e0412b',m:'h2o'},
  {n:'Karbon dioksida, CO₂',j:'molekul',jis:'44',c:'#374151',m:'co2'}
 ];
+BHN=BHN.concat(SUB.slice(10).map(function(x){return {n:x.n,j:x.g.toLowerCase(),jis:num(x.M),c:'',m:x.sh,r:4}}));
 var b1=$('b1'),b2=$('b2');
 BHN.forEach(function(x,i){b1.add(new Option(x.n,i));b2.add(new Option(x.n,i))});
 b1.value=0;b2.value=4;
 var zOn=false,jOn=false;
 function basket(x){var s='<svg viewBox="0 0 230 130" aria-label="Bakul '+x.n+'"><path d="M25 45 H205 L190 120 H40 Z" fill="#fff" stroke="#8a6d3b" stroke-width="3"/>';
  for(var i=0;i<12;i++){var cx=60+(i%6)*21,cy=62+Math.floor(i/6)*26;
-  if(x.m){s+=drw(cx,cy-2,x.m,6)}
+  if(x.m){s+=drw(cx,cy-2,x.m,x.r||6)}
   else s+='<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="'+x.c+'"/>'}
  return s+'</svg><div><b>1 mol '+x.n+'</b></div>'}
 function drawB(){var a=BHN[b1.value],b=BHN[b2.value];
@@ -261,36 +358,21 @@ $('b-reset').onclick=function(){zOn=false;jOn=false;b1.value=0;b2.value=4;drawB(
 drawB();
 
 /* 3. mol -> zarah */
-var SUB=[
- {n:'Kuprum, Cu',f:'Cu',g:'Atom',u:'atom Cu',k:1,sh:'cu',info:'Kuprum ialah unsur logam. Zarahnya atom.'},
- {n:'Magnesium, Mg',f:'Mg',g:'Atom',u:'atom Mg',k:1,sh:'mg',info:'Magnesium ialah unsur logam. Zarahnya atom.'},
- {n:'Helium, He',f:'He',g:'Atom',u:'atom He',k:1,sh:'he',info:'Helium ialah gas adi. Zarahnya atom tunggal.'},
- {n:'Natrium klorida, NaCl',f:'NaCl',g:'Unit formula',u:'unit formula NaCl',k:2,ion:['Na⁺','Cl⁻'],sh:'nacl',info:'NaCl ialah sebatian ion. Zarahnya unit formula. Satu unit formula ada 1 Na⁺ dan 1 Cl⁻.'},
- {n:'Magnesium oksida, MgO',f:'MgO',g:'Unit formula',u:'unit formula MgO',k:2,ion:['Mg²⁺','O²⁻'],sh:'mgo',info:'MgO ialah sebatian ion. Zarahnya unit formula. Satu unit formula ada 1 Mg²⁺ dan 1 O²⁻.'},
- {n:'Air, H₂O',f:'H₂O',g:'Molekul',u:'molekul H₂O',k:3,sh:'h2o',info:'H₂O ialah sebatian kovalen. Zarahnya molekul. Satu molekul ada 3 atom (2 H dan 1 O).'},
- {n:'Karbon dioksida, CO₂',f:'CO₂',g:'Molekul',u:'molekul CO₂',k:3,sh:'co2',info:'CO₂ ialah sebatian kovalen. Zarahnya molekul. Satu molekul ada 3 atom (1 C dan 2 O).'},
- {n:'Ammonia, NH₃',f:'NH₃',g:'Molekul',u:'molekul NH₃',k:4,sh:'nh3',info:'NH₃ ialah sebatian kovalen. Zarahnya molekul. Satu molekul ada 4 atom (1 N dan 3 H).'},
- {n:'Oksigen, O₂',f:'O₂',g:'Molekul',u:'molekul O₂',k:2,sh:'o2',info:'Oksigen ialah unsur bukan logam. Zarahnya molekul diatom. Satu molekul ada 2 atom O.'},
- {n:'Nitrogen, N₂',f:'N₂',g:'Molekul',u:'molekul N₂',k:2,sh:'n2',info:'Nitrogen ialah unsur bukan logam. Zarahnya molekul diatom. Satu molekul ada 2 atom N.'}
-];
-(function(){var sel=$('z-bahan'),gr=['Atom','Unit formula','Molekul'],og;
- gr.forEach(function(g){og=document.createElement('optgroup');og.label=g==='Atom'?'Unsur: atom':g==='Unit formula'?'Sebatian ion: unit formula':'Sebatian kovalen dan unsur molekul: molekul';
-  SUB.forEach(function(x,i){if(x.g===g)og.appendChild(new Option(x.n,i))});sel.appendChild(og)});sel.value='0'})();
 var mol=0,zt=null,MAXM=3;
-function r3(v){return Math.round(v*1000)/1000}
+function r3(v){return Math.round(v*100000)/100000}
 function fmt(m){var v=r3(m*6.02),e=23;while(v>=10){v=r3(v/10);e++}
- return v+' × 10'+String(e).replace(/2/g,'²').replace(/3/g,'³').replace(/4/g,'⁴')}
+ return v+' × 10'+String(e).replace(/\d/g,function(d){return '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]})}
 function drawZ(){var x=SUB[$('z-bahan').value],svg=$('z-svg'),n=Math.round(mol*10);
  var s='<path d="M60 30 V200 Q60 215 75 215 H245 Q260 215 260 200 V30" fill="#eef6fb" stroke="#4a5a7a" stroke-width="3"/>';
  for(var i=0;i<n;i++){var cx=88+(i%5)*36,cy=190-Math.floor(i/5)*28;
-  s+='<g class="dot" style="transform-origin:'+cx+'px '+cy+'px;animation-delay:'+(i%5)*40+'ms">'+drw(cx,cy,x.sh,6)+'</g>'}
+  s+='<g class="dot" style="transform-origin:'+cx+'px '+cy+'px;animation-delay:'+(i%5)*40+'ms">'+drw(cx,cy,x.sh,x.r)+'</g>'}
  svg.innerHTML=s;
  $('z-mol').textContent=mol+' mol '+x.f;
  $('z-info').textContent=x.info;
  if(mol===0){$('z-kira').textContent='Tekan + 0.5 mol.';$('z-hasil').textContent='';$('z-lain').textContent=''}
  else{$('z-kira').textContent='Bilangan zarah = '+mol+' × 6.02 × 10²³';
   $('z-hasil').textContent='= '+fmt(mol)+' '+x.u;
-  if(x.ion)$('z-lain').textContent='Ion: '+fmt(mol)+' '+x.ion[0]+' dan '+fmt(mol)+' '+x.ion[1];
+  if(x.ion)$('z-lain').innerHTML='Ion: '+x.ion.map(function(i){return fmt(mol*i[1])+' '+i[0]}).join(' dan ')+'<br>Atom: '+fmt(mol*x.k)+' atom ('+x.k+' atom setiap unit formula)';
   else if(x.k>1)$('z-lain').textContent='Atom: '+fmt(mol*x.k)+' atom ('+x.k+' atom setiap molekul)';
   else $('z-lain').textContent='Satu zarah = satu atom.'}
  $('z-tambah').disabled=mol>=MAXM;$('z-buang').disabled=mol<=0;}
@@ -310,7 +392,7 @@ function mulaJ(){jord=SUB.map(function(_,i){return i});
  ji=0;js=0;drawJ()}
 function drawJ(){var el=$('j-isi');$('j-bar').style.width=(ji<0?0:Math.min(ji,jord.length)/jord.length*100)+'%';
  if(ji<0){el.innerHTML='<p>Tekan Mula. Pilih jenis zarah bagi setiap bahan.</p><button class="pri" id="j-mula">Mula</button>';$('j-mula').onclick=mulaJ;return}
- if(ji>=jord.length){el.innerHTML='<div class="big">Markah: '+js+' / '+jord.length+'</div><p>'+(js>=8?'Bagus! Anda kenal jenis zarah.':'Baca semula jadual di atas dan cuba lagi.')+'</p><button class="pri" id="j-ulang">Ulang</button> <button id="j-reset">Reset</button>';
+ if(ji>=jord.length){el.innerHTML='<div class="big">Markah: '+js+' / '+jord.length+'</div><p>'+(js>=Math.ceil(jord.length*0.8)?'Bagus! Anda kenal jenis zarah.':'Baca semula jadual di atas dan cuba lagi.')+'</p><button class="pri" id="j-ulang">Ulang</button> <button id="j-reset">Reset</button>';
   $('j-ulang').onclick=mulaJ;$('j-reset').onclick=function(){ji=-1;drawJ()};return}
  var x=SUB[jord[ji]];jans=false;jfirst=true;
  el.innerHTML='<p><b>Bahan '+(ji+1)+' / '+jord.length+'</b></p><p class="big">'+x.n+'</p><p>Apakah zarah asas bahan ini?</p><div class="row"><button class="jb" data-g="Atom">Atom</button><button class="jb" data-g="Unit formula">Unit formula</button><button class="jb" data-g="Molekul">Molekul</button></div><div class="fb" id="j-fb" aria-live="polite"></div><div class="row"><button class="pri" id="j-next" disabled>'+(ji===jord.length-1?'Lihat markah':'Seterusnya')+'</button><button id="j-reset">Reset</button></div>';
@@ -320,7 +402,60 @@ function drawJ(){var el=$('j-isi');$('j-bar').style.width=(ji<0?0:Math.min(ji,jo
  $('j-next').onclick=function(){ji++;drawJ()};$('j-reset').onclick=function(){ji=-1;drawJ()}}
 drawJ();
 
-/* 5. kuiz */
+/* 5. jisim molar */
+var j5=0,j5t=null;
+function j5lines(x){var L=[];
+ L.push('<p>Zarah asas: <b>'+x.g.toLowerCase()+' '+x.f+'</b>. Guna <b>'+x.rel+'</b>.</p>');
+ L.push('<p>Atom dalam '+x.f+':<br>'+x.c.map(function(a){return a[0]+': Ar = '+a[1]+', ada '+a[2]}).join('<br>')+'</p>');
+ L.push('<p class="eq">Jumlah = '+x.c.map(function(a){return a[2]+' × '+a[1]}).join(' + ')+'</p>');
+ L.push('<p class="eq">= '+num(x.M)+'</p>');
+ L.push('<p><b>Jisim molar '+x.f+' = '+num(x.M)+' g mol⁻¹</b>. Maksudnya 1 mol '+x.f+' berjisim '+num(x.M)+' g.</p>');return L}
+function drawJ5(){var x=SUB[$('j5-bahan').value],L=j5lines(x);
+ var s='';SH[x.sh].forEach(function(){});s+=drw(160,70,x.sh,x.g==='Molekul'&&x.k>2?22:26)+'<text x="160" y="138" text-anchor="middle" font-size="15" fill="#1d2f5c">1 '+x.u+'</text>';
+ $('j5-svg').innerHTML=s;
+ $('j5-out').innerHTML=j5>0?L.slice(0,j5).join(''):'<p>Tekan Langkah seterusnya.</p>';
+ $('j5-next').disabled=j5>=L.length}
+function stopJ5(){if(j5t){clearInterval(j5t);j5t=null}$('j5-mula').disabled=false}
+$('j5-next').onclick=function(){stopJ5();j5++;drawJ5()};
+$('j5-reset').onclick=function(){stopJ5();j5=0;$('j5-bahan').value='0';drawJ5()};
+$('j5-bahan').onchange=function(){stopJ5();j5=0;drawJ5()};
+$('j5-mula').onclick=function(){stopJ5();j5=0;drawJ5();$('j5-mula').disabled=true;
+ j5t=setInterval(function(){if(j5<5){j5++;drawJ5()}else stopJ5()},1100)};
+drawJ5();
+
+/* 6. mol <-> jisim */
+var MUL=[0.5,1,1.5,2,3],mmode='a',mai=-1,mst=0,mt=null;
+function mamt(x){return MUL.map(function(m){return mmode==='a'?m+' mol':num(m*x.M)+' g'})}
+function drawM(){var x=SUB[$('m-bahan').value],mo=mai<0?0:MUL[mai],ms=mo*x.M;
+ $('m-a').setAttribute('aria-pressed',mmode==='a');$('m-b').setAttribute('aria-pressed',mmode==='b');
+ var am=$('m-amt');am.innerHTML='<span>Diberi:</span>';
+ mamt(x).forEach(function(t,i){var b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',i===mai);
+  b.onclick=function(){stopM();mai=i;mst=0;drawM()};am.appendChild(b)});
+ var dy=Math.min(ms/(x.M*3),1)*14;
+ var s='<rect x="40" y="195" width="240" height="22" rx="8" fill="#4a5a7a"/><rect x="150" y="150" width="20" height="46" fill="#4a5a7a"/>'+
+  '<rect x="60" y="20" width="200" height="50" rx="8" fill="#1d2f5c"/><text x="160" y="55" text-anchor="middle" font-size="30" font-weight="700" fill="#7fe6df">'+num(ms)+' g</text>'+
+  '<g transform="translate(0,'+dy+')"><path d="M70 140 H250 Q250 150 240 150 H80 Q70 150 70 140Z" fill="#cfe0ec" stroke="#4a5a7a" stroke-width="2"/>';
+ var n=Math.round(mo*6);for(var i=0;i<n;i++){var cx=100+(i%6)*24,cy=128-Math.floor(i/6)*20;s+='<g class="dot" style="transform-origin:'+cx+'px '+cy+'px">'+drw(cx,cy,x.sh,6)+'</g>'}
+ s+='</g><text x="160" y="95" text-anchor="middle" font-size="14" fill="#4a5a7a">'+(mai<0?'Pilih nilai':mo+' mol '+x.f)+'</text>';
+ $('m-svg').innerHTML=s;
+ var L=[];
+ if(mai>=0){
+  if(mmode==='a'){L=['<p class="eq">Jisim = mol × jisim molar</p>','<p class="eq">Jisim = '+mo+' × '+num(x.M)+'</p>','<p><b>Jisim = '+num(ms)+' g</b></p>']}
+  else{L=['<p class="eq">Mol = jisim ÷ jisim molar</p>','<p class="eq">Mol = '+num(ms)+' ÷ '+num(x.M)+'</p>','<p><b>Mol = '+mo+' mol</b></p>']}
+  L.push('<p>Sambung: bilangan zarah = '+mo+' × 6.02 × 10²³<br><b>= '+fmt(mo)+' '+x.u+'</b></p>')}
+ $('m-out').innerHTML='<p>Jisim molar '+x.f+' = <b>'+num(x.M)+' g mol⁻¹</b></p>'+(mai<0?'<p>Pilih nilai diberi, kemudian tekan Langkah seterusnya.</p>':mst>0?L.slice(0,mst).join(''):'<p>Tekan Langkah seterusnya.</p>');
+ $('m-next').disabled=mai<0||mst>=4}
+function stopM(){if(mt){clearInterval(mt);mt=null}$('m-mula').disabled=false}
+$('m-a').onclick=function(){stopM();mmode='a';mst=0;drawM()};
+$('m-b').onclick=function(){stopM();mmode='b';mst=0;drawM()};
+$('m-bahan').onchange=function(){stopM();mai=-1;mst=0;drawM()};
+$('m-next').onclick=function(){stopM();if(mai>=0&&mst<4)mst++;drawM()};
+$('m-reset').onclick=function(){stopM();mmode='a';mai=-1;mst=0;$('m-bahan').value='0';drawM()};
+$('m-mula').onclick=function(){stopM();mai=0;mst=0;drawM();$('m-mula').disabled=true;
+ mt=setInterval(function(){if(mst<4){mst++;drawM()}else if(mai<MUL.length-1){mai++;mst=0;drawM()}else stopM()},900)};
+drawM();
+
+/* 7. kuiz */
 var Q=[
  {q:'1 dozen sama dengan berapa biji?',o:['10','12','6.02 × 10²³','100'],a:1,h:'Satu dulang telur ada 12 biji.'},
  {q:'1 mol zarah mengandungi berapa zarah?',o:['6.02 × 10²³','12','1 × 10²³','60.2'],a:0,h:'Ini pemalar Avogadro. Ingat: 6.02 × 10²³.'},
@@ -329,15 +464,20 @@ var Q=[
  {q:'Bandingkan 1 mol Cu dengan 1 mol H₂O. Pernyataan mana betul?',o:['Bilangan zarah sama, jisim sama','Bilangan zarah berbeza, jisim sama','Bilangan zarah berbeza, jisim berbeza','Bilangan zarah sama, jisim berbeza'],a:3,h:'Satu mol bermaksud bilangan zarah tetap. Setiap jenis zarah ada berat berbeza.'},
  {q:'Apakah zarah asas bagi natrium klorida, NaCl?',o:['Atom','Molekul','Ion tunggal','Unit formula'],a:3,h:'NaCl ialah sebatian ion. Sebatian ion guna unit formula.'},
  {q:'Berapakah bilangan atom dalam 1 mol air, H₂O?',o:['6.02 × 10²³','1.204 × 10²⁴','1.806 × 10²⁴','18'],a:2,h:'1 mol H₂O ada 6.02 × 10²³ molekul. Setiap molekul ada 3 atom (2 H dan 1 O). Darab 3.'},
- {q:'Berapakah bilangan atom oksigen dalam 0.5 mol gas O₂?',o:['3.01 × 10²³','6.02 × 10²³','1.204 × 10²⁴','0.5'],a:1,h:'Molekul O₂ = 0.5 × 6.02 × 10²³ = 3.01 × 10²³. Setiap molekul ada 2 atom. Darab 2.'}
+ {q:'Berapakah bilangan atom oksigen dalam 0.5 mol gas O₂?',o:['3.01 × 10²³','6.02 × 10²³','1.204 × 10²⁴','0.5'],a:1,h:'Molekul O₂ = 0.5 × 6.02 × 10²³ = 3.01 × 10²³. Setiap molekul ada 2 atom. Darab 2.'},
+ {q:'Berapakah jisim molar H₂O? [Ar: H = 1, O = 16]',o:['17 g mol⁻¹','16 g mol⁻¹','18 g mol⁻¹','34 g mol⁻¹'],a:2,h:'Jumlahkan Ar semua atom: 2 × 1 + 1 × 16.'},
+ {q:'Berapakah jisim 2 mol kuprum, Cu? [Ar: Cu = 64]',o:['32 g','128 g','64 g','66 g'],a:1,h:'Jisim = mol × jisim molar = 2 × 64.'},
+ {q:'Berapakah bilangan mol dalam 22 g karbon dioksida, CO₂? [Ar: C = 12, O = 16]',o:['2 mol','44 mol','0.5 mol','22 mol'],a:2,h:'Jisim molar CO₂ = 12 + 2 × 16 = 44. Mol = 22 ÷ 44.'},
+ {q:'Berapakah jisim 0.5 mol natrium klorida, NaCl? [Ar: Na = 23, Cl = 35.5]',o:['58.5 g','117 g','35.5 g','29.25 g'],a:3,h:'Jisim molar NaCl = 23 + 35.5 = 58.5. Jisim = 0.5 × 58.5.'},
+ {q:'Berapakah bilangan molekul dalam 36 g air, H₂O? [Ar: H = 1, O = 16]',o:['6.02 × 10²³','3.612 × 10²⁴','36','1.204 × 10²⁴'],a:3,h:'Jisim molar H₂O = 18. Mol = 36 ÷ 18 = 2. Molekul = 2 × 6.02 × 10²³.'}
 ];
 var qi=-1,sk=0,jwb=false,hintN=0;
 function mulaQ(){qi=0;sk=0;jwb=false;hintN=0;drawQ()}
 function drawQ(){var el=$('q-isi');
  $('q-bar').style.width=(qi<0?0:Math.min(qi,Q.length)/Q.length*100)+'%';
- if(qi<0){el.innerHTML='<p>Tekan Mula untuk 8 soalan.</p><button class="pri" id="q-mula">Mula</button>';
+ if(qi<0){el.innerHTML='<p>Tekan Mula untuk 13 soalan.</p><button class="pri" id="q-mula">Mula</button>';
   $('q-mula').onclick=mulaQ;return}
- if(qi>=Q.length){var t=sk>=7?'Bagus! Anda faham asas mol.':sk>=4?'Baik. Baca semula aktiviti 2 dan 3.':'Cuba lagi. Mulakan dengan aktiviti 1.';
+ if(qi>=Q.length){var t=sk>=11?'Bagus! Anda faham mol, zarah dan jisim molar.':sk>=7?'Baik. Baca semula aktiviti 2 dan 3.':'Cuba lagi. Mulakan dengan aktiviti 1.';
   el.innerHTML='<div class="big">Markah: '+sk+' / '+Q.length+'</div><p>'+t+'</p><button class="pri" id="q-ulang">Ulang</button> <button id="q-reset">Reset</button>';
   $('q-ulang').onclick=mulaQ;$('q-reset').onclick=function(){qi=-1;drawQ()};return}
  var q=Q[qi],h='<p><b>Soalan '+(qi+1)+' / '+Q.length+'</b></p><p>'+q.q+'</p>';
