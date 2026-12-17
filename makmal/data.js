@@ -25,8 +25,8 @@ const BAB=[
 /* A. SIMULASI KIMIA (animasi dan model zarah)
    Tambah: letak fail dalam sims/, kemudian salin satu baris. */
 const SIMULASI=[
- {bab:'T4B3',tajuk:'Konsep Mol Asas: Dozen kepada Mol',sub:'3.1 Konsep Mol dan 3.2 Bilangan Zarah',
-  ringkas:'Bandingkan dozen dengan mol. Tambah mol dan lihat bilangan atom, unit formula dan molekul bagi Cu, NaCl, H₂O dan lain-lain. Jawab kuiz berperingkat.',
+ {bab:'T4B3',tajuk:'Konsep Mol Asas: Dozen kepada Mol',sub:'3.1 Konsep Mol, 3.2 Bilangan Zarah dan Jisim Molar',
+  ringkas:'Bandingkan dozen dengan mol. Tambah mol dan lihat bilangan atom, unit formula dan molekul bagi 18 bahan. Kira jisim molar, tukar mol dan jisim dengan penimbang maya, dan jawab kuiz berperingkat.',
   fail:'sims/konsep-mol.html',warna:'#0b6b63',simbol:'6.02 × 10²³',kuiz:'sims/konsep-mol.html#kuiz'},
  {bab:'T5B1',tajuk:'Tindak Balas Penyesaran Logam',sub:'1.1 Pengoksidaan dan Penurunan',
   ringkas:'Pilih logam dan larutan garam. Lihat pemindahan elektron, perubahan warna dan persamaan kimia.',
