@@ -36,7 +36,10 @@ const SIMULASI=[
   fail:'sims/redoks-jarak.html',warna:'#6d4fc2',simbol:'I⁻ → MnO₄⁻',kuiz:'sims/redoks-jarak.html#kuiz'},
  {bab:'T4B2',tajuk:'Atom Evolution: The Journey of Atomic Discovery',sub:'2.2 Perkembangan Model Atom',
   ringkas:'Tonton model atom berubah dari Dalton hingga Chadwick. Lihat zarah subatom muncul, kenali saintis dan main ATOM QUEST.',
-  fail:'sims/atom-evolution.html',warna:'#0b1f3a',simbol:'p⁺ n⁰ e⁻',kuiz:'sims/atom-evolution.html#kuiz'}
+  fail:'sims/atom-evolution.html',warna:'#0b1f3a',simbol:'p⁺ n⁰ e⁻',kuiz:'sims/atom-evolution.html#kuiz'},
+ {bab:'T4B2',tajuk:'Isotope Mission: Bagaimana Isotop Mengubah Kehidupan Kita?',sub:'2.4 Isotop dan Penggunaannya',
+  ringkas:'Selesaikan 8 misi dunia sebenar, kenali 8 isotop, padankan isotop dengan aplikasi, tonton animasi dan jawab cabaran berpemasa.',
+  fail:'sims/isotope-mission.html',warna:'#0b1f3a',simbol:'⁶⁰₂₇Co ¹³¹₅₃I',kuiz:'sims/isotope-mission.html#cabaran'}
 ];
 
 /* B. EKSPERIMEN MAYA (radas, bahan, prosedur, pemerhatian)
