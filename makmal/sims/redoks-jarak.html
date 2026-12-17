@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redox Electron Transfer Lab – KIMIA Interactive Learning Hub</title>
 <meta name="claude:search" content="Simulasi makmal maya kimia Tingkatan 5 KSSM Bab 1 Keseimbangan Redoks. Pemindahan elektron pada suatu jarak dalam tiub-U dengan asid sulfurik, elektrod karbon, dawai penyambung dan galvanometer. Pilih agen pengoksidaan (KMnO4, K2Cr2O7, Cl2, Br2, FeCl3, H2O2) dan agen penurunan (KI, KBr, FeSO4, Zn, SO2); pasangan disahkan dengan keupayaan elektrod piawai. Animasi elektron melalui litar luar, ion melalui titian elektrolit, setengah persamaan, persamaan ion keseluruhan, kuiz padanan seret dan lukis susunan radas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f4fd,#120d22);--card:light-dark(#ffffff,#1c1533);--ink:light-dark(#0b1f3a,#ece8f7);--mut:light-dark(#4f5873,#b4abd0);
@@ -16,7 +14,7 @@
 --el:#f5c400}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
 h1,h2,h3{line-height:1.15;margin:0}
 button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px;font-weight:600}
 button:hover:not(:disabled){border-color:var(--tq)}
@@ -68,7 +66,7 @@ section>h2{font-size:clamp(22px,3vw,28px);margin-bottom:4px}
 .info2>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 .info2 dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:15px}
 .info2 dt{color:var(--mut)}.info2 dd{margin:0;font-weight:600}
-.eqn{font-family:"Cambria Math","STIX Two Math",Lexend,serif;font-size:17px;font-weight:600;white-space:normal}
+.eqn{font-family:"Cambria Math","STIX Two Math",Inter,serif;font-size:17px;font-weight:600;white-space:normal}
 details.mx{margin-top:12px}
 details.mx summary{cursor:pointer;font-weight:700;color:var(--tqt);min-height:44px;display:flex;align-items:center}
 .mxwrap{overflow-x:auto}
@@ -171,7 +169,7 @@ table.mx td button.y{color:var(--ok)}table.mx td button.n{color:var(--bad)}
 footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.eqs.on,.eqs .dots i,.slot .d.bad{animation:none}}
 </style>
-</head>
+<style>@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}</style></head>
 <body>
 <header>
  <div class="wrap">
@@ -459,8 +457,8 @@ function buildScene(){
   <rect x="58" y="430" width="22" height="22" rx="4" fill="#5a6475"/>
   <rect x="78" y="436" width="186" height="9" rx="3" fill="#8a94a6"/>
   <rect x="258" y="420" width="10" height="42" rx="3" fill="#5a6475"/>
-  <text x="70" y="190" font-size="13" fill="#4f5873" text-anchor="middle" font-family="Lexend,system-ui">Kaki retort</text>
-  <text x="170" y="474" font-size="13" fill="#4f5873" text-anchor="middle" font-family="Lexend,system-ui">Pengapit</text>
+  <text x="70" y="190" font-size="13" fill="#4f5873" text-anchor="middle" font-family="Inter,system-ui">Kaki retort</text>
+  <text x="170" y="474" font-size="13" fill="#4f5873" text-anchor="middle" font-family="Inter,system-ui">Pengapit</text>
  </g>
  <!-- tiub-U kaca -->
  <g data-comp="tiub" pointer-events="stroke">
@@ -480,8 +478,8 @@ function buildScene(){
  <g id="ionArrows" pointer-events="none" opacity="0">
   <path d="M${YE-35},470 A135,135 0 0 1 ${XE+35},470" transform="translate(0,0)" fill="none" stroke="#1f5fbf" stroke-width="4" stroke-dasharray="10 6" marker-end="url(#ah)"/>
   <path d="M${XE-35},470 A205,205 0 0 0 ${YE+35},470" fill="none" stroke="#e53935" stroke-width="4" stroke-dasharray="10 6" marker-end="url(#ah)"/>
-  <text x="500" y="500" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5fbf" font-family="Lexend,system-ui">← SO₄²⁻ ke X</text>
-  <text x="500" y="524" text-anchor="middle" font-size="15" font-weight="700" fill="#e53935" font-family="Lexend,system-ui">H⁺ ke Y →</text>
+  <text x="500" y="500" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5fbf" font-family="Inter,system-ui">← SO₄²⁻ ke X</text>
+  <text x="500" y="524" text-anchor="middle" font-size="15" font-weight="700" fill="#e53935" font-family="Inter,system-ui">H⁺ ke Y →</text>
  </g>
  <g id="pMig" pointer-events="none"></g>
  <g id="pSol" pointer-events="none"></g>
@@ -500,8 +498,8 @@ function buildScene(){
  <g id="eArrows" opacity="0" pointer-events="none">
   <path d="M370,104 H430" stroke="#b38f00" stroke-width="3" marker-end="url(#ahE)"/>
   <path d="M570,104 H630" stroke="#b38f00" stroke-width="3" marker-end="url(#ahE)"/>
-  <text x="400" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6d00" font-family="Lexend,system-ui">e⁻</text>
-  <text x="600" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6d00" font-family="Lexend,system-ui">e⁻</text>
+  <text x="400" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6d00" font-family="Inter,system-ui">e⁻</text>
+  <text x="600" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6d00" font-family="Inter,system-ui">e⁻</text>
  </g>
  <!-- klip buaya -->
  <g data-comp="klip">
@@ -513,26 +511,26 @@ function buildScene(){
   <rect x="440" y="8" width="120" height="90" rx="12" fill="#0b1f3a"/>
   <path d="M452,84 A48,48 0 0 1 548,84" fill="#fdfcf7" stroke="#c9cfdb"/>
   <g stroke="#0b1f3a" stroke-width="1.5">${[-40,-20,0,20,40].map(a=>{const r=a*Math.PI/180;return `<line x1="${500+40*Math.sin(r)}" y1="${84-40*Math.cos(r)}" x2="${500+46*Math.sin(r)}" y2="${84-46*Math.cos(r)}"/>`}).join('')}</g>
-  <text x="500" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#0b1f3a" font-family="Lexend,system-ui">G</text>
+  <text x="500" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#0b1f3a" font-family="Inter,system-ui">G</text>
   <line id="needle" x1="500" y1="84" x2="500" y2="44" stroke="#d62828" stroke-width="3" stroke-linecap="round"/>
   <circle cx="500" cy="84" r="4" fill="#0b1f3a"/>
   <rect x="463" y="96" width="10" height="10" fill="#c9a227"/><rect x="527" y="96" width="10" height="10" fill="#c9a227"/>
  </g>
  <g id="pE" pointer-events="none"></g>
  <!-- label -->
- <g font-family="Lexend,system-ui" pointer-events="none">
+ <g font-family="Inter,system-ui" pointer-events="none">
   <text x="${XE}" y="${TOP-6}" text-anchor="middle" font-size="0">.</text>
   <g id="lblX"></g><g id="lblY"></g>
   <text x="500" y="446" text-anchor="middle" font-size="14" font-weight="700" fill="#33476b">Asid sulfurik cair, H₂SO₄</text>
   <text x="500" y="464" text-anchor="middle" font-size="12" fill="#4f5873">(titian elektrolit)</text>
  </g>
- <g id="hX" font-family="Cambria Math,STIX Two Math,Lexend,serif" pointer-events="none"></g>
- <g id="hY" font-family="Cambria Math,STIX Two Math,Lexend,serif" pointer-events="none"></g>
+ <g id="hX" font-family="Cambria Math,STIX Two Math,Inter,serif" pointer-events="none"></g>
+ <g id="hY" font-family="Cambria Math,STIX Two Math,Inter,serif" pointer-events="none"></g>
  `;
  sv.addEventListener('click',onSceneClick);
 }
 function sceneLabels(){
- const {o,r}=cur, F='Lexend,system-ui';
+ const {o,r}=cur, F='Inter,system-ui';
  const elName=r.metal?'Elektrod zink X':'Elektrod karbon X';
  $('#lblX').innerHTML=`<text x="262" y="158" text-anchor="end" font-size="15" font-weight="700" fill="#0b1f3a" font-family="${F}">${elName}</text>
   <text x="262" y="176" text-anchor="end" font-size="14" font-weight="700" fill="#b42318" font-family="${F}">Anod · terminal negatif (−)</text>
@@ -551,7 +549,7 @@ function sceneLabels(){
  $('#elX').setAttribute('fill',r.metal?'#9aabbf':'#2f3542');
 }
 function wrapTxt(t,x,y,anchor,max){const w=t.split(' ');const L=[];let s='';w.forEach(x=>{if((s+' '+x).trim().length>max){L.push(s.trim());s=x}else s+=' '+x});if(s.trim())L.push(s.trim());
- return L.slice(0,2).map((l,i)=>`<text x="${x}" y="${y+i*17}" text-anchor="${anchor}" font-size="13" fill="#33476b" font-family="Lexend,system-ui">${esc(l)}</text>`).join('')}
+ return L.slice(0,2).map((l,i)=>`<text x="${x}" y="${y+i*17}" text-anchor="${anchor}" font-size="13" fill="#33476b" font-family="Inter,system-ui">${esc(l)}</text>`).join('')}
 
 /* ================= ENJIN ANIMASI ================= */
 const S={state:'idle',speed:1,lvl:2,view:'both',warna:true,eq:true,parts:[],queue:[],eRel:0,eAcc:0,reserved:0,timerA:0,anodeBusy:0,cathBusy:0,needle:0,last:0,narrT:0,zpar:[]};
@@ -559,10 +557,10 @@ const SPEEDS=[.25,.5,1,1.6,2.5];
 const ZX={x0:284,x1:376,ex:XE},ZY={x0:624,x1:716,ex:YE};const ZY0=264,ZY1=410;
 function mk(layer,label,x,y,o={}){
  const g=document.createElementNS(NS,'g');let r=0;
- if(o.e){g.innerHTML=`<circle r="7" fill="url(#gE)" stroke="#8a6d00" stroke-width="1.2"/><text y="3" text-anchor="middle" font-size="8" font-weight="700" fill="#3a2e00" font-family="Lexend,system-ui">e⁻</text>`;r=7}
- else if(o.pill){const w=12+label.length*7;g.innerHTML=`<rect x="${-w/2}" y="-9" width="${w}" height="18" rx="9" fill="${SP[o.base][0]}"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Lexend,system-ui">${label}</text>`;r=w/2}
+ if(o.e){g.innerHTML=`<circle r="7" fill="url(#gE)" stroke="#8a6d00" stroke-width="1.2"/><text y="3" text-anchor="middle" font-size="8" font-weight="700" fill="#3a2e00" font-family="Inter,system-ui">e⁻</text>`;r=7}
+ else if(o.pill){const w=12+label.length*7;g.innerHTML=`<rect x="${-w/2}" y="-9" width="${w}" height="18" rx="9" fill="${SP[o.base][0]}"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Inter,system-ui">${label}</text>`;r=w/2}
  else{const s=SP[label]||['#888',12];r=s[1]*(o.spec?.8:1);const fs=label.length>4?8.5:label.length>2?9.5:10.5;
-  g.innerHTML=`<circle r="${r}" fill="${s[0]}" stroke="#fff" stroke-width="1.5"/><text y="${fs/3+.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff" font-family="Lexend,system-ui">${label}</text>`}
+  g.innerHTML=`<circle r="${r}" fill="${s[0]}" stroke="#fff" stroke-width="1.5"/><text y="${fs/3+.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff" font-family="Inter,system-ui">${label}</text>`}
  layer.appendChild(g);
  const p={g,label,x,y,r,op:o.fadeIn?0:1,top:o.spec?.5:1,vx:rand(-8,8),vy:rand(-8,8),idle:true,side:o.side,kind:o.e?'e':o.pill?'pill':o.spec?'spec':'sp',born:S.t||0,...o};
  S.parts.push(p);place(p);return p;
@@ -781,18 +779,18 @@ const zv=$('#zv');let Z=[];
 function zReset(){
  zv.innerHTML=`<rect x="0" y="0" width="640" height="300" fill="#fff"/>
  <rect x="20" y="60" width="600" height="180" rx="20" fill="rgba(205,225,248,.6)" stroke="#55657d" stroke-width="4"/>
- <text x="30" y="40" font-size="15" font-weight="700" fill="#b42318" font-family="Lexend,system-ui">← ke lengan X (anod −)</text>
- <text x="610" y="40" font-size="15" font-weight="700" fill="#1f5fbf" text-anchor="end" font-family="Lexend,system-ui">ke lengan Y (katod +) →</text>
+ <text x="30" y="40" font-size="15" font-weight="700" fill="#b42318" font-family="Inter,system-ui">← ke lengan X (anod −)</text>
+ <text x="610" y="40" font-size="15" font-weight="700" fill="#1f5fbf" text-anchor="end" font-family="Inter,system-ui">ke lengan Y (katod +) →</text>
  <path d="M440,80 H200" stroke="#1f5fbf" stroke-width="5" marker-end="url(#zah)"/><path d="M200,220 H440" stroke="#e53935" stroke-width="5" marker-end="url(#zah)"/>
  <defs><marker id="zah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
- <text x="320" y="272" text-anchor="middle" font-size="14" fill="#4f5873" font-family="Lexend,system-ui">Tiada elektron dalam larutan. Hanya ion bergerak.</text>
+ <text x="320" y="272" text-anchor="middle" font-size="14" fill="#4f5873" font-family="Inter,system-ui">Tiada elektron dalam larutan. Hanya ion bergerak.</text>
  <g id="zp"></g>`;
  Z=[];const g=zv.querySelector('#zp');
  for(let i=0;i<9;i++){Z.push(zMk(g,'SO₄²⁻',rand(40,600),rand(100,190),-1));Z.push(zMk(g,'H⁺',rand(40,600),rand(110,225),1))}
  Z.forEach(zPl);
 }
 function zMk(g,l,x,y,d){const e=document.createElementNS(NS,'g');const s=SP[l],r=l==='H⁺'?12:20;
- e.innerHTML=`<circle r="${r}" fill="${s[0]}" stroke="#fff" stroke-width="2"/><text y="${l==='H⁺'?4:5}" text-anchor="middle" font-size="${l==='H⁺'?11:12}" font-weight="700" fill="#fff" font-family="Lexend,system-ui">${l}</text>`;g.appendChild(e);return {e,x,y,d,ph:Math.random()*6}}
+ e.innerHTML=`<circle r="${r}" fill="${s[0]}" stroke="#fff" stroke-width="2"/><text y="${l==='H⁺'?4:5}" text-anchor="middle" font-size="${l==='H⁺'?11:12}" font-weight="700" fill="#fff" font-family="Inter,system-ui">${l}</text>`;g.appendChild(e);return {e,x,y,d,ph:Math.random()*6}}
 function zPl(p){p.e.setAttribute('transform',`translate(${p.x.toFixed(1)},${(p.y+Math.sin(p.ph)*4).toFixed(1)})`)}
 function zStep(dt){Z.forEach(p=>{p.x+=p.d*45*dt;p.ph+=dt*3;if(p.x<40)p.x=600;if(p.x>600)p.x=40;zPl(p)})}
 
@@ -886,7 +884,7 @@ function resnapAll(){W.items.forEach(snap)}
 function terms(it){if(it.t==='eX'||it.t==='eY')return [[it.id+':t',it.x,it.y-186]];if(it.t==='galv')return [[it.id+':a',it.x-30,it.y+44],[it.id+':b',it.x+30,it.y+44]];return []}
 function termPos(id){for(const it of W.items)for(const t of terms(it))if(t[0]===id)return t;return null}
 function wsRender(){
- const t=tube(),F='font-family="Lexend,system-ui"';let s=`<defs><marker id="wah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c79a00"/></marker>
+ const t=tube(),F='font-family="Inter,system-ui"';let s=`<defs><marker id="wah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c79a00"/></marker>
   <mask id="wm" maskUnits="userSpaceOnUse"><path d="M-110,-130 V40 A110,110 0 0 0 110,40 V-130" stroke="#fff" stroke-width="56" fill="none"/></mask></defs>
   <rect width="900" height="560" fill="#fff"/><text x="450" y="300" text-anchor="middle" font-size="18" fill="#c9cfdb" ${F}>${W.items.length?'':'Seret komponen dari bank ke sini'}</text>`;
  const order=['retort','tube','ki','mno4','acid','eX','eY','clip','galv','anod','katod'];

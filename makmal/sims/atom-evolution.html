@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atom Evolution: The Journey of Atomic Discovery – KIMIA Interactive Learning Hub</title>
 <meta name="claude:search" content="Aplikasi web interaktif Kimia Tingkatan 4 KSSM Bab 2 Jirim dan Struktur Atom. Atom Evolution: perkembangan model atom Dalton, Thomson, Rutherford, Bohr dan Chadwick dengan animasi transformasi model, eksperimen penyerakan zarah alfa pada kepingan emas, mod Watch the Particles, galeri saintis, perbandingan model, permainan ATOM QUEST lima tahap dengan lencana dan sijil digital, serta rumusan pembelajaran.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
 --bg:#f7f4fd;--card:#ffffff;--ink:#0b1f3a;--mut:#4f5873;--line:#e3daf4;--navy:#0b1f3a;--tq:#14b8b0;--tqt:#0a7f7a;--tqs:#dff6f4;
 --p:#e5383b;--n:#8d99ae;--e:#2f6fe0;--warn:#b4441a;--warns:#fdeee6;--ok:#137a3a;--oks:#e3f6ea;--gold:#f59e0b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
 h1,h2,h3{line-height:1.15;margin:0}
 button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px;font-weight:600}
 button:hover:not(:disabled){border-color:var(--tq)}
@@ -271,7 +269,7 @@ tr.hl td{background:var(--tqs)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}</style></head>
 <body>
 <header>
  <div class="wrap">
@@ -543,7 +541,7 @@ function ePos(i,P,t,cx,cy,R){
 function ball(ctx,x,y,r,col,label,alpha=1){if(r<=0.3||alpha<=0.01)return;ctx.save();ctx.globalAlpha=clamp(alpha);
  const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#ffffffcc');g.addColorStop(.25,col);g.addColorStop(1,shade(col,-.35));
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.lineWidth=Math.max(1,r*.08);ctx.strokeStyle=shade(col,-.45);ctx.stroke();
- if(label&&r>=6.5){ctx.fillStyle='#fff';ctx.font=`700 ${Math.max(8,r*0.95)}px Lexend,system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#0007';ctx.shadowBlur=2;ctx.fillText(label,x,y+r*.05)}
+ if(label&&r>=6.5){ctx.fillStyle='#fff';ctx.font=`700 ${Math.max(8,r*0.95)}px Inter,system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#0007';ctx.shadowBlur=2;ctx.fillText(label,x,y+r*.05)}
  ctx.restore()}
 function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return'#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
 function glow(ctx,x,y,r,a){if(a<=0.01)return;ctx.save();const g=ctx.createRadialGradient(x,y,r*.6,x,y,r*2.1);g.addColorStop(0,`rgba(250,204,21,${0.75*a})`);g.addColorStop(1,'rgba(250,204,21,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*2.1,0,7);ctx.fill();ctx.restore()}
@@ -572,7 +570,7 @@ function drawAtom(c,P,t,o={}){
  if(P.pos>0.01){const pr=R*lerp(0.82,0.12,clamp(P.nuc));ctx.save();ctx.globalAlpha=clamp(P.pos);
   const g=ctx.createRadialGradient(cx-pr*.3,cy-pr*.35,pr*.1,cx,cy,pr);g.addColorStop(0,'#fff0f3');g.addColorStop(.6,'#fbb6c4');g.addColorStop(1,'#ee8aa0');
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,pr,0,7);ctx.fill();ctx.strokeStyle='#d9667f';ctx.lineWidth=Math.max(1.5,R*.012);ctx.stroke();
-  ctx.fillStyle='#b4233f';ctx.font=`800 ${Math.max(10,pr*0.17)}px Lexend,system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#b4233f';ctx.font=`800 ${Math.max(10,pr*0.17)}px Inter,system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
   PLUS.forEach(([px,py])=>ctx.fillText('+',cx+px*pr,cy+py*pr));ctx.restore()}
  // nukleus
  if(P.nuc>0.01){const ns=ease(P.nuc),r=R*0.058*ns,k=ease(P.nN);
@@ -591,7 +589,7 @@ function drawAtom(c,P,t,o={}){
  if(o.labels)callouts(c,P,t,cx,cy,R);
 }
 
-function callout(c,txt,ax,ay,tx,ty){const{ctx,w,h}=c;const fs=clamp(Math.min(w,h)*0.042,11,16);ctx.save();ctx.font=`700 ${fs}px Lexend,system-ui,sans-serif`;
+function callout(c,txt,ax,ay,tx,ty){const{ctx,w,h}=c;const fs=clamp(Math.min(w,h)*0.042,11,16);ctx.save();ctx.font=`700 ${fs}px Inter,system-ui,sans-serif`;
  const tw=ctx.measureText(txt).width+14,th=fs+10;let bx=clamp(tx-tw/2,4,w-tw-4),by=clamp(ty-th/2,4,h-th-4);
  ctx.strokeStyle='#0b1f3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(clamp(ax,bx,bx+tw),clamp(ay,by,by+th));ctx.stroke();
  ctx.fillStyle='#0b1f3a';ctx.beginPath();ctx.arc(ax,ay,3,0,7);ctx.fill();
@@ -614,24 +612,24 @@ function callouts(c,P,t,cx,cy,R){
 function sceneMatter(c,p,t){const{ctx,w,h}=c,cx=w/2,cy=h/2,R=Math.min(w,h)*0.4;
  const z=lerp(1,8.2,ease((p-0.45)/0.55)),r0=R*0.075,gap=r0*2.15,n=7;
  if(p<0.5){ctx.save();ctx.globalAlpha=1-ease((p-0.3)/0.2);ctx.strokeStyle='#6b7fa8';ctx.setLineDash([6,5]);ctx.lineWidth=2;const s=gap*n/2+10;ctx.strokeRect(cx-s,cy-s,s*2,s*2);
-  ctx.setLineDash([]);ctx.fillStyle='#0b1f3a';ctx.font=`700 ${clamp(R*0.1,12,18)}px Lexend,sans-serif`;ctx.textAlign='center';ctx.fillText('Jirim (contoh: kepingan logam)',cx,cy-s-12);ctx.restore()}
+  ctx.setLineDash([]);ctx.fillStyle='#0b1f3a';ctx.font=`700 ${clamp(R*0.1,12,18)}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('Jirim (contoh: kepingan logam)',cx,cy-s-12);ctx.restore()}
  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const dx=(i-3)*gap,dy=(j-3)*gap,cen=i===3&&j===3;
   const x=cx+dx*z,y=cy+dy*z,rr=r0*z;if(x+rr<0||x-rr>w||y+rr<0||y-rr>h)continue;
   const a=cen?1:1-ease((p-0.55)/0.35);const jig=Math.sin(t*3+i*7+j*3)*r0*0.06;daltonBall(ctx,x+jig,y,rr,t,a,'amber',cen&&z>3)}
- if(p>0.75){ctx.save();ctx.globalAlpha=ease((p-0.75)/0.2);ctx.fillStyle='#0b1f3a';ctx.font=`800 ${clamp(R*0.11,13,20)}px Lexend,sans-serif`;ctx.textAlign='center';ctx.fillText('Satu atom',cx,cy+R*0.62*1.0+28>h?h-10:cy+R*0.78);ctx.restore()}}
+ if(p>0.75){ctx.save();ctx.globalAlpha=ease((p-0.75)/0.2);ctx.fillStyle='#0b1f3a';ctx.font=`800 ${clamp(R*0.11,13,20)}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('Satu atom',cx,cy+R*0.62*1.0+28>h?h-10:cy+R*0.78);ctx.restore()}}
 function sceneKnife(c,p,t){const{ctx,w,h}=c,cx=w/2,cy=h/2,R=Math.min(w,h)*0.4;const hit=0.45;
  const shake=p>hit&&p<hit+0.12?Math.sin(p*260)*R*0.025:0;daltonBall(ctx,cx+shake,cy,R*0.62,t,1);
  let k;if(p<hit)k=1-ease(p/hit);else k=ease((p-hit)/0.3)*0.9;
  const kx=cx+R*0.62+8+k*R*0.9,ky=cy-R*0.15-k*R*0.25;ctx.save();ctx.translate(kx,ky);ctx.rotate(-0.25);
  ctx.fillStyle='#cfd8e3';ctx.strokeStyle='#5b6676';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(R*0.55,-R*0.1);ctx.lineTo(R*0.55,R*0.07);ctx.closePath();ctx.fill();ctx.stroke();
  ctx.fillStyle='#7c4a1e';ctx.fillRect(R*0.55,-R*0.08,R*0.32,R*0.13);ctx.restore();
- if(p>hit){const a=1-clamp((p-hit-0.25)/0.3);ctx.save();ctx.globalAlpha=Math.max(a,0);ctx.fillStyle='#b45309';ctx.font=`800 ${clamp(R*0.16,16,30)}px Lexend,sans-serif`;ctx.textAlign='center';ctx.fillText('TING!',cx+R*0.75,cy-R*0.55);ctx.restore()}
- if(p>hit+0.1){ctx.save();ctx.globalAlpha=ease((p-hit-0.1)/0.2);ctx.fillStyle='#0b1f3a';ctx.font=`800 ${clamp(R*0.11,13,20)}px Lexend,sans-serif`;ctx.textAlign='center';ctx.fillText('Tidak boleh dibahagi!',cx,Math.min(h-10,cy+R*0.85));ctx.restore()}}
+ if(p>hit){const a=1-clamp((p-hit-0.25)/0.3);ctx.save();ctx.globalAlpha=Math.max(a,0);ctx.fillStyle='#b45309';ctx.font=`800 ${clamp(R*0.16,16,30)}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('TING!',cx+R*0.75,cy-R*0.55);ctx.restore()}
+ if(p>hit+0.1){ctx.save();ctx.globalAlpha=ease((p-hit-0.1)/0.2);ctx.fillStyle='#0b1f3a';ctx.font=`800 ${clamp(R*0.11,13,20)}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('Tidak boleh dibahagi!',cx,Math.min(h-10,cy+R*0.85));ctx.restore()}}
 function sceneElements(c,p,t){const{ctx,w,h}=c,cx=w/2,cy=h/2,R=Math.min(w,h)*0.4;const fs=clamp(R*0.1,12,18);
  const a1=ease(p/0.3),a2=ease((p-0.4)/0.3);const lx=cx-Math.min(w*0.24,R*1.2),rx=cx+Math.min(w*0.24,R*1.2);
- ctx.save();ctx.textAlign='center';ctx.font=`700 ${fs}px Lexend,sans-serif`;ctx.fillStyle='#0b1f3a';
- ctx.globalAlpha=a1;[-1,0,1].forEach((d,i)=>daltonBall(ctx,lx+d*R*0.34,cy+(i===1?-R*0.25:R*0.1),R*0.17,t+i,a1,'amber'));ctx.globalAlpha=a1;ctx.fillText('Unsur X',lx,cy+R*0.55);ctx.font=`500 ${fs*0.85}px Lexend,sans-serif`;ctx.fillText('atom sama: saiz & jisim sama',lx,cy+R*0.55+fs*1.3);
- ctx.globalAlpha=a2;ctx.font=`700 ${fs}px Lexend,sans-serif`;[-1,0,1].forEach((d,i)=>daltonBall(ctx,rx+d*R*0.3,cy+(i===1?-R*0.22:R*0.1),R*0.12,t+i,a2,'teal'));ctx.globalAlpha=a2;ctx.fillText('Unsur Y',rx,cy+R*0.55);ctx.font=`500 ${fs*0.85}px Lexend,sans-serif`;ctx.fillText('atom berbeza daripada X',rx,cy+R*0.55+fs*1.3);ctx.restore()}
+ ctx.save();ctx.textAlign='center';ctx.font=`700 ${fs}px Inter,sans-serif`;ctx.fillStyle='#0b1f3a';
+ ctx.globalAlpha=a1;[-1,0,1].forEach((d,i)=>daltonBall(ctx,lx+d*R*0.34,cy+(i===1?-R*0.25:R*0.1),R*0.17,t+i,a1,'amber'));ctx.globalAlpha=a1;ctx.fillText('Unsur X',lx,cy+R*0.55);ctx.font=`500 ${fs*0.85}px Inter,sans-serif`;ctx.fillText('atom sama: saiz & jisim sama',lx,cy+R*0.55+fs*1.3);
+ ctx.globalAlpha=a2;ctx.font=`700 ${fs}px Inter,sans-serif`;[-1,0,1].forEach((d,i)=>daltonBall(ctx,rx+d*R*0.3,cy+(i===1?-R*0.22:R*0.1),R*0.12,t+i,a2,'teal'));ctx.globalAlpha=a2;ctx.fillText('Unsur Y',rx,cy+R*0.55);ctx.font=`500 ${fs*0.85}px Inter,sans-serif`;ctx.fillText('atom berbeza daripada X',rx,cy+R*0.55+fs*1.3);ctx.restore()}
 
 /* ---------- Eksperimen kepingan emas ---------- */
 const ALPHA=(()=>{const r=rng(7),a=[];for(let i=0;i<46;i++){let ty=r()<0.8?0:r()<0.75?1:2;if(i===9||i===27)ty=2;if(i===5||i===16||i===34)ty=1;
@@ -641,7 +639,7 @@ function sceneGold(c,p,t){const{ctx,w,h}=c;const fx=w*0.6,fy=h*0.5,Rd=Math.min(w
  ctx.strokeStyle='#22a06b';ctx.lineWidth=Math.max(6,Rd*0.05);ctx.globalAlpha=0.35;ctx.beginPath();ctx.arc(fx,fy,Rd,0.2,Math.PI*2-0.2);ctx.stroke();ctx.globalAlpha=1;
  ctx.fillStyle='#4b5563';ctx.fillRect(sx-24,fy-22,40,44);ctx.fillStyle='#f59e0b';ctx.fillRect(sx+10,fy-5,10,10);
  const fg=ctx.createLinearGradient(fx-5,0,fx+5,0);fg.addColorStop(0,'#b7791f');fg.addColorStop(.5,'#fde68a');fg.addColorStop(1,'#b7791f');ctx.fillStyle=fg;ctx.fillRect(fx-4,fy-Rd*0.55,8,Rd*1.1);
- ctx.fillStyle='#0b1f3a';ctx.font=`700 ${fs}px Lexend,sans-serif`;ctx.textAlign='center';ctx.fillText('Sumber zarah alfa',sx,fy+40);ctx.fillText('Kepingan emas',fx,fy-Rd*0.55-8);
+ ctx.fillStyle='#0b1f3a';ctx.font=`700 ${fs}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('Sumber zarah alfa',sx,fy+40);ctx.fillText('Kepingan emas',fx,fy-Rd*0.55-8);
  ctx.fillStyle='#15803d';ctx.fillText('Skrin pengesan',fx+Rd*0.55,fy+Rd+fs*1.2>h?h-6:fy+Rd+fs*1.2);
  let cnt=[0,0,0];const T=p*1.0;
  ALPHA.forEach(a=>{const tau=(T-a.t0)/0.16;if(tau<0)return;const y0=fy+a.y*Rd*0.9;const d1=fx-(sx+20);
@@ -650,14 +648,14 @@ function sceneGold(c,p,t){const{ctx,w,h}=c;const fx=w*0.6,fy=h*0.5,Rd=Math.min(w
   if(tau>=1)cnt[a.ty]+=done?1:0;
   ctx.fillStyle=done?'rgba(34,160,107,.9)':'#f59e0b';ctx.beginPath();ctx.arc(x,y,done?3.2:4.2,0,7);ctx.fill();
   if(!done){ctx.strokeStyle='rgba(245,158,11,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);const bx=tau<1?x-18:x-Math.cos(a.ang)*18,by=tau<1?y:y-Math.sin(a.ang)*18;ctx.lineTo(bx,by);ctx.stroke()}});
- ctx.font=`600 ${fs}px Lexend,sans-serif`;ctx.textAlign='left';ctx.fillStyle='#0b1f3a';const ly=Math.min(h-8,fy+Rd*0.62+fs*2.2);
+ ctx.font=`600 ${fs}px Inter,sans-serif`;ctx.textAlign='left';ctx.fillStyle='#0b1f3a';const ly=Math.min(h-8,fy+Rd*0.62+fs*2.2);
  const tx=6;ctx.fillText(`Menembusi: ${cnt[0]}`,tx,h-fs*3.2);ctx.fillStyle='#b45309';ctx.fillText(`Terpesong: ${cnt[1]}`,tx,h-fs*1.9);ctx.fillStyle='#b4233f';ctx.fillText(`Melantun balik: ${cnt[2]}`,tx,h-fs*0.6);
  ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(10,12+fs/2,5,0,7);ctx.fill();ctx.fillStyle='#0b1f3a';ctx.fillText('Zarah alfa (bercas positif)',20,14+fs/2+2);
  ctx.restore()}
 function alphaOverlay(c,t){const{ctx,w,h}=c,cx=w/2,cy=h/2,R=Math.min(w,h)*0.4;const lanes=[-0.7,-0.35,0.04,0.38,0.72];ctx.save();
  lanes.forEach((ly,i)=>{const u=((t*0.22+i*0.37)%1.4)-0.2;let x=cx-R*1.6+u*R*3.2,y=cy+ly*R;
   if(i===2&&x>cx-R*0.12){const s=x-(cx-R*0.12);x=cx-R*0.12-s*0.9;y=cy+ly*R-s*0.55}else if(Math.abs(ly)<0.4&&x>cx){y+=(x-cx)*0.18*Math.sign(ly)}
-  ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();ctx.fillStyle='#7c2d12';ctx.font='700 10px Lexend,sans-serif';ctx.textAlign='center';ctx.fillText('α',x,y-8)});ctx.restore()}
+  ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();ctx.fillStyle='#7c2d12';ctx.font='700 10px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('α',x,y-8)});ctx.restore()}
 
 /* ================= GARIS MASA ANIMASI ================= */
 const M=MODELS;
@@ -763,7 +761,7 @@ function drawW(t,dt){const c=fit(wCv);if(!c)return;const sp=0.42*SPEED;
  const st=Math.round(WV.cur);const since=t-WV.arr;const hlT=WST[st].hl;const ha=f<1e-4&&since<4?Math.max(0,1-since/4):(f>0.3?ease(f):0);
  const hk=f>1e-4?WST[b].hl:hlT;
  drawAtom(c,P,t*SPEED,{hl:hk?{type:hk,a:ha}:null,labels:f<1e-4});
- const{ctx,w,h}=c;ctx.save();ctx.fillStyle='#4f5873';ctx.font='600 12px Lexend,sans-serif';ctx.textAlign='right';ctx.fillText('Representasi saintifik · bukan skala sebenar',w-8,h-8);ctx.restore();
+ const{ctx,w,h}=c;ctx.save();ctx.fillStyle='#4f5873';ctx.font='600 12px Inter,sans-serif';ctx.textAlign='right';ctx.fillText('Representasi saintifik · bukan skala sebenar',w-8,h-8);ctx.restore();
  updWUI(st)}
 reg(wCv,drawW);
 
@@ -967,11 +965,11 @@ $('#certPrint').onclick=()=>window.print();
 $('#certPng').onclick=()=>{const W=1400,H=990,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');const tot=total(),b=badgeOf(tot),nm=$('#certName').value.trim()||'Nama Pelajar';
  x.fillStyle='#fffdf6';x.fillRect(0,0,W,H);x.strokeStyle='#b8860b';x.lineWidth=14;x.strokeRect(30,30,W-60,H-60);x.lineWidth=4;x.strokeRect(58,58,W-116,H-116);x.textAlign='center';
  const T=(s,y,f,c='#0b1f3a')=>{x.font=f;x.fillStyle=c;x.fillText(s,W/2,y)};
- T('KIMIA TINGKATAN 4 · BAB 2: JIRIM DAN STRUKTUR ATOM',150,'700 24px Lexend,sans-serif','#8a5300');T('SIJIL PENGHARGAAN',235,'800 66px Lexend,sans-serif','#7c2d12');T('Dengan bangganya diberikan kepada',305,'500 30px Lexend,sans-serif');
- T(nm,395,'800 62px Lexend,sans-serif');x.strokeStyle='#b8860b';x.lineWidth=3;x.beginPath();x.moveTo(330,420);x.lineTo(W-330,420);x.stroke();
- T('kerana berjaya menamatkan kesemua 5 tahap',475,'500 30px Lexend,sans-serif');T('ATOM QUEST: THE SCIENCE ADVENTURE',540,'800 40px Lexend,sans-serif','#5b21b6');
- T(b?b[2]:'⭐',650,'90px sans-serif');T(`${b?b[1].toUpperCase():'PESERTA ATOM QUEST'} · ${tot} / 250 MATA`,730,'800 34px Lexend,sans-serif');
- x.font='500 26px Lexend,sans-serif';x.fillStyle='#4f5873';x.textAlign='left';x.fillText('Tarikh: '+dateStr(),110,880);x.textAlign='right';x.font='700 28px Lexend,sans-serif';x.fillText('MISS HANI 🌸 MRSM GERIK',W-110,880);
+ T('KIMIA TINGKATAN 4 · BAB 2: JIRIM DAN STRUKTUR ATOM',150,'700 24px Inter,sans-serif','#8a5300');T('SIJIL PENGHARGAAN',235,'800 66px Inter,sans-serif','#7c2d12');T('Dengan bangganya diberikan kepada',305,'500 30px Inter,sans-serif');
+ T(nm,395,'800 62px Inter,sans-serif');x.strokeStyle='#b8860b';x.lineWidth=3;x.beginPath();x.moveTo(330,420);x.lineTo(W-330,420);x.stroke();
+ T('kerana berjaya menamatkan kesemua 5 tahap',475,'500 30px Inter,sans-serif');T('ATOM QUEST: THE SCIENCE ADVENTURE',540,'800 40px Inter,sans-serif','#5b21b6');
+ T(b?b[2]:'⭐',650,'90px sans-serif');T(`${b?b[1].toUpperCase():'PESERTA ATOM QUEST'} · ${tot} / 250 MATA`,730,'800 34px Inter,sans-serif');
+ x.font='500 26px Inter,sans-serif';x.fillStyle='#4f5873';x.textAlign='left';x.fillText('Tarikh: '+dateStr(),110,880);x.textAlign='right';x.font='700 28px Inter,sans-serif';x.fillText('MISS HANI 🌸 MRSM GERIK',W-110,880);
  try{const a=document.createElement('a');a.download='sijil-atom-quest.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('Sijil dimuat turun.')}catch(e){toast('Muat turun disekat. Guna butang Cetak.')}};
 
 /* ================= NAVIGASI ================= */
