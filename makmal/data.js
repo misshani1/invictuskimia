@@ -33,7 +33,10 @@ const SIMULASI=[
   fail:'sims/lengkung-naftalena.html',warna:'#c2410c',simbol:'C₁₀H₈',kuiz:'sims/lengkung-naftalena.html#kuiz'},
  {bab:'T5B1',tajuk:'Redox Electron Transfer Lab: Pemindahan Elektron pada Suatu Jarak',sub:'1.1 Pengoksidaan dan Penurunan',
   ringkas:'Pilih agen pengoksidaan dan agen penurunan. Lihat elektron bergerak melalui dawai dan ion bergerak dalam tiub-U.',
-  fail:'sims/redoks-jarak.html',warna:'#6d4fc2',simbol:'I⁻ → MnO₄⁻',kuiz:'sims/redoks-jarak.html#kuiz'}
+  fail:'sims/redoks-jarak.html',warna:'#6d4fc2',simbol:'I⁻ → MnO₄⁻',kuiz:'sims/redoks-jarak.html#kuiz'},
+ {bab:'T4B2',tajuk:'Atom Evolution: The Journey of Atomic Discovery',sub:'2.2 Perkembangan Model Atom',
+  ringkas:'Tonton model atom berubah dari Dalton hingga Chadwick. Lihat zarah subatom muncul, kenali saintis dan main ATOM QUEST.',
+  fail:'sims/atom-evolution.html',warna:'#0b1f3a',simbol:'p⁺ n⁰ e⁻',kuiz:'sims/atom-evolution.html#kuiz'}
 ];
 
 /* B. EKSPERIMEN MAYA (radas, bahan, prosedur, pemerhatian)
