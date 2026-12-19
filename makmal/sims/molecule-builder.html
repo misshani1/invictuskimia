@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ms" class="mosti-hdr-terang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecule Builder – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Molecule Builder (CHEM-FORMULA LAB mod 2): simulasi Kimia Tingkatan 4 KSSM untuk membina molekul daripada atom, mengira atom dan menulis formula molekul. Mod berpandu, bina bebas, cabaran tiga tahap, subskrip, pemapar 2D/3D, pengesan kesilapan dan kuiz 10 soalan.">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#f3f8fc;--card:#fff;--ink:#1d2f5c;--mut:#4a5a7a;--line:#cfe0ec;--tq:#0b6b63;--tqb:#19b5a5;--mint:#d6f3ee;--head:#1f3a82;--navy:#0b1f3a;--blue:#1b4fb8;--warn:#a8420f;--warns:#fdeee6;--ok:#137a3a;--oks:#e3f6ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px;width:100%}
+a{color:var(--tq)}
+.crumb{color:var(--tq);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover:not(:disabled){border-color:var(--tq)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--tq);border-color:var(--tq);color:#fff}
+button[aria-selected=true],button.on{background:var(--tq);border-color:var(--tq);color:#fff}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+select,input[type=text]{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:44px;width:100%;max-width:340px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;color:var(--head);letter-spacing:.5px}
+h2{font-size:clamp(21px,3.4vw,27px);margin:0 0 4px;color:var(--head)}
+h3{font-size:19px;margin:14px 0 6px;color:var(--head)}
+.lead{margin:0 0 12px;color:var(--mut)}
+sub,sup{line-height:0}
+.hero{background:#fff;border:2px solid var(--line);border-left:8px solid var(--tqb);border-radius:16px;padding:14px 18px;margin:4px 0 12px}
+.hero .misi{font-weight:700;color:var(--tq);letter-spacing:1px;margin-top:2px}
+.hero .tag{color:var(--mut);margin:4px 0 0;font-style:italic}
+.labnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.labnav a,.labnav span{border:2px solid var(--line);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.labnav span{background:var(--tq);border-color:var(--tq);color:#fff}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.badge{border:2px dashed var(--line);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;color:var(--mut);background:#f7fafc}
+.badge.on{border:2px solid var(--tq);background:var(--mint);color:var(--tq)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,40px);opacity:0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;transition:.4s;z-index:90;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px}
+#tabs button{flex:0 0 auto;white-space:nowrap}
+main.wrap{flex:1;padding-bottom:30px}
+section.sec{display:none}section.sec.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:.35}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.9)}100%{transform:scale(1)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--mint);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.warnbox{background:var(--warns);color:var(--warn);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.okbox{background:var(--oks);color:var(--ok);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.hint{background:#fff;border:2px solid var(--tqb);border-radius:12px;padding:6px 12px;margin:8px 0 0}
+.big{font-size:clamp(24px,4.5vw,38px);font-weight:700;color:var(--head);margin:6px 0;overflow-wrap:anywhere}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{padding:6px 12px}
+.fm{font-weight:700;color:var(--head);white-space:nowrap}
+button.on .fm,button[aria-selected=true] .fm{color:#fff}
+small.m{color:var(--mut)}
+/* atom */
+.ab{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;font-weight:700;font-size:18px;color:var(--t,#fff);background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--c) 45%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 78%,#000));border:2px solid color-mix(in srgb,var(--c) 70%,#000);flex:0 0 auto;animation:pop .35s ease both;user-select:none;-webkit-user-select:none}
+.ab.s{width:30px;height:30px;font-size:13px}
+.ab.l{width:60px;height:60px;font-size:24px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.acard{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border:2px solid var(--line);border-radius:14px;background:#fff;min-height:112px;text-align:center;font-weight:400;touch-action:none;user-select:none;-webkit-user-select:none}
+.acard b{font-size:15px;color:var(--head)}
+.acard small{color:var(--mut);font-size:12px;line-height:1.2}
+.acard.off{opacity:.4}
+.ghost{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:80;opacity:.92;box-shadow:0 10px 24px #0b1f3a44;border-radius:50%}
+.area{min-height:200px;border:2px dashed #a8dcd5;border-radius:14px;background:#fbfeff;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:flex-start}
+.area.svgbox{display:block;padding:4px}
+.area svg,.mv svg{width:100%;height:auto;display:block;max-height:420px}
+.steps{display:flex;gap:6px;margin:4px 0 10px}
+.steps i{flex:1;height:8px;border-radius:99px;background:#e1ecf4}
+.steps i.on{background:var(--tqb)}
+.stlab{font-size:13px;color:var(--mut);margin:-4px 0 8px;font-weight:600}
+.stp{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:6px 8px;background:#fff}
+.stp b{min-width:26px;text-align:center;font-size:22px}
+.stp button{min-width:44px;padding:4px 10px;font-size:22px;line-height:1}
+.stp .nm{font-size:13px;line-height:1.2;color:var(--mut)}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.tbl{border-collapse:collapse;width:100%}.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+.fv svg{width:100%;height:auto;display:block;touch-action:none;background:#fbfeff;border:2px solid var(--line);border-radius:14px}
+.atm{cursor:grab}
+.atm text{pointer-events:none;font-weight:700}
+.atm.sel>circle.main{stroke:#0b6b63;stroke-width:4}
+.pulse{fill:none;stroke:#f2a900;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:pulse 1.1s ease-in-out infinite}
+.atm{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.bnd{transition:opacity .6s}
+.mv{background:#fbfeff;border:2px solid var(--line);border-radius:14px;padding:4px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.tok{font-size:34px;font-weight:700;color:var(--head);padding:2px 12px;min-height:56px;background:#fff}
+.tok sub{font-size:.6em;display:inline-block}
+.tok.on sub{animation:bump .8s ease}
+.tok.on{color:#fff}
+.bar{height:12px;border-radius:99px;background:#e1ecf4;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--tqb);transition:width .4s}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;font-size:19px}
+.opt.right{background:var(--oks);border-color:var(--ok);color:var(--ok)}.opt.wrong{background:var(--warns);border-color:var(--warn);color:var(--warn)}
+.opt svg{width:100%;max-width:300px;height:auto;display:block}
+.pcard{border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff;text-align:center}
+.pcard svg{width:100%;height:auto;max-height:150px}
+footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../tema-mosti.css">
+</head>
+<body><div class="mosti-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="wrap">
+ <div><a class="crumb" href="../simulasi.html">← Makmal Maya</a><a class="crumb" href="../index.html">Kembali ke Dashboard</a></div>
+ <div class="hero">
+  <nav class="labnav" aria-label="CHEM-FORMULA LAB"><a id="lnkFB" href="formula-builder.html">MOD 1 · Formula Builder</a><span aria-current="page">MOD 2 · Molecule Builder</span></nav>
+  <h1>MOLECULE BUILDER</h1>
+  <div class="misi">CHEM-FORMULA LAB · MOD 2</div>
+  <p class="tag">“Pilih Atom. Bina Molekul. Temui Formula.”</p>
+  <p style="margin:6px 0 0">Bina molekul menggunakan atom.</p>
+  <small style="color:var(--mut)">Kimia Tingkatan 4 · Bab 3 · 3.3 Formula Kimia</small>
+  <div class="badges" id="score"></div>
+  <div class="row"><button id="resetAll">Reset sesi</button></div>
+ </div>
+</header>
+<main class="wrap">
+ <nav id="tabs" role="tablist" aria-label="Mod dan seksyen"></nav>
+ <section class="sec" id="s1"></section>
+ <section class="sec" id="s2"></section>
+ <section class="sec" id="s3"></section>
+ <section class="sec" id="s4"></section>
+ <section class="sec" id="s5"></section>
+ <section class="sec" id="s6"></section>
+ <section class="sec" id="s7"></section>
+</main>
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* ===== DATA ===== */
+const EL={
+ H:{n:'Hidrogen',z:1,c:'#ffffff',t:'#0b1f3a',r:.30,w:'putih'},
+ C:{n:'Karbon',z:6,c:'#3b4150',t:'#ffffff',r:.42,w:'kelabu gelap'},
+ N:{n:'Nitrogen',z:7,c:'#2f5fe0',t:'#ffffff',r:.40,w:'biru'},
+ O:{n:'Oksigen',z:8,c:'#e0372f',t:'#ffffff',r:.40,w:'merah'},
+ S:{n:'Sulfur',z:16,c:'#f2c230',t:'#0b1f3a',r:.52,w:'kuning'},
+ Cl:{n:'Klorin',z:17,c:'#3dbb5a',t:'#0b1f3a',r:.52,w:'hijau'},
+ P:{n:'Fosforus',z:15,c:'#f28c1c',t:'#0b1f3a',r:.50,w:'jingga'}
+};
+const ORD=['H','C','N','O','S','Cl','P'];
+const VAL={H:[1],C:[4],N:[3],O:[2],S:[2,4,6],Cl:[1],P:[3,5]};
+const NUM=['sifar','satu','dua','tiga','empat','lima','enam','tujuh','lapan','sembilan'];
+const fmt=s=>String(s).replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>');
+const F=s=>'<span class="fm">'+fmt(s)+'</span>';
+const lc=s=>s.toLowerCase();
+const enm=e=>lc(EL[e].n);
+/* Molekul disahkan. A=[unsur,x,y] (2D, y ke bawah), B=[i,j,tertib ikatan], P3=koordinat 3D */
+const T=[
+{id:'H2',nm:'Hidrogen',mf:'H2',f:'H2',sh:'Garis lurus',st:'H–H',A:[['H',-.55,0],['H',.55,0]],B:[[0,1,1]],P3:[[-.55,0,0],[.55,0,0]]},
+{id:'O2',nm:'Oksigen',mf:'O2',f:'O2',sh:'Garis lurus',st:'O=O',A:[['O',-.65,0],['O',.65,0]],B:[[0,1,2]],P3:[[-.65,0,0],[.65,0,0]]},
+{id:'N2',nm:'Nitrogen',mf:'N2',f:'N2',sh:'Garis lurus',st:'N≡N',A:[['N',-.6,0],['N',.6,0]],B:[[0,1,3]],P3:[[-.6,0,0],[.6,0,0]]},
+{id:'HCl',nm:'Hidrogen klorida',mf:'HCl',f:'HCl',sh:'Garis lurus',st:'H–Cl',A:[['H',-.75,0],['Cl',.75,0]],B:[[0,1,1]],P3:[[-.75,0,0],[.75,0,0]]},
+{id:'H2O',nm:'Air',mf:'H2O',f:'H2O',sh:'Bengkok (sudut kira-kira 104.5°)',st:'H–O–H',A:[['H',-.82,.35],['O',0,-.25],['H',.82,.35]],B:[[0,1,1],[1,2,1]],P3:[[-.82,.35,0],[0,-.25,0],[.82,.35,0]]},
+{id:'CO2',nm:'Karbon dioksida',mf:'CO2',f:'CO2',sh:'Garis lurus (180°)',st:'O=C=O',A:[['O',-1.25,0],['C',0,0],['O',1.25,0]],B:[[0,1,2],[1,2,2]],P3:[[-1.25,0,0],[0,0,0],[1.25,0,0]]},
+{id:'NH3',nm:'Ammonia',mf:'NH3',f:'NH3',sh:'Piramid segi tiga',st:'N dengan tiga ikatan N–H',A:[['N',0,0],['H',0,-1.1],['H',-.95,.55],['H',.95,.55]],B:[[0,1,1],[0,2,1],[0,3,1]],P3:[[0,-.3,0],[0,.35,.95],[.82,.35,-.475],[-.82,.35,-.475]]},
+{id:'CH4',nm:'Metana',mf:'CH4',f:'CH4',sh:'Tetrahedron (109.5°)',st:'C dengan empat ikatan C–H',A:[['C',0,0],['H',0,-1.1],['H',0,1.1],['H',-1.1,0],['H',1.1,0]],B:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],P3:[[0,0,0],[.62,.62,.62],[.62,-.62,-.62],[-.62,.62,-.62],[-.62,-.62,.62]]},
+{id:'SO2',nm:'Sulfur dioksida',mf:'SO2',f:'SO2',sh:'Bengkok',st:'O=S=O',A:[['O',-1.05,.4],['S',0,-.3],['O',1.05,.4]],B:[[0,1,2],[1,2,2]],P3:[[-1.05,.4,0],[0,-.3,0],[1.05,.4,0]]},
+{id:'SO3',nm:'Sulfur trioksida',mf:'SO3',f:'SO3',sh:'Satah segi tiga (120°)',st:'S dengan tiga ikatan S=O',A:[['S',0,0],['O',0,-1.25],['O',-1.08,.625],['O',1.08,.625]],B:[[0,1,2],[0,2,2],[0,3,2]],P3:[[0,0,0],[0,-1.25,0],[-1.08,.625,0],[1.08,.625,0]]},
+{id:'H2SO4',nm:'Asid sulfurik',mf:'H2SO4',f:'H2SO4',sh:'Struktur ringkas 2D',st:'S dengan dua S=O dan dua S–O–H',A:[['S',0,0],['O',0,-1.25],['O',0,1.25],['O',-1.3,0],['H',-2,.65],['O',1.3,0],['H',2,.65]],B:[[0,1,2],[0,2,2],[0,3,1],[3,4,1],[0,5,1],[5,6,1]]},
+{id:'HNO3',nm:'Asid nitrik',mf:'HNO3',f:'HNO3',sh:'Struktur ringkas 2D',st:'N dengan dua N=O dan satu N–O–H',note:'Struktur ringkas tanpa cas formal.',A:[['N',0,0],['O',-1.25,0],['H',-1.95,.65],['O',.9,-1.05],['O',.9,1.05]],B:[[0,1,1],[1,2,1],[0,3,2],[0,4,2]]},
+{id:'CH3COOH',nm:'Asid etanoik',mf:'C2H4O2',f:'CH3COOH',sh:'Struktur ringkas 2D',st:'CH₃–C(=O)–O–H',note:'C₂H₄O₂ ialah formula molekul. CH₃COOH ialah formula struktur ringkas yang menunjukkan kumpulan atom.',A:[['C',-1.3,0],['H',-1.3,-1.05],['H',-1.3,1.05],['H',-2.4,0],['C',0,0],['O',0,-1.2],['O',1.15,.7],['H',1.95,.35]],B:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[4,5,2],[4,6,1],[6,7,1]]},
+{id:'PCl3',nm:'Fosforus triklorida',mf:'PCl3',f:'PCl3',sh:'Piramid segi tiga',st:'P dengan tiga ikatan P–Cl',A:[['P',0,0],['Cl',0,-1.4],['Cl',-1.2,.7],['Cl',1.2,.7]],B:[[0,1,1],[0,2,1],[0,3,1]],P3:[[0,-.4,0],[0,.5,1.2],[1.04,.5,-.6],[-1.04,.5,-.6]]},
+{id:'C2H5OH',nm:'Etanol',mf:'C2H6O',f:'C2H5OH',sh:'Struktur ringkas 2D',st:'CH₃–CH₂–O–H',note:'C₂H₆O ialah formula molekul. C₂H₅OH ialah formula struktur ringkas. Tahu tak? Dimetil eter juga C₂H₆O, tetapi susunan atomnya berbeza.',A:[['C',-.7,0],['H',-.7,-1.05],['H',-.7,1.05],['H',-1.8,0],['C',.7,0],['H',.7,-1.05],['H',.7,1.05],['O',1.9,0],['H',2.55,.6]],B:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[4,5,1],[4,6,1],[4,7,1],[7,8,1]]},
+{id:'H2O2',nm:'Hidrogen peroksida',mf:'H2O2',f:'H2O2',sh:'Struktur ringkas 2D',st:'H–O–O–H',A:[['H',-1.45,.55],['O',-.7,0],['O',.7,0],['H',1.45,.55]],B:[[0,1,1],[1,2,1],[2,3,1]]},
+{id:'H2S',nm:'Hidrogen sulfida',mf:'H2S',f:'H2S',sh:'Bengkok',st:'H–S–H',A:[['H',-.85,.4],['S',0,-.3],['H',.85,.4]],B:[[0,1,1],[1,2,1]]},
+{id:'CO',nm:'Karbon monoksida',mf:'CO',f:'CO',sh:'Garis lurus',st:'C≡O (ikatan datif tidak ditunjukkan)',noFree:true,A:[['C',-.6,0],['O',.6,0]],B:[[0,1,3]]}
+];
+const BY=Object.fromEntries(T.map(t=>[t.id,t]));
+T.forEach(t=>{t.cnt={};t.A.forEach(a=>t.cnt[a[0]]=(t.cnt[a[0]]||0)+1);t.tot=t.A.length});
+const sig=c=>Object.keys(c).filter(k=>c[k]>0).sort().map(k=>k+c[k]).join(',');
+const SIGS={};T.forEach(t=>{(SIGS[sig(t.cnt)]=SIGS[sig(t.cnt)]||[]).push(t)});
+const sum=c=>Object.values(c).reduce((a,b)=>a+b,0);
+function hill(c){let ks=Object.keys(c).filter(k=>c[k]>0);const hasC=ks.includes('C');ks.sort((a,b)=>{if(hasC){if(a==='C')return -1;if(b==='C')return 1;if(a==='H')return -1;if(b==='H')return 1}return a<b?-1:1});return ks.map(k=>k+(c[k]>1?c[k]:'')).join('')}
+const fcounts=c=>{const s=SIGS[sig(c)];return s?s[0].mf:hill(c)};
+const LV=[['H2','O2','N2','HCl','H2O'],['CO2','NH3','CH4','SO2','SO3'],['H2SO4','HNO3','CH3COOH','PCl3','C2H5OH']];
+const LVN=['Asas','Pertengahan','Lanjutan'];
+const VIEW=['H2','O2','N2','H2O','CO2','NH3','CH4','HCl','SO2','SO3'];
+/* ===== SESI ===== */
+let S={ch:[[],[],[]],qz:{i:0,a:[],on:false}};
+try{const r=JSON.parse(sessionStorage.getItem('mb1')||'null');if(r&&r.ch&&r.qz)S=r}catch(e){}
+const save=()=>{try{sessionStorage.setItem('mb1',JSON.stringify(S))}catch(e){}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+/* ===== PAPARAN MOLEKUL (SVG) ===== */
+let UID=0;
+const mix=(hex,p,to)=>{const n=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const a=n(hex),b=to==='w'?[255,255,255]:[0,0,0];return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*p).toString(16).padStart(2,'0')).join('')};
+function molSVG(m,o={}){
+ const W=o.w||360,H=o.h||260,mode=o.mode||'2d',use3=mode==='3d'&&m.P3,id='m'+(++UID);
+ const src=m.A.map((a,i)=>use3?m.P3[i].slice():[a[1],a[2],0]);
+ const mn=[0,1,2].map(k=>Math.min(...src.map(p=>p[k]))),mx=[0,1,2].map(k=>Math.max(...src.map(p=>p[k])));
+ const ctr=[0,1,2].map(k=>(mn[k]+mx[k])/2);
+ let sc;
+ if(use3){let R=0;src.forEach(p=>{R=Math.max(R,Math.hypot(p[0]-ctr[0],p[1]-ctr[1],p[2]-ctr[2]))});sc=Math.min(W,H)*.5/(R+.7)}
+ else sc=Math.min((W-30)/(mx[0]-mn[0]+1.3),(H-24)/(mx[1]-mn[1]+1.3));
+ sc=Math.min(sc,use3?95:80);
+ const rx=o.rx||0,ry=o.ry||0,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
+ const P=src.map(p=>{let x=p[0]-ctr[0],y=p[1]-ctr[1],z=p[2]-ctr[2];if(use3){const x1=x*cy+z*sy,z1=-x*sy+z*cy;const y1=y*cx-z1*sx,z2=y*sx+z1*cx;x=x1;y=y1;z=z2}return{x:W/2+x*sc,y:H/2+y*sc,z}});
+ const R=P.map((p,i)=>EL[m.A[i][0]].r*sc*(use3?1+.07*p.z:1));
+ let defs='';
+ if(use3&&!o.skel){[...new Set(m.A.map(a=>a[0]))].forEach(e=>{const c=EL[e].c;defs+=`<radialGradient id="${id}${e}" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="${mix(c,.6,'w')}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${mix(c,.35,'k')}"/></radialGradient>`})}
+ const items=[];
+ m.B.forEach(([i,j,k])=>{
+  const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+  if(d<R[i]*.8+R[j]*.8+2)return;
+  const ux=dx/d,uy=dy/d,x1=a.x+ux*R[i]*.8,y1=a.y+uy*R[i]*.8,x2=b.x-ux*R[j]*.8,y2=b.y-uy*R[j]*.8,nx=-uy,ny=ux;
+  const offs=k===1?[0]:k===2?[-4.5,4.5]:[-7,0,7],sw=k===1?6:k===2?3.6:3;
+  const col=o.skel?'#a9bdd1':'#4d5d7a';
+  items.push({z:(a.z+b.z)/2-.0001,s:`<g class="bnd" style="opacity:${o.anim?0:1}">${offs.map(f=>`<line x1="${(x1+nx*f).toFixed(1)}" y1="${(y1+ny*f).toFixed(1)}" x2="${(x2+nx*f).toFixed(1)}" y2="${(y2+ny*f).toFixed(1)}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`).join('')}</g>`});
+ });
+ m.A.forEach((a,i)=>{
+  const e=a[0],r=R[i],p=P[i];let sx0=p.x,sy0=p.y;
+  if(o.anim){sx0=W*(.1+.8*(((i*7+3)%9)/8));sy0=H*(i%2?.18:.8)}
+  const hl=o.hl,dim=hl&&hl!==e,on=hl&&hl===e;
+  const fill=o.skel?'#f3f8fc':use3?`url(#${id}${e})`:EL[e].c;
+  const stroke=o.skel?'#a9bdd1':mix(EL[e].c,.45,'k');
+  const fs=Math.max(12,r*(e.length>1?.85:1.05));
+  items.push({z:p.z,s:`<g class="atm" data-i="${i}" data-fx="${p.x.toFixed(1)}" data-fy="${p.y.toFixed(1)}" style="transform:translate(${sx0.toFixed(1)}px,${sy0.toFixed(1)}px);opacity:${dim?.28:1}">${on?`<circle class="pulse" r="${(r+7).toFixed(1)}"/>`:''}<circle class="main" r="${r.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="2.5"${o.skel?' stroke-dasharray="5 4"':''}/>${o.skel?'':`<text text-anchor="middle" dominant-baseline="central" font-size="${fs.toFixed(1)}" fill="${EL[e].t}" ${use3?'':''}>${e}</text>`}</g>`});
+ });
+ items.sort((a,b)=>a.z-b.z);
+ const lab=`${m.f} ${m.nm}: ${Object.keys(m.cnt).map(k=>m.cnt[k]+' atom '+k).join(', ')}`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lab}" font-family="Inter,system-ui,sans-serif"><defs>${defs}</defs>${items.map(x=>x.s).join('')}</svg>`;
+}
+function playAnim(box){
+ const svg=$('svg',box);if(!svg)return;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  $$('.atm',svg).forEach(g=>{g.style.transform=`translate(${g.dataset.fx}px,${g.dataset.fy}px)`});
+  setTimeout(()=>$$('.bnd',svg).forEach(b=>b.style.opacity=1),900);
+ }));
+}
+function showMol(box,m,o={}){box.innerHTML=molSVG(m,Object.assign({anim:true},o));playAnim(box)}
+const abub=(e,cls='')=>`<span class="ab ${cls}" style="--c:${EL[e].c};--t:${EL[e].t}" title="${EL[e].n} (${e})">${e}</span>`;
+/* ===== PENGESAN ===== */
+function diff(t,c){const miss=[],extra=[],wrong=[];new Set([...Object.keys(t.cnt),...Object.keys(c)]).forEach(e=>{const n=t.cnt[e]||0,h=c[e]||0;if(!n&&h>0)wrong.push(e);else if(h<n)miss.push(e);else if(h>n)extra.push(e)});return{miss,extra,wrong,ok:!miss.length&&!extra.length&&!wrong.length}}
+function detect(t,c,mode){
+ const total=sum(c);if(!total)return{empty:true};
+ const d=diff(t,c);if(d.ok)return{ok:true};
+ const nm=lc(t.nm),built=SIGS[sig(c)]?SIGS[sig(c)][0]:null,isF=mode==='f',what=isF?'Formula anda':'Anda telah membina';
+ const main=built?`${isF?'Formula anda ialah':'Anda telah membina'} ${F(built.mf)} (${lc(built.nm)}), bukan ${F(t.f)} (${nm}).`:`${isF?'Formula anda ialah':'Gabungan atom anda ialah'} ${F(fcounts(c))}, bukan ${F(t.f)} (${nm}). Tidak semua gabungan atom membentuk molekul yang sebenar.`;
+ const iss=[];
+ if(d.wrong.length)iss.push(isF?`Simbol unsur salah: ${d.wrong.map(e=>EL[e].n).join(', ')} tiada dalam ${nm}.`:`Unsur salah: ${d.wrong.map(enm).join(', ')} tiada dalam ${nm}.`);
+ d.miss.forEach(e=>iss.push(isF?((c[e]||0)?`Subskrip ${e} terlalu kecil.`:`Simbol ${e} hilang.`):((c[e]||0)?`Bilangan atom ${enm(e)} kurang.`:`Atom ${enm(e)} hilang.`)));
+ d.extra.forEach(e=>iss.push(isF?`Subskrip ${e} terlalu besar.`:`Atom ${enm(e)} berlebihan.`));
+ const bad=[...d.wrong,...d.miss,...d.extra];
+ const h1=isF?`Periksa subskrip dan simbol untuk: ${bad.map(enm).join(', ')}.`:`Periksa bilangan atom: ${bad.map(enm).join(', ')}.`;
+ const h2=bad.map(e=>t.cnt[e]?`${t.nm} mengandungi ${lc(NUM[t.cnt[e]]).toUpperCase()} (${t.cnt[e]}) atom ${enm(e)}.`:`${t.nm} tidak mengandungi atom ${enm(e)}.`).join(' ');
+ return{ok:false,main,iss,hints:[h1,h2]};
+}
+function verdict(res,tier){
+ if(res.empty)return `<div class="warnbox">Pilih sekurang-kurangnya satu atom dahulu.</div>`;
+ if(res.ok)return '';
+ return `<div class="warnbox" role="alert"><b>BELUM TEPAT!</b><br>${res.main}<ul style="margin:6px 0 0;padding-left:20px">${res.iss.map(x=>`<li>${x}</li>`).join('')}</ul></div>${res.hints.slice(0,Math.max(1,tier)).map((h,i)=>`<div class="hint"><b>Petunjuk ${i+1}:</b> ${h}</div>`).join('')}`;
+}
+function parseFormula(raw){
+ let s=raw.replace(/[₀-₉]/g,ch=>String(ch.charCodeAt(0)-8320)).replace(/\s+/g,'');
+ const out={c:{},msgs:[],s};
+ if(!s){out.empty=true;return out}
+ if(/^\d/.test(s)){out.msgs.push('Nombor di hadapan ialah pekali (bilangan molekul). Formula satu molekul tidak ada pekali.');s=s.replace(/^\d+/,'')}
+ const re=/([A-Z][a-z]?)(\d*)/y;let pos=0,m;
+ while(pos<s.length&&(re.lastIndex=pos,m=re.exec(s))){
+  const sym=m[1],n=m[2];pos=re.lastIndex;
+  if(!EL[sym]){
+   if(sym.length===2&&EL[sym[0]]&&EL[sym[1].toUpperCase()])out.msgs.push(`${sym} ialah simbol unsur lain. Untuk ${enm(sym[0])} dan ${enm(sym[1].toUpperCase())}, tulis ${sym[0]}${sym[1].toUpperCase()} dengan huruf besar untuk setiap simbol.`);
+   else out.msgs.push(`Simbol ${sym} tiada dalam pustaka atom (H, C, N, O, S, Cl, P).`);
+   out.badsym=true;continue}
+  if(n==='1')out.msgs.push('Jangan tulis subskrip 1.');
+  out.c[sym]=(out.c[sym]||0)+(n?+n:1);
+ }
+ if(pos<s.length){out.msgs.push('Format formula tidak sah. Mulakan setiap simbol dengan huruf besar, kemudian nombor kecil jika perlu.');out.badsym=true}
+ return out;
+}
+function checkFormula(raw,t){
+ const p=parseFormula(raw);if(p.empty)return{empty:true};
+ if(p.badsym)return{ok:false,main:'Formula tidak dapat dibaca.',iss:p.msgs,hints:['Semak huruf besar dan huruf kecil pada simbol unsur.','Contoh format: H2O, CO2, NH3.']};
+ const r=detect(t,p.c,'f');
+ if(r.ok){const ok=raw.replace(/\s+/g,'')!==t.f&&raw.replace(/\s+/g,'')!==t.mf&&p.msgs.length===0;return{ok:true,note:ok?`Bilangan atom betul. Susunan lazim ialah ${F(t.mf)}.`:'',msgs:p.msgs}}
+ r.iss=p.msgs.concat(r.iss);return r;
+}
+/* ===== PERKAKAS ===== */
+function stepperHTML(e,n,act){return `<div class="stp">${abub(e)}<div><div class="nm">${EL[e].n}</div><div style="display:flex;align-items:center;gap:6px"><button data-act="${act}" data-e="${e}" data-d="-1" aria-label="Kurang ${EL[e].n}" ${n<=0?'disabled':''}>−</button><b aria-live="polite">${n}</b><button data-act="${act}" data-e="${e}" data-d="1" aria-label="Tambah ${EL[e].n}" ${n>=9?'disabled':''}>+</button></div></div></div>`}
+function cntList(c){return ORD.filter(e=>c[e]).map(e=>`${c[e]} atom ${enm(e)} (${e})`).join(' + ')}
+function cntTable(c,mol){const els=ORD.filter(e=>c[e]);return `<table class="tbl"><tr><th>Unsur</th><th>Simbol</th><th>Bilangan atom</th></tr>${els.map(e=>`<tr><td>${EL[e].n}</td><td>${abub(e,'s')}</td><td><b>${c[e]}</b></td></tr>`).join('')}<tr><th colspan="2">Jumlah atom</th><th>${sum(c)}</th></tr></table>`}
+const expl=t=>`<ul style="margin:6px 0;padding-left:20px">${ORD.filter(e=>t.cnt[e]).map(e=>`<li>${t.cnt[e]} atom ${enm(e)} (${e})</li>`).join('')}</ul><b>Jumlah = ${t.tot} atom.</b>`;
+/* ===== A. BERPANDU ===== */
+const G={m:0,step:1,sel:{},built:false,att:0,tm:[]};
+const GM=['H2O','CO2','NH3','CH4','HCl'];
+const GS=['Misi','Atom tersedia','Pilih atom','Kawasan bina','Bina','Formula','Penjelasan'];
+function gReset(keepM){G.tm.forEach(clearTimeout);G.tm=[];G.step=1;G.sel={};G.built=false;G.att=0;G.fb=''}
+function gRender(){
+ const t=BY[GM[G.m]],el=Object.keys(t.cnt),tot=sum(G.sel);
+ let h=`<h2>A. Mod Berpandu</h2><p class="lead">Belajar langkah demi langkah. Pilih misi.</p><div class="chips" role="group" aria-label="Pilih misi">${GM.map((id,i)=>`<button data-act="gM" data-i="${i}" class="${i===G.m?'on':''}">${F(BY[id].f)} ${BY[id].nm}</button>`).join('')}</div><div class="card" style="margin-top:12px"><div class="steps" aria-hidden="true">${GS.map((_,i)=>`<i class="${i<G.step?'on':''}"></i>`).join('')}</div><div class="stlab">Langkah ${G.step}/7: ${GS[G.step-1]}</div><h3 style="margin-top:0">Misi: Bina satu molekul ${lc(t.nm)}.</h3>`;
+ if(G.step===1)h+=`<p>Tekan <b>Mula</b>. Kemudian pilih atom yang diperlukan.</p><button class="pri" data-act="gStart">Mula</button>`;
+ else{
+  h+=`<div class="two"><div><h3 style="margin-top:0">Atom tersedia</h3><div class="pal">${el.map(e=>`<button class="acard" data-act="gAdd" data-e="${e}" ${G.built?'disabled':''} aria-label="Tambah atom ${EL[e].n}">${abub(e,'l')}<b>${EL[e].n}</b><small>Simbol ${e} · No. atom ${EL[e].z}</small></button>`).join('')}</div><p class="m"><small class="m">Ketik kad untuk tambah satu atom. Ketik atom dalam kawasan bina untuk buang.</small></p></div><div><h3 style="margin-top:0">Kawasan bina</h3><div class="area ${G.built?'svgbox':''}" id="gArea" aria-live="polite">${G.built?'':(tot?ORD.filter(e=>G.sel[e]).map(e=>Array.from({length:G.sel[e]},()=>`<button data-act="gDel" data-e="${e}" style="border:0;background:none;padding:0;min-height:0" aria-label="Buang atom ${EL[e].n}">${abub(e)}</button>`).join('')).join(''):'<span class="m" style="color:var(--mut)">Belum ada atom dipilih.</span>')}</div></div></div>`;
+  h+=`<div class="row"><button class="pri" data-act="gBuild" ${G.built||!tot?'disabled':''}>Bina molekul</button><button data-act="gReset">Reset</button><button data-act="gAgain" ${G.built?'':'disabled'}>Ulang animasi</button>${G.built&&G.m<GM.length-1?'<button data-act="gNext">Misi seterusnya</button>':''}</div>`;
+  if(tot&&!G.built)h+=`<p class="pv">Dipilih: ${cntList(G.sel)} (${tot} atom).</p>`;
+  h+=`<div id="gFb">${G.fb||''}</div>`;
+  if(G.step>=6)h+=`<div class="def" style="border:2px solid var(--tq);border-radius:14px;padding:12px 16px;margin:10px 0"><div>Formula molekul</div><div class="big">${F(t.f)}</div></div>`;
+  if(G.step>=7)h+=`<div class="note"><b>Penjelasan:</b>${expl(t)}<p style="margin:4px 0 0">Struktur: <b>${t.st}</b>. Formula molekul menunjukkan bilangan sebenar atom setiap unsur dalam satu molekul.</p></div>`;
+ }
+ h+=`</div>`;
+ $('#s1').innerHTML=h;
+ if(G.built&&G.animNow){G.animNow=false;showMol($('#gArea'),t)}
+ else if(G.built)$('#gArea').innerHTML=molSVG(t,{mode:'2d'});
+}
+function gBuildOK(){const t=BY[GM[G.m]];G.built=true;G.animNow=true;G.step=5;G.fb=`<div class="okbox"><b>TEPAT!</b> Atom bergabung melalui ikatan kovalen.</div>`;save();gRender();
+ G.tm.push(setTimeout(()=>{G.step=6;gKeep()},1800),setTimeout(()=>{G.step=7;gKeep()},2800))}
+function gKeep(){const a=$('#gArea');const keep=a&&G.built;G.animNow=false;gRender()}
+/* ===== B. BINA BEBAS ===== */
+const FR={atoms:[],bonds:{},sel:null,ord:1,nid:1,drag:null};
+const bk=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+function frUsed(id){let u=0;Object.keys(FR.bonds).forEach(k=>{const[a,b]=k.split('-').map(Number);if(a===id||b===id)u+=FR.bonds[k]});return u}
+function frCounts(){const c={};FR.atoms.forEach(a=>c[a.el]=(c[a.el]||0)+1);return c}
+function iso(g,t){ // g:{el:[],adj:matrix}, t template
+ const n=g.el.length;if(n!==t.A.length)return false;
+ const ta=Array.from({length:n},()=>Array(n).fill(0));t.B.forEach(([i,j,k])=>{ta[i][j]=ta[j][i]=k});
+ const map=Array(n).fill(-1),used=Array(n).fill(false);
+ const go=i=>{if(i===n)return true;for(let j=0;j<n;j++){if(used[j]||t.A[j][0]!==g.el[i])continue;let ok=true;for(let p=0;p<i;p++)if(g.adj[i][p]!==ta[j][map[p]]){ok=false;break}if(ok){used[j]=true;map[i]=j;if(go(i+1))return true;used[j]=false;map[i]=-1}}return false};
+ return go(0);
+}
+function frAnalyze(){
+ const A=FR.atoms,n=A.length;if(!n)return{k:'empty'};
+ const idx={};A.forEach((a,i)=>idx[a.id]=i);
+ const adj=Array.from({length:n},()=>Array(n).fill(0));
+ Object.keys(FR.bonds).forEach(k=>{const[a,b]=k.split('-').map(Number);adj[idx[a]][idx[b]]=adj[idx[b]][idx[a]]=FR.bonds[k]});
+ const seen=Array(n).fill(false);let comps=0;for(let i=0;i<n;i++)if(!seen[i]){comps++;const st=[i];seen[i]=true;while(st.length){const x=st.pop();for(let y=0;y<n;y++)if(adj[x][y]&&!seen[y]){seen[y]=true;st.push(y)}}}
+ const c=frCounts();
+ if(comps===1&&n>1){const g={el:A.map(a=>a.el),adj};const cand=(SIGS[sig(c)]||[]).filter(t=>!t.noFree);for(const t of cand)if(iso(g,t))return{k:'ok',t,c}}
+ if(comps>1)return{k:'sep',n:comps,c};
+ const used=A.map(a=>frUsed(a.id)),bad=[];A.forEach((a,i)=>{if(!VAL[a.el].includes(used[i]))bad.push({el:a.el,u:used[i],v:VAL[a.el]})});
+ if(n===1)return{k:'one',c};
+ if(bad.length)return{k:'val',bad,c};
+ return{k:'unk',c};
+}
+function frRender(){
+ const a=frAnalyze(),c=frCounts(),tot=FR.atoms.length;
+ let h=`<h2>B. Bina Bebas</h2><p class="lead">Tambah atom. Sambung atom dengan ikatan. Formula dijana secara automatik.</p><div class="two"><div><h3 style="margin-top:0">Pustaka atom</h3><div class="pal" id="frTray">${ORD.map(e=>`<button class="acard" data-e="${e}" aria-label="Tambah atom ${EL[e].n}">${abub(e,'l')}<b>${EL[e].n}</b><small>Simbol ${e} · No. atom ${EL[e].z}<br>${EL[e].w}</small></button>`).join('')}</div><p><small class="m">Seret atom ke kawasan bina, atau ketik kad untuk tambah. Warna hanya membantu; sentiasa baca simbol.</small></p>
+ <h3>Jenis ikatan</h3><div class="chips" role="group" aria-label="Jenis ikatan">${[[1,'Tunggal —'],[2,'Ganda dua ='],[3,'Ganda tiga ≡']].map(([k,l])=>`<button data-act="frOrd" data-o="${k}" class="${FR.ord===k?'on':''}">${l}</button>`).join('')}</div><p><small class="m">Ketik satu atom, kemudian atom kedua untuk sambung. Ketik pasangan yang sama sekali lagi untuk buang ikatan.</small></p></div>
+ <div class="fv"><h3 style="margin-top:0">Kawasan bina</h3><svg id="frSvg" viewBox="0 0 560 360" role="application" aria-label="Kawasan bina molekul"></svg><div class="row"><button data-act="frDelAtom" ${FR.sel?'':'disabled'}>Buang atom terpilih</button><button data-act="frClearB" ${Object.keys(FR.bonds).length?'':'disabled'}>Buang semua ikatan</button><button data-act="frReset">Reset</button><button data-act="frAgain" ${a.k==='ok'?'':'disabled'}>Ulang animasi</button></div><small class="m">Nombor pada atom: ikatan sekarang / ikatan diperlukan.</small></div></div>
+ <div class="card"><div class="two"><div><h3 style="margin-top:0">Kiraan atom</h3>${tot?cntTable(c):'<p class="m" style="color:var(--mut)">Belum ada atom.</p>'}</div><div><h3 style="margin-top:0">Formula</h3>`;
+ if(tot){
+  const fm=a.k==='ok'?a.t.mf:fcounts(c);
+  h+=`<div class="big">${F(fm)}</div><small class="m">${a.k==='ok'?'Formula molekul disahkan.':'Formula berdasarkan kiraan atom sahaja, belum disahkan sebagai molekul.'}</small>`;
+ }else h+='<p class="m" style="color:var(--mut)">Formula akan muncul di sini.</p>';
+ h+=`<div id="frMsg">${frMsg(a)}</div><div class="area svgbox" id="frMol" style="margin-top:8px;min-height:0;${a.k==='ok'?'':'display:none'}"></div></div></div></div>`;
+ $('#s2').innerHTML=h;
+ frDraw();bindTray();
+ if(a.k==='ok'){const b=$('#frMol');if(FR.lastOk!==a.t.id||FR.replay){showMol(b,a.t);FR.replay=false}else b.innerHTML=molSVG(a.t);FR.lastOk=a.t.id}else FR.lastOk=null;
+}
+function frMsg(a){
+ switch(a.k){
+ case'empty':return `<div class="note">Mulakan dengan menambah atom.</div>`;
+ case'one':return `<div class="warnbox">Satu atom sahaja belum membentuk molekul. Tambah dan sambung atom lain.</div>`;
+ case'sep':return `<div class="warnbox">Atom belum bersambung: ada ${a.n} kumpulan berasingan. Sambung semua atom menjadi satu molekul.</div>`;
+ case'val':return `<div class="warnbox"><b>Ikatan tidak sesuai:</b><ul style="margin:4px 0 0;padding-left:20px">${a.bad.slice(0,4).map(b=>`<li>Atom ${enm(b.el)} (${b.el}) ada ${b.u} ikatan; diperlukan ${b.v.join(' atau ')}.</li>`).join('')}</ul></div>`;
+ case'unk':return `<div class="note"><b>Struktur tidak disahkan.</b> Ikatan mengikut peraturan, tetapi gabungan ini tiada dalam senarai molekul disahkan. Tidak semua gabungan atom membentuk molekul yang stabil.</div>`;
+ case'ok':return `<div class="okbox"><b>Molekul disahkan: ${a.t.nm} (${F(a.t.f)}).</b><br>${cntList(a.c)}. Jumlah = ${sum(a.c)} atom.${a.t.note?`<br><small>${a.t.note}</small>`:''}</div>`;
+ }
+}
+function svgPt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function frDraw(){
+ const svg=$('#frSvg');if(!svg)return;
+ let s='<defs><pattern id="gr" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#cfe0ec"/></pattern></defs><rect width="560" height="360" fill="url(#gr)" rx="12"/>';
+ if(!FR.atoms.length)s+='<text x="280" y="180" text-anchor="middle" fill="#4a5a7a" font-size="17" font-family="Inter,sans-serif">Seret atom ke sini atau ketik kad atom</text>';
+ const by={};FR.atoms.forEach(a=>by[a.id]=a);
+ Object.keys(FR.bonds).forEach(k=>{const[i,j]=k.split('-').map(Number),a=by[i],b=by[j],o=FR.bonds[k],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d;const offs=o===1?[0]:o===2?[-5,5]:[-8,0,8];s+=offs.map(f=>`<line x1="${a.x+nx*f}" y1="${a.y+ny*f}" x2="${b.x+nx*f}" y2="${b.y+ny*f}" stroke="#4d5d7a" stroke-width="${o===1?6:o===2?4:3.4}" stroke-linecap="round"/>`).join('')});
+ FR.atoms.forEach(a=>{const e=a.el,r=EL[e].r*68,u=frUsed(a.id),v=VAL[e],good=v.includes(u);
+  s+=`<g class="atm ${FR.sel===a.id?'sel':''}" data-id="${a.id}" style="transition:none;transform:translate(${a.x}px,${a.y}px)"><circle class="main" r="${r}" fill="${EL[e].c}" stroke="${mix(EL[e].c,.45,'k')}" stroke-width="3"/><text text-anchor="middle" dominant-baseline="central" font-size="${e.length>1?r*.85:r*1.05}" fill="${EL[e].t}">${e}</text><g transform="translate(${r*.72},${-r*.78})"><rect x="-14" y="-10" width="28" height="19" rx="9" fill="${good?'#e3f6ea':'#fff'}" stroke="${good?'#137a3a':'#a8420f'}" stroke-width="1.6"/><text text-anchor="middle" dominant-baseline="central" font-size="11" y="0" fill="${good?'#137a3a':'#a8420f'}">${u}/${v.length>1?v[0]+'+':v[0]}</text></g></g>`});
+ svg.innerHTML=s;
+}
+function frAdd(el,x,y){
+ if(FR.atoms.length>=14){toast('Maksimum 14 atom');return}
+ const n=FR.atoms.length;
+ if(x==null){x=90+(n%5)*95+(Math.floor(n/5)%2)*30;y=70+Math.floor(n/5)*100}
+ FR.atoms.push({id:FR.nid++,el,x:Math.max(40,Math.min(520,x)),y:Math.max(40,Math.min(320,y))});frRender();
+}
+function frTap(id){
+ if(FR.sel==null){FR.sel=id;frRender();return}
+ if(FR.sel===id){FR.sel=null;frRender();return}
+ const k=bk(FR.sel,id);
+ if(FR.bonds[k]===FR.ord)delete FR.bonds[k];else FR.bonds[k]=FR.ord;
+ FR.sel=null;frRender();
+}
+function bindTray(){
+ $$('#frTray .acard').forEach(card=>{
+  card.addEventListener('pointerdown',ev=>{
+   ev.preventDefault();const e=card.dataset.e,sx=ev.clientX,sy=ev.clientY;let gh=null;
+   card.setPointerCapture(ev.pointerId);
+   const mv=m=>{if(!gh&&Math.hypot(m.clientX-sx,m.clientY-sy)>8){gh=document.createElement('span');gh.className='ab l ghost';gh.style.cssText=`--c:${EL[e].c};--t:${EL[e].t}`;gh.textContent=e;document.body.appendChild(gh)}if(gh){gh.style.left=m.clientX+'px';gh.style.top=m.clientY+'px'}};
+   const up=m=>{card.removeEventListener('pointermove',mv);card.removeEventListener('pointerup',up);card.removeEventListener('pointercancel',up);
+    if(gh){gh.remove();const svg=$('#frSvg'),r=svg.getBoundingClientRect();if(m.clientX>=r.left&&m.clientX<=r.right&&m.clientY>=r.top&&m.clientY<=r.bottom){const p=svgPt(svg,m);frAdd(e,p.x,p.y)}}
+    else if(m.type==='pointerup')frAdd(e)};
+   card.addEventListener('pointermove',mv);card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+  });
+  card.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();frAdd(card.dataset.e)}});
+ });
+}
+document.addEventListener('pointerdown',ev=>{
+ const g=ev.target.closest&&ev.target.closest('#frSvg .atm');if(!g)return;
+ const svg=$('#frSvg'),id=+g.dataset.id,a=FR.atoms.find(x=>x.id===id),p0=svgPt(svg,ev);let moved=false;
+ const ox=a.x-p0.x,oy=a.y-p0.y;
+ svg.setPointerCapture(ev.pointerId);
+ const mv=m=>{const p=svgPt(svg,m);if(!moved&&Math.hypot(p.x-p0.x,p.y-p0.y)<6)return;moved=true;a.x=Math.max(30,Math.min(530,p.x+ox));a.y=Math.max(30,Math.min(330,p.y+oy));frDraw()};
+ const up=()=>{svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);svg.removeEventListener('pointercancel',up);if(!moved)frTap(id);else frRender()};
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+});
+/* ===== C. CABARAN ===== */
+const CH={lv:null,q:0,c:{},att:0,h2:false,solved:false,sum:false,rev:false};
+const chPts=l=>S.ch[l].reduce((a,b)=>a+(b||0),0);
+const chDone=l=>S.ch[l].filter(x=>x!=null).length;
+function chPool(t,q){const need=Object.keys(t.cnt),ex=ORD.filter(e=>!need.includes(e));const o=q%ex.length;return ORD.filter(e=>need.includes(e)||e===ex[o]||e===ex[(o+3)%ex.length])}
+function chRender(){
+ let h=`<h2>C. Cabaran Molekul</h2><p class="lead">Pilih atom. Bina molekul sasaran. Dapatkan markah.</p><div class="chips" role="group" aria-label="Pilih tahap">${LVN.map((n,i)=>`<button data-act="chLv" data-l="${i}" class="${CH.lv===i?'on':''}">Tahap ${i+1}: ${n} (${chPts(i)}/15)</button>`).join('')}</div>`;
+ if(CH.lv==null)h+=`<div class="card" style="margin-top:12px"><p>Pilih satu tahap. Setiap soalan bernilai 3 mata jika betul pada percubaan pertama tanpa Petunjuk 2.</p><ul>${LV.map((l,i)=>`<li><b>Tahap ${i+1} (${LVN[i]}):</b> ${l.map(id=>F(BY[id].f)).join(', ')}</li>`).join('')}</ul><button class="pri" data-act="chLv" data-l="0">Mula</button></div>`;
+ else if(CH.sum){
+  const p=chPts(CH.lv),pc=p/15,msg=pc>=.8?'Cemerlang!':pc>=.6?'Baik. Cuba lagi untuk markah penuh.':'Teruskan berlatih. Cuba lagi.';
+  h+=`<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Skor akhir Tahap ${CH.lv+1}</h3><div class="big">${p} / 15</div><div class="bar"><i style="width:${pc*100}%"></i></div><p>${msg}</p><table class="tbl"><tr><th>Molekul</th><th>Mata</th></tr>${LV[CH.lv].map((id,i)=>`<tr><td>${F(BY[id].f)} ${BY[id].nm}</td><td>${S.ch[CH.lv][i]??'-'}</td></tr>`).join('')}</table><div class="row"><button class="pri" data-act="chRetry">Ulang tahap</button>${CH.lv<2?`<button data-act="chLv" data-l="${CH.lv+1}">Tahap seterusnya</button>`:''}</div></div>`;
+ }else{
+  const id=LV[CH.lv][CH.q],t=BY[id],pool=chPool(t,CH.q),tot=sum(CH.c);
+  h+=`<div class="card" style="margin-top:12px"><div class="statbar" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><b>Tahap ${CH.lv+1}</b><span>Soalan ${CH.q+1}/5</span><span>Skor: <b>${chPts(CH.lv)}</b>/15</span></div><div class="bar" aria-hidden="true"><i style="width:${chDone(CH.lv)*20}%"></i></div>
+  <h3>Sasaran: bina molekul <b>${t.nm.toLowerCase()}</b>${CH.lv===0?` (${F(t.f)})`:''}</h3>${CH.lv===2&&!CH.solved?`<div class="two"><div class="area svgbox" aria-label="Templat struktur">${molSVG(t,{skel:true,h:220})}</div><div class="note" style="margin:0">Templat struktur: setiap bulatan ialah satu atom. Formula menunjukkan bilangan sebenar atom setiap unsur. Bina bilangan atom yang betul.</div></div>`:''}
+  <h3>Atom tersedia</h3><div class="stgrid">${pool.map(e=>stepperHTML(e,CH.c[e]||0,'chStp')).join('')}</div>
+  <h3>Atom dipilih</h3><div class="area" style="min-height:70px">${tot?ORD.map(e=>Array.from({length:CH.c[e]||0},()=>abub(e)).join('')).join(''):'<span style="color:var(--mut)">Belum ada atom.</span>'}</div>
+  ${tot?`<p class="pv">${cntList(CH.c)} · Jumlah ${tot} atom · Formula mengikut kiraan: <b>${F(fcounts(CH.c))}</b></p>`:''}
+  <div class="row"><button class="pri" data-act="chCheck" ${CH.solved?'disabled':''}>Semak</button><button data-act="chHint" ${CH.solved||CH.att<1||CH.h2?'disabled':''}>Petunjuk 2</button><button data-act="chReset">Reset</button><button data-act="chAgain">Ulang soalan</button>${CH.att>=3&&!CH.solved?'<button data-act="chShow">Tunjuk jawapan</button>':''}</div><div id="chFb">${CH.fb||''}</div></div>`;
+ }
+ $('#s3').innerHTML=h;
+ if(CH.solved&&!CH.sum&&CH.lv!=null){const b=$('#chMol');if(b)showMol(b,BY[LV[CH.lv][CH.q]],{h:260})}
+}
+function chSolvedHTML(t,pts){return `<div class="okbox"><b>TEPAT! +${pts} mata</b><br>${cntList(t.cnt)}. Jumlah = ${t.tot} atom.</div><div class="two" style="margin-top:8px"><div class="area svgbox" id="chMol"></div><div class="note" style="margin:0"><div class="big" style="margin:0">${F(t.mf)}</div>Formula molekul menunjukkan bilangan sebenar atom setiap unsur dalam satu molekul.<br>Struktur: <b>${t.st}</b>.${t.f!==t.mf?`<br><small>Formula struktur ringkas: ${F(t.f)}</small>`:''}${t.note?`<br><small>${t.note}</small>`:''}</div></div><div class="row">${CH.q<4?'<button class="pri" data-act="chNext">Soalan seterusnya</button>':'<button class="pri" data-act="chNext">Lihat skor akhir</button>'}</div>`}
+/* ===== SUBSKRIP ===== */
+const SUB={hl:{H2O:'H',H2O2:null},mol:'H2O',k:1};
+const tokens=mf=>{const r=[],re=/([A-Z][a-z]?)(\d*)/g;let m;while((m=re.exec(mf)))r.push({e:m[1],n:m[2]?+m[2]:1});return r};
+function partSVG(kind){
+ const at=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#6b7a96" stroke-width="2.5"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="#0b1f3a">H</text>`;
+ const mol=(x,y)=>`<line x1="${x-14}" y1="${y}" x2="${x+14}" y2="${y}" stroke="#4d5d7a" stroke-width="6"/>${at(x-16,y)}${at(x+16,y)}`;
+ const w=240,h=110;let s='';
+ if(kind==='H2')s=mol(120,55);if(kind==='2H')s=at(80,55)+at(160,55);if(kind==='2H2')s=mol(70,55)+mol(170,55);
+ return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${kind}" font-family="Inter,sans-serif">${s}</svg>`;
+}
+function subRender(){
+ const cards=['H2O','H2O2'].map(id=>{const t=BY[id],hl=SUB.hl[id],tk=tokens(t.mf),x=hl?tk.find(k=>k.e===hl):null;
+  return `<div class="card" style="margin:0"><div style="display:flex;gap:6px;flex-wrap:wrap">${tk.map(k=>`<button class="tok ${hl===k.e?'on':''}" data-act="subHl" data-m="${id}" data-e="${k.e}" aria-label="Sorot atom ${EL[k.e].n}, bilangan ${k.n}">${k.e}${k.n>1?`<sub>${k.n}</sub>`:''}</button>`).join('')}</div><div class="mv" style="touch-action:auto;cursor:default">${molSVG(t,{hl,h:200,w:320})}</div><p style="min-height:76px;margin:8px 0 0">${x?(x.n>1?`Nombor kecil <b>${x.n}</b> di bawah simbol ${x.e} menunjukkan terdapat <b>${NUM[x.n]} atom ${enm(x.e)}</b> dalam satu molekul ${lc(t.nm)}.`:`Tiada nombor kecil bermaksud <b>satu atom ${enm(x.e)}</b>. Subskrip 1 tidak ditulis.`):'Ketik satu simbol untuk menyorot atom dalam model.'}</p><div><b>${F(t.f)}</b> = ${tk.map(k=>`${k.n} atom ${k.e}`).join(' + ')} (jumlah ${t.tot} atom)</div></div>`}).join('');
+ const t=BY[SUB.mol],k=SUB.k,per=ORD.filter(e=>t.cnt[e]);
+ $('#s4').innerHTML=`<h2>Apa maksud nombor kecil?</h2><p class="lead">Nombor kecil di bawah simbol dipanggil subskrip. Ia ialah bilangan atom dalam satu molekul.</p><div class="two">${cards}</div>
+ <div class="note">Bandingkan: ${F('H2O')} dan ${F('H2O2')} mempunyai bilangan atom hidrogen yang sama, tetapi bilangan atom oksigen berbeza. Maka kedua-duanya ialah dua molekul yang berbeza.</div>
+ <h2 style="margin-top:22px">${F('H2')}, 2H dan 2${F('H2')}</h2><p class="lead">Subskrip berada di bawah simbol. Pekali berada di hadapan formula.</p>
+ <div class="three">${[['H2','H2','Satu molekul hidrogen. Dua atom H terikat bersama.','1 molekul · 2 atom H'],['2H','2H','Dua atom hidrogen yang berasingan. Bukan molekul.','0 molekul · 2 atom H'],['2H2','2H2','Dua molekul hidrogen. Setiap molekul ada dua atom H.','2 molekul · 4 atom H']].map(([k,f,tx,s])=>`<div class="pcard">${partSVG(k)}<div class="big" style="margin:0">${fmt(f)}</div><p style="margin:4px 0">${tx}</p><b>${s}</b></div>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Cuba sendiri: pekali × subskrip</h3><div class="chips" role="group" aria-label="Pilih molekul">${['H2','H2O','CO2','NH3'].map(id=>`<button data-act="subMol" data-m="${id}" class="${SUB.mol===id?'on':''}">${F(BY[id].f)}</button>`).join('')}</div><div class="row"><span>Pekali (bilangan molekul):</span><div class="stp"><button data-act="subK" data-d="-1" ${k<=1?'disabled':''} aria-label="Kurang pekali">−</button><b>${k}</b><button data-act="subK" data-d="1" ${k>=4?'disabled':''} aria-label="Tambah pekali">+</button></div></div>
+ <div class="big">${k>1?k:''}${fmt(t.f)}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${Array.from({length:k},()=>`<div class="mv" style="width:150px;touch-action:auto;cursor:default">${molSVG(t,{w:150,h:110})}</div>`).join('')}</div>
+ <p class="pv"><b>${k}</b> molekul × ${t.tot} atom = <b>${k*t.tot}</b> atom semuanya (${per.map(e=>`${k*t.cnt[e]} atom ${e}`).join(', ')}).</p><small class="m">Pekali mengubah bilangan molekul. Subskrip kekal dan tidak berubah.</small></div>`;
+}
+/* ===== PEMAPAR ===== */
+const V={id:'H2O',mode:'3d',rx:-.35,ry:.6,auto:false,raf:0};
+function vDraw(){const box=$('#vBox');if(!box)return;const t=BY[V.id];box.innerHTML=molSVG(t,{mode:V.mode,rx:V.rx,ry:V.ry,w:480,h:320})}
+function vRender(){
+ const t=BY[V.id];
+ $('#s5').innerHTML=`<h2>Pemapar Molekul</h2><p class="lead">Pilih molekul. Putar model 3D dengan menyeret.</p><div class="chips" role="group" aria-label="Pilih molekul">${VIEW.map(id=>`<button data-act="vSel" data-m="${id}" class="${V.id===id?'on':''}">${F(BY[id].f)}</button>`).join('')}</div>
+ <div class="two" style="margin-top:12px"><div class="card"><div class="mv" id="vBox" role="group" aria-label="Model molekul. Seret untuk memutar"></div><div class="row"><button data-act="vMode" data-m="2d" class="${V.mode==='2d'?'on':''}">Struktur 2D</button><button data-act="vMode" data-m="3d" class="${V.mode==='3d'?'on':''}">Model 3D</button><button data-act="vAuto" class="${V.auto?'on':''}">${V.auto?'Henti putaran':'Mula putaran'}</button><button data-act="vReset">Reset pandangan</button></div><small class="m">${V.mode==='3d'?'Seret untuk memutar model.':'Rajah 2D ialah lakaran ringkas ikatan.'}</small></div>
+ <div class="card"><div class="big" style="margin-top:0">${F(t.f)}</div><b>${t.nm}</b>${t.f!==t.mf?` · formula molekul ${F(t.mf)}`:''}<div style="margin:8px 0">${cntTable(t.cnt)}</div><p style="margin:4px 0"><b>Struktur:</b> ${t.st}</p><p style="margin:4px 0"><b>Bentuk:</b> ${t.sh}</p><p style="margin:4px 0"><b>Ikatan:</b> ${bondText(t)}</p></div></div>`;
+ vDraw();vLoop();
+}
+function bondText(t){const c={1:0,2:0,3:0};t.B.forEach(b=>c[b[2]]++);return [[1,'tunggal'],[2,'ganda dua'],[3,'ganda tiga']].filter(([k])=>c[k]).map(([k,n])=>`${c[k]} ikatan ${n}`).join(', ')}
+function vLoop(){cancelAnimationFrame(V.raf);if(!V.auto||V.mode!=='3d'||!$('#s5').classList.contains('on'))return;const step=()=>{if(!V.auto||!$('#s5').classList.contains('on'))return;V.ry+=.012;vDraw();V.raf=requestAnimationFrame(step)};V.raf=requestAnimationFrame(step)}
+document.addEventListener('pointerdown',ev=>{
+ const box=ev.target.closest&&ev.target.closest('#vBox');if(!box||V.mode!=='3d')return;
+ let x=ev.clientX,y=ev.clientY;box.setPointerCapture(ev.pointerId);
+ const mv=m=>{V.ry+=(m.clientX-x)*.012;V.rx=Math.max(-1.4,Math.min(1.4,V.rx+(m.clientY-y)*.012));x=m.clientX;y=m.clientY;vDraw()};
+ const up=()=>{box.removeEventListener('pointermove',mv);box.removeEventListener('pointerup',up);box.removeEventListener('pointercancel',up)};
+ box.addEventListener('pointermove',mv);box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+});
+/* ===== PENGESAN ===== */
+const DT={id:'CO2',c:{},att:0,fatt:0,fv:''};
+const DTL=LV.flat();
+function dtRender(){
+ const t=BY[DT.id],tot=sum(DT.c);
+ $('#s6').innerHTML=`<h2>Pengesan Molekul</h2><p class="lead">Bina molekul. Pengesan akan semak atom dan formula anda. Petunjuk diberi dahulu.</p>
+ <div class="card"><label for="dtSel"><b>Misi:</b> Bina </label><select id="dtSel" data-act="dtSel">${DTL.map(id=>`<option value="${id}" ${id===DT.id?'selected':''}>${BY[id].nm}</option>`).join('')}</select>
+ <h3>Atom</h3><div class="stgrid">${ORD.map(e=>stepperHTML(e,DT.c[e]||0,'dtStp')).join('')}</div>
+ ${tot?`<p class="pv">${cntList(DT.c)} · Jumlah ${tot} atom</p>`:''}
+ <div class="row"><button class="pri" data-act="dtCheck">Semak atom</button><button data-act="dtEx">Contoh kesilapan</button><button data-act="dtReset">Reset</button><button data-act="dtAgain">Misi baharu</button></div><div id="dtFb">${DT.fb||''}</div></div>
+ <div class="card"><h3 style="margin-top:0">Semak formula</h3><p class="lead">Tulis formula ${lc(t.nm)}. Contoh: H2O. Cuba juga tulis formula yang salah untuk lihat maklum balas.</p><div class="row"><input type="text" id="dtF" value="${DT.fv}" aria-label="Formula" placeholder="Contoh: CO2" autocomplete="off" spellcheck="false"><button class="pri" data-act="dtFCheck">Semak formula</button></div><div id="dtFFb">${DT.ffb||''}</div></div>`;
+}
+/* ===== KUIZ ===== */
+const Q=[
+{c:'Mengenal atom',q:'Simbol Cl mewakili unsur apa?',o:['Klorin','Karbon','Kalsium','Kuprum'],a:0,e:'Cl ialah simbol klorin. Karbon ialah C. Kalsium ialah Ca. Kuprum ialah Cu.'},
+{c:'Mengenal atom',q:'Antara berikut, yang manakah simbol bagi nitrogen?',o:['Ni','N','Na','No'],a:1,e:'Nitrogen ialah N dengan satu huruf besar. Ni ialah nikel. Na ialah natrium.'},
+{c:'Mengira atom',q:'Berapakah jumlah atom dalam satu molekul H₂SO₄?',o:['4','6','7','3'],a:2,e:'H₂SO₄: 2 atom H + 1 atom S + 4 atom O = 7 atom.'},
+{c:'Mengira atom',q:'Berapakah atom hidrogen dalam satu molekul C₂H₄O₂ (CH₃COOH)?',o:['2','3','4','8'],a:2,e:'Dalam C₂H₄O₂, subskrip H ialah 4. Maka ada 4 atom hidrogen.'},
+{c:'Menulis formula',q:'Satu molekul mengandungi 1 atom karbon dan 2 atom oksigen. Apakah formula molekulnya?',o:['CO','C₂O','CO₂','C₂O₂'],a:2,e:'Subskrip 1 tidak ditulis. 1 atom C ditulis C dan 2 atom O ditulis O₂. Formula ialah CO₂.'},
+{c:'Menulis formula',q:'Satu molekul ammonia mengandungi 1 atom nitrogen dan 3 atom hidrogen. Apakah formulanya?',o:['N₃H','3NH','NH','NH₃'],a:3,e:'Subskrip 3 ditulis di bawah H. Formula ammonia ialah NH₃. Nombor di hadapan (3NH) ialah pekali dan bukan subskrip.'},
+{c:'Subskrip',q:'Dalam H₂O₂, apakah maksud subskrip 2 selepas O?',o:['Dua molekul oksigen','Dua atom oksigen dalam satu molekul','Dua atom hidrogen','Oksigen bercas 2'],a:1,e:'Subskrip ialah bilangan atom dalam satu molekul. H₂O₂ ada 2 atom H dan 2 atom O.'},
+{c:'Pekali dan subskrip',q:'Apakah maksud 2H₂?',o:['Satu molekul dengan dua atom hidrogen','Dua atom hidrogen yang berasingan','Dua molekul hidrogen, empat atom H semuanya','Empat molekul hidrogen'],a:2,e:'Pekali 2 = dua molekul. Subskrip 2 = dua atom H dalam setiap molekul. Jumlah = 2 × 2 = 4 atom H.'},
+{c:'Pekali dan subskrip',q:'Berapakah jumlah atom hidrogen dalam 3H₂O?',o:['2','3','6','9'],a:2,e:'3 molekul × 2 atom H = 6 atom H. (Jumlah semua atom = 3 × 3 = 9.)'},
+{c:'Struktur molekul',q:'Pilih struktur yang betul bagi karbon dioksida (CO₂).',o:['__s0','__s1','__s2'],a:1,e:'CO₂ ialah O=C=O. Karbon di tengah. Dua oksigen di sisi, setiap satu dengan ikatan ganda dua.'}
+];
+const QS=[{id:'x',nm:'',f:'',mf:'',cnt:{O:2,C:1},A:[['C',-1.2,0],['O',0,0],['O',1.2,0]],B:[[0,1,2],[1,2,2]]},null,{id:'y',nm:'',f:'',mf:'',cnt:{O:2,C:1},A:[['O',-1.25,0],['C',0,0],['O',1.25,0]],B:[[0,1,1],[1,2,1]]}];
+function qsvg(i){const m=i===1?BY.CO2:QS[i];return molSVG(m,{w:300,h:100})}
+function qzRender(){
+ const z=S.qz,n=Q.length;
+ let h=`<h2>Kuiz: 10 Soalan</h2><p class="lead">Jawab semua soalan. Maklum balas diberi serta-merta.</p>`;
+ if(!z.on)h+=`<div class="card"><p>Topik: mengenal atom, mengira atom, menulis formula, subskrip, pekali dan struktur molekul.</p><button class="pri" data-act="qzStart">Mula</button></div>`;
+ else if(z.i>=n){
+  const sc=z.a.reduce((a,x,i)=>a+(x===Q[i].a?1:0),0),cats={};Q.forEach((q,i)=>{const c=cats[q.c]=cats[q.c]||[0,0];c[1]++;if(z.a[i]===q.a)c[0]++});
+  h+=`<div class="card"><h3 style="margin-top:0">Laporan prestasi</h3><div class="big">${sc} / ${n}</div><div class="bar"><i style="width:${sc/n*100}%"></i></div><p>${sc>=9?'Cemerlang! Anda faham formula molekul dengan baik.':sc>=7?'Baik. Semak semula soalan yang salah.':sc>=5?'Memuaskan. Ulang topik Subskrip dan Pemapar.':'Perlu latihan lagi. Cuba Mod Berpandu dahulu.'}</p><table class="tbl"><tr><th>Topik</th><th>Betul</th></tr>${Object.keys(cats).map(k=>`<tr><td>${k}</td><td>${cats[k][0]}/${cats[k][1]}</td></tr>`).join('')}</table><div class="row"><button class="pri" data-act="qzRetry">Ulang kuiz</button><button data-act="qzReset">Reset</button></div></div>`;
+ }else{
+  const q=Q[z.i],ans=z.a[z.i],done=ans!=null;
+  h+=`<div class="card"><div class="statbar" style="display:flex;gap:14px;flex-wrap:wrap"><b>Soalan ${z.i+1}/${n}</b><span>${q.c}</span><span>Skor: <b>${z.a.reduce((a,x,i)=>a+(x===Q[i].a?1:0),0)}</b></span></div><div class="bar"><i style="width:${z.i/n*100}%"></i></div><h3>${q.q}</h3>${q.o.map((o,i)=>`<button class="opt ${done?(i===q.a?'right':i===ans?'wrong':''):''}" data-act="qzAns" data-i="${i}" ${done?'disabled':''}>${o.startsWith('__s')?`${String.fromCharCode(65+i)}. ${qsvg(+o[3])}`:`${String.fromCharCode(65+i)}. ${o}`}</button>`).join('')}${done?`<div class="${ans===q.a?'okbox':'warnbox'}" role="status"><b>${ans===q.a?'Betul!':'Belum tepat.'}</b> ${q.e}</div><div class="row"><button class="pri" data-act="qzNext">${z.i<n-1?'Soalan seterusnya':'Lihat laporan'}</button></div>`:''}<div class="row"><button data-act="qzReset">Reset</button></div></div>`;
+ }
+ $('#s7').innerHTML=h;
+ $$('#s7 .opt').forEach(b=>{b.innerHTML=b.innerHTML.replace(/([A-Za-z])(\d)(?![^<]*>)/g,'$1$2')});
+}
+/* ===== LENCANA / SKOR ===== */
+function scoreRender(){
+ $('#score').innerHTML=LVN.map((n,i)=>`<span class="badge ${chDone(i)===5?'on':''}">Cabaran ${i+1}: ${chPts(i)}/15</span>`).join('')+`<span class="badge ${S.qz.i>=Q.length&&S.qz.on?'on':''}">Kuiz: ${S.qz.a.reduce((a,x,i)=>a+(x===Q[i].a?1:0),0)}/10</span>`;
+}
+/* ===== TINDAKAN ===== */
+const A={
+ gM:b=>{G.m=+b.dataset.i;gReset();gRender()},
+ gStart:()=>{G.step=2;gRender()},
+ gAdd:b=>{const e=b.dataset.e;if(G.built)return;if(sum(G.sel)>=10){toast('Maksimum 10 atom');return}G.sel[e]=(G.sel[e]||0)+1;G.step=Math.max(G.step,4);G.fb='';gRender()},
+ gDel:b=>{if(G.built)return;const e=b.dataset.e;G.sel[e]--;if(!G.sel[e])delete G.sel[e];G.fb='';gRender()},
+ gBuild:()=>{const t=BY[GM[G.m]],r=detect(t,G.sel);if(r.ok){gBuildOK();return}G.att++;G.fb=verdict(r,G.att)+(G.att>=3?'<div class="row"><button data-act="gShow">Tunjuk atom yang betul</button></div>':'');gRender()},
+ gShow:()=>{G.sel=Object.assign({},BY[GM[G.m]].cnt);G.fb='';gRender()},
+ gReset:()=>{gReset();gRender()},
+ gAgain:()=>{G.animNow=true;gRender()},
+ gNext:()=>{G.m=Math.min(G.m+1,GM.length-1);gReset();gRender()},
+ frOrd:b=>{FR.ord=+b.dataset.o;frRender()},
+ frDelAtom:()=>{const id=FR.sel;FR.atoms=FR.atoms.filter(a=>a.id!==id);Object.keys(FR.bonds).forEach(k=>{if(k.split('-').map(Number).includes(id))delete FR.bonds[k]});FR.sel=null;frRender()},
+ frClearB:()=>{FR.bonds={};FR.sel=null;frRender()},
+ frReset:()=>{FR.atoms=[];FR.bonds={};FR.sel=null;FR.nid=1;frRender()},
+ frAgain:()=>{FR.replay=true;frRender()},
+ chLv:b=>{const l=+b.dataset.l;CH.lv=l;CH.sum=false;CH.c={};CH.att=0;CH.h2=false;CH.solved=false;CH.fb='';const nx=S.ch[l].findIndex(x=>x==null);CH.q=nx<0?0:nx;if(nx<0&&chDone(l)===5)CH.sum=true;if(nx>=0&&nx<5&&S.ch[l].length<5)for(let i=0;i<5;i++)if(S.ch[l][i]===undefined)S.ch[l][i]=null;chRender()},
+ chStp:b=>{if(CH.solved)return;const e=b.dataset.e,d=+b.dataset.d;CH.c[e]=Math.max(0,Math.min(9,(CH.c[e]||0)+d));if(!CH.c[e])delete CH.c[e];CH.fb='';chRender()},
+ chCheck:()=>{const t=BY[LV[CH.lv][CH.q]],r=detect(t,CH.c);if(r.ok){const p=Math.max(1,3-CH.att-(CH.h2?1:0));S.ch[CH.lv][CH.q]=p;CH.solved=true;CH.fb=chSolvedHTML(t,p);save();scoreRender();chRender();return}
+  if(r.empty){CH.fb=verdict(r,0);chRender();return}
+  CH.att++;CH.fb=verdict(r,CH.h2?2:1)+(CH.att>=3?'':'');chRender()},
+ chHint:()=>{CH.h2=true;const t=BY[LV[CH.lv][CH.q]],r=detect(t,CH.c);CH.fb=r.ok?'':verdict(r,2);chRender()},
+ chReset:()=>{CH.c={};CH.fb='';chRender()},
+ chAgain:()=>{CH.c={};CH.att=0;CH.h2=false;CH.solved=false;CH.fb='';S.ch[CH.lv][CH.q]=null;save();scoreRender();chRender()},
+ chShow:()=>{const t=BY[LV[CH.lv][CH.q]];CH.c=Object.assign({},t.cnt);S.ch[CH.lv][CH.q]=0;CH.solved=true;CH.fb=chSolvedHTML(t,0);save();scoreRender();chRender()},
+ chNext:()=>{if(CH.q<4){CH.q++;CH.c={};CH.att=0;CH.h2=false;CH.solved=false;CH.fb=''}else CH.sum=true;chRender()},
+ chRetry:()=>{S.ch[CH.lv]=[];save();scoreRender();CH.q=0;CH.sum=false;CH.c={};CH.att=0;CH.h2=false;CH.solved=false;CH.fb='';chRender()},
+ subHl:b=>{const m=b.dataset.m,e=b.dataset.e;SUB.hl[m]=SUB.hl[m]===e?null:e;subRender()},
+ subMol:b=>{SUB.mol=b.dataset.m;subRender()},
+ subK:b=>{SUB.k=Math.max(1,Math.min(4,SUB.k+ +b.dataset.d));subRender()},
+ vSel:b=>{V.id=b.dataset.m;vRender()},
+ vMode:b=>{V.mode=b.dataset.m;vRender()},
+ vAuto:()=>{V.auto=!V.auto;if(V.auto&&V.mode!=='3d')V.mode='3d';vRender()},
+ vReset:()=>{V.rx=-.35;V.ry=.6;V.auto=false;vRender()},
+ dtStp:b=>{const e=b.dataset.e;DT.c[e]=Math.max(0,Math.min(9,(DT.c[e]||0)+ +b.dataset.d));if(!DT.c[e])delete DT.c[e];DT.fb='';dtRender()},
+ dtCheck:()=>{const t=BY[DT.id],r=detect(t,DT.c);if(r.ok){DT.fb=`<div class="okbox"><b>TEPAT!</b> Anda membina ${F(t.f)} (${lc(t.nm)}). ${cntList(t.cnt)}.</div>`;DT.att=0}else{if(!r.empty)DT.att++;DT.fb=verdict(r,Math.min(2,DT.att))}dtRender()},
+ dtEx:()=>{const t=BY[DT.id];const k=Object.keys(t.cnt);DT.c={};k.forEach(e=>DT.c[e]=1);if(t.tot===k.length)DT.c[k[0]]=2;DT.fb='';A.dtCheck()},
+ dtReset:()=>{DT.c={};DT.fb='';DT.att=0;dtRender()},
+ dtAgain:()=>{const i=(DTL.indexOf(DT.id)+1)%DTL.length;DT.id=DTL[i];DT.c={};DT.fb='';DT.ffb='';DT.fv='';DT.att=0;dtRender()},
+ dtFCheck:()=>{const inp=$('#dtF');DT.fv=inp.value;const t=BY[DT.id],r=checkFormula(inp.value,t);
+  if(r.empty)DT.ffb='<div class="warnbox">Tulis formula dahulu.</div>';
+  else if(r.ok)DT.ffb=`<div class="okbox"><b>TEPAT!</b> Formula ${F(t.f)} betul untuk ${lc(t.nm)}.${r.note?'<br>'+r.note:''}${(r.msgs||[]).length?'<ul style="margin:4px 0 0;padding-left:20px">'+r.msgs.map(x=>`<li>${x}</li>`).join('')+'</ul>':''}${t.f!==t.mf?`<br><small>Formula molekul: ${F(t.mf)}.</small>`:''}</div>`;
+  else{DT.fatt++;DT.ffb=(r.main?verdict(r,Math.min(2,DT.fatt)):'')}
+  dtRender()},
+ qzStart:()=>{S.qz={i:0,a:[],on:true};save();qzRender();scoreRender()},
+ qzAns:b=>{const z=S.qz;if(z.a[z.i]!=null)return;z.a[z.i]=+b.dataset.i;save();scoreRender();qzRender()},
+ qzNext:()=>{S.qz.i++;save();qzRender();scoreRender()},
+ qzRetry:()=>{S.qz={i:0,a:[],on:true};save();qzRender();scoreRender()},
+ qzReset:()=>{S.qz={i:0,a:[],on:false};save();qzRender();scoreRender()}
+};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;const f=A[b.dataset.act];if(f)f(b)});
+document.addEventListener('change',ev=>{if(ev.target.id==='dtSel'){DT.id=ev.target.value;DT.c={};DT.fb='';DT.ffb='';DT.fv='';DT.att=0;DT.fatt=0;dtRender()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='dtF')A.dtFCheck()});
+$('#resetAll').addEventListener('click',()=>{S={ch:[[],[],[]],qz:{i:0,a:[],on:false}};save();gReset();FR.atoms=[];FR.bonds={};FR.sel=null;FR.nid=1;CH.lv=null;CH.sum=false;DT.c={};DT.fb='';DT.ffb='';initAll();toast('Sesi direset')});
+/* ===== TAB ===== */
+const TABS=[['A. Berpandu',gRender],['B. Bina Bebas',frRender],['C. Cabaran',chRender],['Subskrip',subRender],['Pemapar',vRender],['Pengesan',dtRender],['Kuiz',qzRender]];
+function initAll(){TABS.forEach(t=>t[1]());scoreRender()}
+const tabs=$('#tabs');
+TABS.forEach((t,i)=>{const b=document.createElement('button');b.id='tab'+(i+1);b.setAttribute('role','tab');b.textContent=t[0];b.addEventListener('click',()=>showTab(i));tabs.appendChild(b)});
+function showTab(i){$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));$$('section.sec').forEach((s,j)=>s.classList.toggle('on',j===i));TABS[i][1]();if(i===4)vLoop();window.scrollTo({top:0})}
+window.MB_selftest=()=>{
+ const bad=[];
+ T.forEach(t=>{
+  if(/(^|[A-Za-z)])1(?!\d)/.test(t.f)||/(^|[A-Za-z)])1(?!\d)/.test(t.mf))bad.push('sub1 '+t.id);
+  if(fcounts(t.cnt)!==t.mf)bad.push('mf '+t.id+' '+fcounts(t.cnt));
+  if(!detect(t,t.cnt).ok)bad.push('detect '+t.id);
+  const used=t.A.map(()=>0);t.B.forEach(([i,j,k])=>{if(i>=t.A.length||j>=t.A.length)bad.push('idx '+t.id);used[i]+=k;used[j]+=k});
+  t.A.forEach((a,i)=>{if(!VAL[a[0]].includes(used[i])&&!(t.id==='HNO3'&&a[0]==='N'&&used[i]===5)&&t.id!=='CO')bad.push('valens '+t.id+' '+a[0]+used[i])});
+  if(t.P3&&t.P3.length!==t.A.length)bad.push('P3 '+t.id);
+  if(!t.noFree){const n=t.A.length,adj=Array.from({length:n},()=>Array(n).fill(0));t.B.forEach(([i,j,k])=>{adj[i][j]=adj[j][i]=k});if(!iso({el:t.A.map(a=>a[0]),adj},t))bad.push('iso '+t.id)}
+  if(Object.keys(SIGS).length&&SIGS[sig(t.cnt)].length>1)bad.push('sig dup '+t.id);
+ });
+ if(fcounts({C:1,O:1})!=='CO')bad.push('CO');if(fcounts({C:3,H:6})!=='C3H6')bad.push('hill');
+ if(!checkFormula('CO',BY.CO2).ok===false)bad.push('fCO');
+ return bad;
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(V.raf);else vLoop()});
+initAll();showTab(0);
+})();
+</script>
+</body>
+</html>
