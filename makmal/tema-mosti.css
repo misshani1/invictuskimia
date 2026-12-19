@@ -1,0 +1,27 @@
+/* Tema MOSTI: latar gradien lavender/biru/merah jambu, titik halftone, bulatan kabur, aksen biru dan oren.
+   Dimuat selepas gaya setiap halaman. Cuma warna dan latar; tiada logo atau ilustrasi poster. */
+:root:not(.mosti-gelap),:root[data-theme]:not(.mosti-gelap){color-scheme:light!important}
+:root{--mosti-blue:#1b4fb8;--mosti-pur:#5b3aa8;--mosti-ora:#c2570c}
+html:not(.mosti-gelap) body{background:linear-gradient(160deg,#ece9fb 0%,#e3ecfb 48%,#f7e6f1 100%) fixed!important;position:relative}
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1}
+body::before{top:0;right:0;width:46vw;height:46vh;background-image:radial-gradient(circle,#8f94e8 0 2.2px,transparent 2.6px);background-size:16px 16px;opacity:.35;
+ -webkit-mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 70%);mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 70%)}
+body::after{left:0;bottom:0;width:46vw;height:46vh;background-image:radial-gradient(circle,#8f94e8 0 2.2px,transparent 2.6px);background-size:16px 16px;opacity:.35;
+ -webkit-mask-image:radial-gradient(circle at 0 100%,#000 0,transparent 70%);mask-image:radial-gradient(circle at 0 100%,#000 0,transparent 70%)}
+html:not(.mosti-gelap){background:#ece9fb}
+/* bulatan kabur */
+.mosti-orbs{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.mosti-orbs i{position:absolute;border-radius:50%;filter:blur(40px)}
+.mosti-orbs i:nth-child(1){width:320px;height:320px;left:-80px;top:30%;background:#c9bdf6;opacity:.5}
+.mosti-orbs i:nth-child(2){width:380px;height:380px;right:-100px;bottom:8%;background:#f7c3df;opacity:.45}
+.mosti-orbs i:nth-child(3){width:220px;height:220px;right:22%;top:6%;background:#bcd4fa;opacity:.5}
+/* bar header gradien biru ke ungu; teks putih asal kekal jelas */
+header{background:linear-gradient(100deg,#1b4fb8 0%,#5b3aa8 70%,#7a3a96 100%)!important;color:#fff}
+/* kad jam putih kecil di penjuru atas kanan */
+.clock{background:#ffffffe6!important;border:2px solid #fff!important;border-radius:12px!important;padding:3px 12px!important;text-align:right;box-shadow:0 4px 14px #4a4fa733;margin-left:auto}
+.clock b{color:#0b1f3a!important;font-size:19px!important;line-height:1.2!important}
+.clock span{color:#3d4863!important;font-size:12px!important;font-weight:600!important}
+/* kad putih berkaca */
+footer{background:linear-gradient(90deg,#1f6f7f 0%,#5b3aa8 55%,#c2570c 100%)!important;color:#fff!important;border-top:0!important}
+.mosti-gelap body::before,.mosti-gelap body::after,.mosti-gelap .mosti-orbs{display:none}
+html.mosti-hdr-terang header{background:transparent!important;color:inherit}
