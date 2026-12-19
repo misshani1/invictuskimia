@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lengkung Pemanasan dan Penyejukan Naftalena – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Simulasi makmal kimia maya Tingkatan 4 KSSM Bab 2 Jirim dan Struktur Atom. Lengkung pemanasan dan penyejukan naftalena C10H8 dengan takat lebur sekitar 80 darjah Celsius. Animasi zarah pepejal biru dan cecair jingga, termometer digital, graf suhu melawan masa secara langsung dengan titik A hingga H, penerangan konsep peleburan dan pembekuan, nota kukus air dan kukus minyak, serta kuiz lima soalan.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4fd,#120d22);--card:light-dark(#ffffff,#1c1533);--ink:light-dark(#0b1f3a,#ece8f7);--mut:light-dark(#4f5873,#b4abd0);
+--line:light-dark(#e3daf4,#342a57);--navy:#0b1f3a;--tq:#14b8b0;--tqt:light-dark(#0a7f7a,#4fdcd4);--tqs:light-dark(#dff6f4,#0f3b45);
+--sol:#2f6fe0;--liq:#ee7d1c;--hot:#e0412b;--cold:#2f6fe0;
+--warn:light-dark(#b4441a,#ff9a66);--warns:light-dark(#fdeee6,#3b2418);--ok:light-dark(#137a3a,#5fd98c);--oks:light-dark(#e3f6ea,#123a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+h1,h2,h3{line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--tq)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px;width:100%}
+header{background:var(--navy);color:#fff;padding:22px 0 0}
+header .brand{font-weight:700;font-size:20px;color:#7fe6df}
+header .sub{font-size:14px;color:#c4d6ea}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.clock{text-align:right;background:#ffffff14;border:1px solid #ffffff2a;border-radius:12px;padding:8px 14px}
+.clock b{display:block;font-size:26px;font-variant-numeric:tabular-nums;color:#fff;line-height:1.1}
+.clock span{font-size:14px;font-weight:600;color:#c4d6ea}
+@media(max-width:600px){.clock{text-align:left;width:100%}}
+header h1{font-size:clamp(22px,3.6vw,36px);margin:10px 0 4px}
+header .formula{color:#7fe6df}
+header .obj{font-size:14px;color:#c4d6ea;margin:0 0 12px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#d8e6f3;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px}
+nav a.back{color:#7fe6df}
+nav a:hover{background:#ffffff14}
+main.wrap{flex:1;padding:18px 16px 40px}
+footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+section{scroll-margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sec-h{font-size:clamp(20px,2.6vw,26px);margin:28px 0 6px}
+.lead{color:var(--mut);margin:0 0 14px}
+
+/* ---- Makmal ---- */
+#lab{background:var(--bg)}
+#lab:fullscreen{overflow:auto;padding:16px}
+#lab.maxi{position:fixed;inset:0;z-index:50;overflow:auto;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px}
+.modes button{border:0;border-radius:10px;background:transparent}
+.modes button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.speed{display:flex;gap:4px;align-items:center;font-size:14px;color:var(--mut);font-weight:600}
+.speed button{padding:6px 10px;min-width:52px}
+.speed button[aria-pressed=true]{border-color:var(--tq);background:var(--tqs);color:var(--tqt)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ctrl button{flex:1 1 150px}
+.primary{background:var(--tq);border-color:var(--tq);color:#04231f;font-weight:700}
+.plus{border-color:var(--hot);color:var(--hot)}
+.minus{border-color:var(--cold);color:var(--cold)}
+.danger{border-color:var(--warn);color:var(--warn)}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) 150px minmax(0,1fr);gap:14px}
+@media(max-width:1060px){.stage{grid-template-columns:minmax(0,1fr) 150px}.concept{grid-column:1/-1}}
+@media(max-width:620px){.stage{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.ttl{font-size:14px;font-weight:700;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;letter-spacing:.02em}
+canvas{display:block;width:100%;background:#fff;border-radius:12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:8px;color:var(--mut);align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px}
+.thermo{display:flex;flex-direction:column;align-items:center;gap:6px}
+.digital{background:#0b1f3a;color:#7fe6df;border-radius:12px;padding:8px 6px;text-align:center;width:100%;font-variant-numeric:tabular-nums}
+.digital b{display:block;font-size:30px;line-height:1.05;color:#fff}
+.digital span{font-size:12px;letter-spacing:.08em}
+.tm{font-size:14px;color:var(--mut);font-weight:600;text-align:center}
+.tm b{display:block;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.thermo svg{width:90px;height:auto}
+.concept .badge{display:inline-block;background:var(--navy);color:#7fe6df;border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px;letter-spacing:.03em}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.pills span{font-size:13px;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mut)}
+.pills span.on{border-color:var(--tq);background:var(--tqs);color:var(--tqt)}
+.pills span.done{color:var(--ink)}
+#cText{font-size:17px;margin:10px 0 12px;min-height:5.5em}
+.facts{display:grid;gap:6px;margin:0}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
+.facts dt{color:var(--mut);font-weight:600}.facts dd{margin:0;font-weight:600}
+.meter{margin-top:10px;font-size:14px;font-weight:600;color:var(--mut)}
+.meter .tr{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
+.meter .fl{height:100%;border-radius:6px;transition:width .2s}
+.toast{margin-top:12px;min-height:48px;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600;background:var(--tqs);color:var(--tqt);opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}
+.graphp{margin-top:14px}
+.glegend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:8px}
+.glegend i{display:inline-block;width:26px;height:6px;border-radius:3px;vertical-align:3px;margin-right:6px}
+
+/* ---- Perbandingan ---- */
+dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0b1f3a99}
+.dlg{padding:18px}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:620px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp h3{font-size:18px;margin-bottom:6px}
+.cmp .sol{color:var(--sol)}.cmp .liq{color:var(--liq)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--tqs);color:var(--ink)}
+
+/* ---- Tahukah anda ---- */
+.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.methods{grid-template-columns:minmax(0,1fr)}}
+.methods h3{font-size:20px;margin-bottom:4px}
+.methods .en{font-size:14px;color:var(--mut);font-weight:600}
+.methods svg{display:block;width:100%;height:auto;background:#fff;border-radius:12px;margin:10px 0}
+.methods ul{margin:0;padding-left:20px}
+.methods li{margin-bottom:4px}
+.ex{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--tqs);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:600}
+.ex .arr{color:var(--tqt);font-size:20px}
+.safety{margin-top:16px;background:var(--warns);border:2px solid var(--warn);border-radius:16px;padding:14px 16px}
+.safety h3{color:var(--warn);font-size:18px;margin-bottom:6px}
+.safety ul{margin:0;padding-left:20px}
+
+/* ---- Kuiz ---- */
+.q{margin-bottom:14px}
+.q h3{font-size:17px;margin-bottom:10px;display:flex;gap:8px}
+.q h3 .n{color:var(--tqt)}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font-weight:500;display:flex;gap:10px;align-items:flex-start}
+.opts button b{color:var(--tqt);flex:none}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.right{border-color:var(--ok);background:var(--oks)}
+.opts button.wrong{border-color:var(--warn);background:var(--warns)}
+.fb{display:none;margin-top:10px;border-radius:12px;padding:10px 12px;font-size:15px}
+.fb.on{display:block}
+.fb.yes{background:var(--oks);color:var(--ok)}
+.fb.no{background:var(--warns);color:var(--warn)}
+.fb span{color:var(--ink);font-weight:400}
+.score{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:18px}
+@media(prefers-reduced-motion:reduce){.toast,.meter .fl{transition:none}}
+</style>
+<style>@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}</style></head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div><div class="brand">KIMIA</div><div class="sub">INTERACTIVE LEARNING HUB · Pusat Pembelajaran Digital Kimia SPM</div></div>
+   <div class="clock"><b id="clkT">--:--:--</b><span id="clkD">&nbsp;</span></div></div>
+  <h1>Simulasi Makmal Kimia: Lengkung Pemanasan dan Penyejukan Naftalena <span class="formula">(C₁₀H₈)</span></h1>
+  <p class="obj">Tingkatan 4 · Bab 2: Jirim dan Struktur Atom · 2.1 Konsep Jirim</p>
+  <nav>
+   <a href="../simulasi.html" class="back">← Simulasi Kimia</a>
+   <a href="#makmal">Makmal Maya</a>
+   <a href="#tahukah">Tahukah Anda?</a>
+   <a href="#kuiz">Kuiz Pengukuhan</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+<section id="makmal">
+ <div id="lab">
+  <div class="bar">
+   <div class="modes" role="group" aria-label="Pilih mod">
+    <button id="mHeat" aria-pressed="true">🔥 MOD A: PEMANASAN NAFTALENA</button>
+    <button id="mCool" aria-pressed="false">❄️ MOD B: PENYEJUKAN NAFTALENA</button>
+   </div>
+   <div class="tools">
+    <div class="speed" role="group" aria-label="Kelajuan animasi">Kelajuan:
+     <button data-sp="0.5" aria-pressed="false">0.5×</button><button data-sp="1" aria-pressed="true">1×</button><button data-sp="2" aria-pressed="false">2×</button>
+    </div>
+    <button id="bSwap">⇄ Tukar mod</button>
+    <button id="bCmp">LIHAT PERBANDINGAN ZARAH</button>
+    <button id="bFull" aria-label="Paparan skrin penuh">⛶ Skrin penuh</button>
+   </div>
+  </div>
+
+  <div class="ctrl">
+   <button id="bStart" class="primary">▶ MULA PEMANASAN</button>
+   <button id="bPlus" class="plus">TAMBAH SUHU (+)</button>
+   <button id="bMinus" class="minus">KURANGKAN SUHU (−)</button>
+   <button id="bPause">⏸ JEDA</button>
+   <button id="bReset" class="danger">↺ RESET</button>
+  </div>
+
+  <div class="stage">
+   <div class="panel">
+    <div class="ttl"><span>1. ANIMASI ZARAH (MODEL ZARAH)</span><span id="pCount">Zarah cecair: 0 / 0</span></div>
+    <canvas id="cv" width="960" height="760" aria-label="Animasi zarah naftalena dalam tabung didih"></canvas>
+    <div class="legend"><span><i style="background:var(--sol)"></i>Zarah pepejal</span><span><i style="background:var(--liq)"></i>Zarah cecair</span><span id="flowLbl"></span></div>
+   </div>
+   <div class="panel thermo">
+    <div class="ttl" style="justify-content:center"><span>2. TERMOMETER</span></div>
+    <div class="digital"><b id="dT">50.0</b><span>°C</span></div>
+    <svg viewBox="0 0 90 300" aria-hidden="true">
+     <rect x="33" y="10" width="24" height="230" rx="12" fill="#f4f1fb" stroke="#9aa3bd" stroke-width="2"/>
+     <circle cx="45" cy="260" r="26" fill="#e0412b" stroke="#9aa3bd" stroke-width="2"/>
+     <rect id="tFill" x="39" y="100" width="12" height="160" rx="6" fill="#e0412b"/>
+     <g id="ticks" font-size="10" fill="#4f5873" font-family="Inter,system-ui"></g>
+    </svg>
+    <div class="tm">Masa<b id="dTime">0.0 min</b></div>
+   </div>
+   <div class="panel concept">
+    <div class="ttl"><span>4. PENERANGAN KONSEP</span></div>
+    <div class="pills" id="pills"></div>
+    <span class="badge" id="cHead">SEDIA</span>
+    <p id="cText"></p>
+    <dl class="facts" id="facts"></dl>
+    <div class="meter">Tenaga kinetik purata zarah: <span id="keTxt">–</span><div class="tr"><div class="fl" id="keBar" style="background:linear-gradient(90deg,#2f6fe0,#e0412b)"></div></div></div>
+    <div class="meter">Peratus naftalena cecair: <span id="fTxt">0%</span><div class="tr"><div class="fl" id="fBar" style="background:var(--liq)"></div></div></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+   </div>
+  </div>
+
+  <div class="panel graphp">
+   <div class="ttl"><span>3. GRAF SUHU MELAWAN MASA</span><span id="gNote">Takat lebur naftalena ≈ 80 °C</span></div>
+   <canvas id="gv" aria-label="Graf suhu melawan masa"></canvas>
+   <div class="glegend"><span><i style="background:var(--sol)"></i>Pepejal</span><span><i style="background:repeating-linear-gradient(90deg,#2f6fe0 0 8px,#ee7d1c 8px 16px)"></i>Pepejal + cecair (suhu malar)</span><span><i style="background:var(--liq)"></i>Cecair</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="tahukah">
+ <h2 class="sec-h">💡 TAHUKAH ANDA? KAEDAH PEMANASAN BAHAN</h2>
+ <p class="lead">Bahan dipanaskan secara tidak langsung supaya pemanasan sekata. Pilih kaedah mengikut takat lebur bahan.</p>
+ <div class="methods">
+  <div class="card">
+   <h3>A. KUKUS AIR</h3><div class="en">(Water bath)</div>
+   <svg viewBox="0 0 360 230" role="img" aria-label="Rajah kukus air: tabung didih berisi asid laurik dalam bikar air di atas tungku kaki tiga">
+    
+    <path d="M90 60 v120 q0 12 12 12 h136 q12 0 12-12 v-120" fill="none" stroke="#556" stroke-width="3"/>
+    <path d="M92 100 h156 v80 q0 10-10 10 h-136 q-10 0-10-10z" fill="#bfe3f7"/>
+    <path d="M150 30 v130 a20 20 0 0 0 40 0 v-130" fill="#fff8" stroke="#556" stroke-width="2.5"/>
+    <path d="M152 120 h36 v40 a18 18 0 0 1-36 0z" fill="#f4f1e6"/><rect x="166" y="8" width="8" height="158" rx="4" fill="#fff" stroke="#556" stroke-width="1.5"/><rect x="168" y="80" width="4" height="84" fill="#e0412b"/><circle cx="170" cy="164" r="5" fill="#e0412b"/>
+    <text x="40" y="150" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Air</text><line x1="62" y1="146" x2="100" y2="146" stroke="#0b1f3a"/>
+    <text x="232" y="34" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Termometer</text><line x1="230" y1="30" x2="176" y2="40" stroke="#0b1f3a"/>
+    <text x="262" y="140" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Asid laurik</text><line x1="260" y1="136" x2="186" y2="150" stroke="#0b1f3a"/>
+    <path d="M80 194 h200" stroke="#556" stroke-width="4"/><path d="M100 194 l-14 34 M260 194 l14 34 M180 194 v34" stroke="#556" stroke-width="3"/>
+    <path d="M170 228 q-8-14 10-30 q18 16 10 30z" fill="#ffb347"/><path d="M175 228 q-3-8 5-17 q8 9 5 17z" fill="#2f6fe0"/>
+    <text x="210" y="222" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Panaskan</text>
+   </svg>
+   <ul>
+    <li>Digunakan untuk bahan dengan takat lebur kurang daripada 100 °C.</li>
+    <li>Contoh: asid laurik (takat lebur ≈ 44 °C). Naftalena (≈ 80 °C) juga dipanaskan dengan kaedah ini.</li>
+    <li>Air bertindak sebagai medium pemanasan tidak langsung.</li>
+    <li>Suhu pemanasan terhad kepada sekitar takat didih air, iaitu 100 °C pada tekanan atmosfera biasa.</li>
+    <li>Kaedah ini memberikan pemanasan yang lebih sekata.</li>
+   </ul>
+   <div class="ex">Kukus air <span class="arr">→</span> Asid laurik</div>
+  </div>
+  <div class="card">
+   <h3>B. KUKUS MINYAK</h3><div class="en">(Oil bath)</div>
+   <svg viewBox="0 0 360 230" role="img" aria-label="Rajah kukus minyak: tabung didih berisi asid benzoik dalam bikar minyak di atas plat pemanas elektrik">
+    
+    <path d="M90 60 v120 q0 12 12 12 h136 q12 0 12-12 v-120" fill="none" stroke="#556" stroke-width="3"/>
+    <path d="M92 100 h156 v80 q0 10-10 10 h-136 q-10 0-10-10z" fill="#f3c654"/>
+    <path d="M150 30 v130 a20 20 0 0 0 40 0 v-130" fill="#fff8" stroke="#556" stroke-width="2.5"/>
+    <path d="M152 120 h36 v40 a18 18 0 0 1-36 0z" fill="#f7f2e8"/><rect x="166" y="8" width="8" height="158" rx="4" fill="#fff" stroke="#556" stroke-width="1.5"/><rect x="168" y="45" width="4" height="119" fill="#e0412b"/><circle cx="170" cy="164" r="5" fill="#e0412b"/>
+    <text x="30" y="150" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Minyak</text><line x1="72" y1="146" x2="100" y2="146" stroke="#0b1f3a"/>
+    <text x="232" y="34" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Termometer</text><line x1="230" y1="30" x2="176" y2="40" stroke="#0b1f3a"/>
+    <text x="258" y="130" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Asid benzoik</text><text x="258" y="145" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">atau sulfur</text><line x1="256" y1="132" x2="186" y2="150" stroke="#0b1f3a"/>
+    <rect x="70" y="194" width="220" height="26" rx="6" fill="#4b3f72"/><circle cx="270" cy="207" r="7" fill="#e0412b"/>
+    <text x="96" y="212" font-size="12" fill="#fff" font-family="Inter,system-ui">Plat pemanas elektrik</text>
+   </svg>
+   <ul>
+    <li>Digunakan untuk bahan dengan takat lebur melebihi 100 °C.</li>
+    <li>Contoh: asid benzoik (takat lebur ≈ 122 °C) dan sulfur (≈ 113 °C hingga 119 °C).</li>
+    <li>Minyak boleh mencapai suhu melebihi 100 °C, bergantung pada jenis minyak dan had keselamatannya.</li>
+    <li>Kaedah ini sesuai apabila air tidak dapat mencapai suhu yang diperlukan.</li>
+   </ul>
+   <div class="ex">Kukus minyak <span class="arr">→</span> Asid benzoik dan sulfur</div>
+  </div>
+ </div>
+ <div class="safety">
+  <h3>⚠️ PERINGATAN KESELAMATAN MAKMAL</h3>
+  <ul>
+   <li>Jangan gunakan api terbuka berhampiran minyak pemanas. Gunakan plat pemanas elektrik.</li>
+   <li>Jangan panaskan minyak melebihi had suhu selamatnya.</li>
+   <li>Jangan biarkan air masuk ke dalam minyak panas. Minyak akan memercik.</li>
+   <li>Naftalena mudah terbakar dan wapnya berbahaya. Panaskan dalam kukus air dan di kawasan beredar udara.</li>
+   <li>Pakai cermin mata keselamatan dan sarung tangan tahan haba.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="kuiz">
+ <h2 class="sec-h">📝 KUIZ PENGUKUHAN</h2>
+ <p class="lead">Pilih satu jawapan. Baca penerangan selepas menjawab.</p>
+ <div id="quiz"></div>
+ <div class="card score"><span id="score">Skor: 0 / 5</span><button id="qReset">↺ Cuba lagi</button></div>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgH">
+ <div class="dlg">
+  <div class="dlg-h"><h2 id="dlgH" style="font-size:22px">Perbandingan Zarah: Pepejal dan Cecair</h2><button id="dlgX" aria-label="Tutup">✕ Tutup</button></div>
+  <div class="cmp">
+   <div><h3 class="sol">● Pepejal (60 °C)</h3><canvas id="cS" width="480" height="380"></canvas></div>
+   <div><h3 class="liq">● Cecair (90 °C)</h3><canvas id="cL" width="480" height="380"></canvas></div>
+  </div>
+  <div class="scroll"><table>
+   <tr><th>Ciri</th><th>Pepejal</th><th>Cecair</th></tr>
+   <tr><td>Susunan zarah</td><td>Tersusun rapat dan teratur</td><td>Rapat tetapi tidak tersusun teratur</td></tr>
+   <tr><td>Pergerakan zarah</td><td>Bergetar pada kedudukan tetap</td><td>Bergerak secara rawak dan meluncur antara satu sama lain</td></tr>
+   <tr><td>Daya tarikan antara zarah</td><td>Sangat kuat</td><td>Kuat, tetapi lebih lemah daripada pepejal</td></tr>
+   <tr><td>Tenaga kinetik zarah</td><td>Rendah</td><td>Lebih tinggi daripada pepejal</td></tr>
+  </table></div>
+ </div>
+</dialog>
+
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const MP=80, L=24, RATE=4, SIM=0.5; // takat lebur, tenaga pendam (unit), kadar haba (unit/min), minit simulasi per saat
+const Tof=E=>E<40?40+E:E>40+L?MP+(E-40-L):MP;
+const Fof=E=>Math.min(1,Math.max(0,(E-40)/L));
+const Eof=T=>T<MP?T-40:T-MP+40+L;
+const SOL=[47,111,224],LIQ=[238,125,28];
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+
+/* ---------- Kotak zarah ---------- */
+class Box{
+ constructor(cv,opt){this.cv=cv;this.ctx=cv.getContext('2d');this.W=480;this.H=380;this.r=11;this.bath=opt.bath;
+  this.x0=110;this.x1=370;this.y1=345;this.y0=40;this.T=50;this.f=0;this.mode='heat';this.flow=0;this.t=0;
+  const sx=24,sy=20.8,rows=7;this.P=[];
+  for(let r=0;r<rows;r++){const n=r%2?9:10,off=r%2?sx/2:0,w=9*sx;
+   for(let c=0;c<n;c++){const hx=(this.x0+this.x1)/2-w/2+off+c*sx,hy=this.y1-this.r-1-r*sy;
+    const d=Math.min(hx-this.x0,this.x1-hx,this.y1-hy)+Math.random()*10;
+    this.P.push({hx,hy,x:hx,y:hy,vx:0,vy:0,liq:false,c:0,d,p1:Math.random()*6.3,p2:Math.random()*6.3})}}
+  this.rank=[...this.P].sort((a,b)=>a.d-b.d);this.N=this.P.length;
+ }
+ set(T,f,mode,flow){this.T=T;this.f=f;this.mode=mode;this.flow=flow;
+  const nL=Math.round(f*this.N);
+  this.rank.forEach((p,k)=>{const want=mode==='heat'?k<nL:k>=this.N-nL;
+   if(want&&!p.liq){p.liq=true;const a=Math.random()*6.3,v=this.vT();p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v*0.5}
+   if(!want&&p.liq){p.liq=false}});
+  return nL}
+ hardReset(liq){this.P.forEach(p=>{p.liq=liq;p.c=liq?1:0;
+  if(liq){p.x=this.x0+this.r+Math.random()*(this.x1-this.x0-2*this.r);p.y=this.y1-this.r-Math.random()*150;const a=Math.random()*6.3;p.vx=Math.cos(a)*60;p.vy=Math.sin(a)*60}
+  else{p.x=p.hx;p.y=p.hy}})}
+ vT(){return 25+(this.T-35)*1.5}
+ step(dt){const r=this.r,T=this.T,vT=this.vT(),w=4+(T-35)*0.35;this.t+=dt;
+  for(const p of this.P){p.c+=((p.liq?1:0)-p.c)*Math.min(1,dt*3);p.p1+=w*dt*(1.1);p.p2+=w*dt*0.93;
+   if(p.liq){p.vy+=520*dt;p.vx+=(Math.random()-.5)*vT*dt*6;p.vy+=(Math.random()-.5)*vT*dt*6;
+    const s=Math.hypot(p.vx,p.vy)||1;const k=1+(vT/s-1)*Math.min(1,dt*3);p.vx*=k;p.vy*=k;
+    p.x+=p.vx*dt;p.y+=p.vy*dt}
+   else{const k=Math.min(1,dt*3.5);p.x+=(p.hx-p.x)*k;p.y+=(p.hy-p.y)*k;p.vx=p.vy=0}}
+  // pelanggaran
+  const P=this.P,D=2*r;
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j];if(!a.liq&&!b.liq)continue;
+   let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=D||d===0)continue;const nx=dx/d,ny=dy/d,o=D-d;
+   if(a.liq&&b.liq){a.x-=nx*o/2;a.y-=ny*o/2;b.x+=nx*o/2;b.y+=ny*o/2;
+    const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(vn<0){a.vx+=vn*nx;a.vy+=vn*ny;b.vx-=vn*nx;b.vy-=vn*ny}}
+   else{const m=a.liq?a:b,s=m===a?-1:1;m.x+=s*nx*o;m.y+=s*ny*o;const vn=(m.vx*nx+m.vy*ny)*s;if(vn<0){m.vx-=2*vn*nx*s;m.vy-=2*vn*ny*s}}}
+  for(const p of P){if(!p.liq)continue;
+   if(p.x<this.x0+r){p.x=this.x0+r;p.vx=Math.abs(p.vx)}if(p.x>this.x1-r){p.x=this.x1-r;p.vx=-Math.abs(p.vx)}
+   if(p.y>this.y1-r){p.y=this.y1-r;p.vy=-Math.abs(p.vy)*.8}if(p.y<this.y0+r){p.y=this.y0+r;p.vy=Math.abs(p.vy)}}
+ }
+ draw(){const c=this.ctx,s=this.cv.width/this.W;c.setTransform(s,0,0,s,0,0);c.clearRect(0,0,this.W,this.H);
+  const {x0,x1,y0,y1,r}=this;
+  if(this.bath){c.fillStyle=this.mode==='heat'?'#e4f3fb':'#f3f6fa';c.fillRect(20,90,440,280);
+   c.fillStyle='#4f5873';c.font='600 12px Inter,system-ui';c.textAlign='left';c.fillText(this.mode==='heat'?'Kukus air':'Udara',26,108)}
+  // tabung didih
+  c.fillStyle='#ffffffcc';c.strokeStyle='#7a84a0';c.lineWidth=3;
+  c.beginPath();c.moveTo(x0-4,y0-20);c.lineTo(x0-4,y1+4);c.lineTo(x1+4,y1+4);c.lineTo(x1+4,y0-20);c.fill();c.stroke();
+  // anak panah haba
+  if(this.bath&&this.flow){const inw=this.flow>0,col=inw?'#e0412b':'#2f6fe0',ph=(this.t*40)%30;
+   c.strokeStyle=col;c.fillStyle=col;c.lineWidth=3;
+   for(const side of [-1,1])for(let k=0;k<3;k++){const y=180+k*55,near=side<0?x0-12:x1+12,far=near+side*50,m=ph/30*10*side;
+    const a=inw?far-m:near+m,b=inw?near-m*0.2:far+m;
+    c.beginPath();c.moveTo(a,y);c.lineTo(b,y);c.stroke();
+    const dir=Math.sign(b-a);c.beginPath();c.moveTo(b,y);c.lineTo(b-dir*10,y-6);c.lineTo(b-dir*10,y+6);c.fill()}
+   c.font='700 13px Inter,system-ui';c.textAlign='right';c.fillText(inw?'Haba diserap':'Haba dibebaskan',this.W-6,y0+60);c.textAlign='left'}
+  const amp=0.6+(this.T-35)*0.1;
+  for(const p of this.P){let x=p.x,y=p.y;if(!p.liq){x+=amp*Math.sin(p.p1);y+=amp*Math.cos(p.p2)}
+   const col=mix(SOL,LIQ,p.c),dk=col.map(v=>Math.round(v*.7));
+   const g=c.createRadialGradient(x-3,y-3,1,x,y,r);g.addColorStop(0,`rgb(${col.map(v=>Math.min(255,v+70))})`);g.addColorStop(1,`rgb(${col})`);
+   c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.2832);c.fill();c.strokeStyle=`rgb(${dk})`;c.lineWidth=1.5;c.stroke()}
+ }
+}
+
+/* ---------- Keadaan ---------- */
+const cv=$('#cv'),box=new Box(cv,{bath:true});
+const S={mode:'heat',E:0,t:0,run:false,started:false,done:false,pend:0,sp:1,pts:[],lab:{},last:0};
+function reset(){
+ S.run=false;S.started=false;S.done=false;S.pend=0;S.t=0;S.E=S.mode==='heat'?Eof(50):Eof(95);S.pts=[];S.lab={};
+ S.lab[S.mode==='heat'?'A':'E']={t:0,T:Tof(S.E)};rec(true);
+ box.mode=S.mode;box.hardReset(S.mode==='cool');box.set(Tof(S.E),Fof(S.E),S.mode,0);
+ $('#mHeat').setAttribute('aria-pressed',S.mode==='heat');$('#mCool').setAttribute('aria-pressed',S.mode==='cool');
+ $('#bStart').textContent=S.mode==='heat'?'▶ MULA PEMANASAN':'▶ MULA PENYEJUKAN';
+ $('#gNote').textContent=S.mode==='heat'?'Takat lebur naftalena ≈ 80 °C':'Takat beku naftalena ≈ 80 °C (sama dengan takat lebur)';
+ hideToast();ui();drawGraph();
+}
+function phase(){const f=Fof(S.E);return f<=0?0:f>=1?2:1}
+function rec(force){const T=Tof(S.E),ph=phase(),l=S.pts[S.pts.length-1];
+ if(force||!l||S.t-l.t>=0.04||l.ph!==ph)S.pts.push({t:S.t,T,ph})}
+
+const STG={
+ AB:{h:'PERINGKAT A → B: PEMANASAN PEPEJAL',x:'Naftalena berada dalam keadaan pepejal. Apabila dipanaskan, zarah menyerap tenaga haba. Tenaga kinetik zarah meningkat dan zarah bergetar semakin pantas pada kedudukan tetap.',
+  f:[['Keadaan jirim','Pepejal'],['Susunan zarah','Tersusun rapat dan teratur'],['Pergerakan zarah','Bergetar semakin pantas pada kedudukan tetap'],['Tenaga kinetik','Meningkat ↑'],['Suhu','Meningkat']],ke:'meningkat ↑'},
+ BC:{h:'PERINGKAT B → C: PELEBURAN',x:'Peleburan berlaku. Tenaga haba yang diserap digunakan untuk mengatasi daya tarikan antara zarah. Tenaga kinetik purata tidak berubah. Oleh itu, suhu kekal malar sehingga semua naftalena menjadi cecair.',
+  f:[['Keadaan jirim','Pepejal dan cecair'],['Susunan zarah','Menjadi kurang teratur'],['Pergerakan zarah','Zarah meninggalkan kedudukan tetap dan mula meluncur antara satu sama lain'],['Tenaga kinetik','Tidak berubah'],['Suhu','Malar pada ≈ 80 °C']],ke:'tidak berubah'},
+ CD:{h:'PERINGKAT C → D: PEMANASAN CECAIR',x:'Naftalena berada dalam keadaan cecair. Apabila dipanaskan, zarah menyerap tenaga haba. Tenaga kinetik meningkat dan zarah bergerak dengan lebih pantas.',
+  f:[['Keadaan jirim','Cecair'],['Susunan zarah','Rapat tetapi tidak tersusun teratur'],['Pergerakan zarah','Bergerak secara rawak dan meluncur semakin pantas'],['Tenaga kinetik','Meningkat ↑'],['Suhu','Meningkat']],ke:'meningkat ↑'},
+ EF:{h:'PERINGKAT E → F: PENYEJUKAN CECAIR',x:'Apabila disejukkan, naftalena membebaskan tenaga haba ke persekitaran. Tenaga kinetik zarah berkurang dan zarah bergerak dengan lebih perlahan.',
+  f:[['Keadaan jirim','Cecair'],['Susunan zarah','Rapat tetapi tidak tersusun teratur'],['Pergerakan zarah','Bergerak secara rawak, semakin perlahan'],['Tenaga kinetik','Berkurang ↓'],['Suhu','Menurun']],ke:'berkurang ↓'},
+ FG:{h:'PERINGKAT F → G: PEMBEKUAN',x:'Pembekuan berlaku. Tenaga haba dibebaskan ke persekitaran. Tenaga yang dibebaskan apabila daya tarikan antara zarah terbentuk menyebabkan suhu kekal malar sehingga semua naftalena menjadi pepejal.',
+  f:[['Keadaan jirim','Cecair dan pepejal'],['Susunan zarah','Semakin tersusun dan teratur'],['Pergerakan zarah','Zarah kehilangan kebebasan bergerak dan mula bergetar pada kedudukan tetap'],['Tenaga kinetik','Tidak berubah'],['Suhu','Malar pada ≈ 80 °C']],ke:'tidak berubah'},
+ GH:{h:'PERINGKAT G → H: PENYEJUKAN PEPEJAL',x:'Naftalena berada dalam keadaan pepejal. Apabila disejukkan, zarah membebaskan tenaga haba dan bergetar dengan lebih perlahan.',
+  f:[['Keadaan jirim','Pepejal'],['Susunan zarah','Tersusun rapat dan teratur'],['Pergerakan zarah','Bergetar semakin perlahan pada kedudukan tetap'],['Tenaga kinetik','Berkurang ↓'],['Suhu','Menurun']],ke:'berkurang ↓'}
+};
+function stg(){const p=phase();return S.mode==='heat'?['AB','BC','CD'][p]:['GH','FG','EF'][p]}
+
+/* ---------- Termometer ---------- */
+const TY=T=>240-(T-30)/(100-30)*220;
+$('#ticks').innerHTML=[30,40,50,60,70,80,90,100].map(T=>`<line x1="57" x2="${T===80?72:65}" y1="${TY(T)}" y2="${TY(T)}" stroke="${T===80?'#e0412b':'#9aa3bd'}" stroke-width="${T===80?2:1}"/><text x="${T===80?74:68}" y="${TY(T)+4}"${T===80?' fill="#e0412b" font-weight="700"':''}>${T}</text>`).join('');
+
+let lastStage='';
+function ui(){
+ const T=Tof(S.E),f=Fof(S.E),key=stg(),st=STG[key];
+ $('#dT').textContent=T.toFixed(1);$('#dTime').textContent=S.t.toFixed(1)+' min';
+ const y=TY(Math.max(30,T));$('#tFill').setAttribute('y',y);$('#tFill').setAttribute('height',260-y);
+ const pre=!S.started;
+ $('#cHead').textContent=pre?'SEDIA':st.h;
+ $('#cText').textContent=pre?(S.mode==='heat'?'Naftalena pepejal pada 50 °C berada dalam tabung didih di dalam kukus air. Tekan MULA PEMANASAN dan perhatikan zarah, termometer dan graf.':'Naftalena cecair pada 95 °C dikeluarkan dari kukus air dan disejukkan pada suhu bilik. Tekan MULA PENYEJUKAN dan perhatikan zarah, termometer dan graf.'):st.x;
+ if(key!==lastStage||pre){$('#facts').innerHTML=st.f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');lastStage=pre?'':key}
+ const order=S.mode==='heat'?['AB','BC','CD']:['EF','FG','GH'];
+ $('#pills').innerHTML=order.map(k=>`<span class="${!pre&&k===key?'on':''}">${k[0]} → ${k[1]}</span>`).join('');
+ $('#keTxt').textContent=pre?'–':st.ke;$('#keBar').style.width=Math.max(4,(T-30)/70*100)+'%';
+ $('#fTxt').textContent=Math.round(f*100)+'%';$('#fBar').style.width=f*100+'%';
+ $('#bStart').disabled=S.run||S.done;$('#bPause').disabled=!S.started||S.done;
+ $('#bPause').textContent=S.started&&!S.run&&!S.done?'▶ SAMBUNG':'⏸ JEDA';
+}
+
+/* ---------- Mesej ---------- */
+let tt;
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(hideToast,5000)}
+function hideToast(){$('#toast').classList.remove('on')}
+
+/* ---------- Butang ---------- */
+$('#bStart').onclick=()=>{S.started=true;S.run=true;ui()};
+$('#bPause').onclick=()=>{if(!S.started||S.done)return;S.run=!S.run;ui()};
+$('#bReset').onclick=reset;
+function pulse(sign){
+ S.started=true;const before=phase(),T=Tof(S.E+S.pend);
+ if(sign>0&&T>=98){toast('Had kukus air: suhu tidak boleh melebihi 98 °C dalam simulasi ini.');return}
+ if(sign<0&&T<=35){toast('Suhu sudah hampir sama dengan suhu bilik.');return}
+ S.pend+=sign*4;const ph=Fof(S.E+S.pend);
+ const inMix=before===1||(ph>0&&ph<1);
+ if(inMix)toast(sign>0?'Haba ditambah, tetapi suhu kekal ≈ 80 °C. Haba digunakan untuk mengatasi daya tarikan antara zarah. Lebih banyak zarah melebur.'
+   :'Haba dibebaskan, tetapi suhu kekal ≈ 80 °C. Daya tarikan antara zarah terbentuk. Lebih banyak zarah kembali ke kedudukan tetap.');
+ else toast(sign>0?'Haba ditambah. Tenaga kinetik zarah meningkat. Suhu naik.':'Haba dibebaskan. Tenaga kinetik zarah berkurang. Suhu turun.');
+ ui()}
+$('#bPlus').onclick=()=>pulse(1);$('#bMinus').onclick=()=>pulse(-1);
+function setMode(m){S.mode=m;reset()}
+$('#mHeat').onclick=()=>setMode('heat');$('#mCool').onclick=()=>setMode('cool');
+$('#bSwap').onclick=()=>setMode(S.mode==='heat'?'cool':'heat');
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{S.sp=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#bFull').onclick=async()=>{const el=$('#lab');
+ if(document.fullscreenElement){document.exitFullscreen();return}
+ if(el.classList.contains('maxi')){el.classList.remove('maxi');$('#bFull').textContent='⛶ Skrin penuh';return}
+ try{await el.requestFullscreen()}catch(e){el.classList.add('maxi');$('#bFull').textContent='✕ Keluar skrin penuh'}};
+document.addEventListener('fullscreenchange',()=>{$('#bFull').textContent=document.fullscreenElement?'✕ Keluar skrin penuh':'⛶ Skrin penuh';fit()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#lab').classList.contains('maxi')){$('#lab').classList.remove('maxi');$('#bFull').textContent='⛶ Skrin penuh'}});
+
+/* ---------- Kemas kini simulasi ---------- */
+function update(dt){
+ const dtm=dt*SIM;const active=S.run||S.pend!==0;if(!active)return 0;
+ let flow=S.run?(S.mode==='heat'?RATE:-RATE):0;
+ const d=Math.sign(S.pend)*Math.min(Math.abs(S.pend),16*dtm);S.pend-=d;if(Math.abs(S.pend)<1e-6)S.pend=0;
+ S.t+=dtm;S.E=Math.min(Eof(98),Math.max(Eof(35),S.E+flow*dtm+d));
+ const T=Tof(S.E),f=Fof(S.E);
+ if(S.mode==='heat'){if(!S.lab.B&&f>0)S.lab.B={t:S.t,T:MP};if(!S.lab.C&&f>=1)S.lab.C={t:S.t,T:MP};
+  if(S.run&&T>=95&&f>=1){S.run=false;S.done=true;S.lab.D={t:S.t,T};toast('Pemanasan tamat pada titik D. Semua naftalena kini cecair. Tekan RESET untuk ulang atau tukar ke MOD B.')}}
+ else{if(!S.lab.F&&f<1)S.lab.F={t:S.t,T:MP};if(!S.lab.G&&f<=0)S.lab.G={t:S.t,T:MP};
+  if(S.run&&T<=50&&f<=0){S.run=false;S.done=true;S.lab.H={t:S.t,T};toast('Penyejukan tamat pada titik H. Semua naftalena kini pepejal. Tekan RESET untuk ulang atau tukar ke MOD A.')}}
+ rec(false);if(S.done)ui();
+ return flow+(d?Math.sign(d):0)}
+
+/* ---------- Graf ---------- */
+const gv=$('#gv'),gx=gv.getContext('2d');let GW=900,GH=340;
+function fit(){const dpr=window.devicePixelRatio||1;GW=gv.clientWidth||900;GH=Math.max(260,Math.min(380,GW*0.38));
+ gv.style.height=GH+'px';gv.width=GW*dpr;gv.height=GH*dpr;gx.setTransform(dpr,0,0,dpr,0,0);
+ const w=cv.clientWidth||480;cv.width=Math.round(w*dpr);cv.height=Math.round(w*380/480*dpr);drawGraph()}
+new ResizeObserver(fit).observe(gv);
+function drawGraph(){
+ const c=gx,pl=58,pr=18,pt=18,pb=46,w=GW-pl-pr,h=GH-pt-pb;
+ const tmax=S.pts.length?S.pts[S.pts.length-1].t:0,xm=Math.max(20,Math.ceil((tmax+1)/2)*2);
+ const X=t=>pl+t/xm*w,Y=T=>pt+(100-T)/70*h;
+ c.clearRect(0,0,GW,GH);c.font='12px Inter,system-ui';c.textBaseline='middle';
+ c.strokeStyle='#ece6f7';c.lineWidth=1;c.fillStyle='#4f5873';
+ for(let T=30;T<=100;T+=10){c.beginPath();c.moveTo(pl,Y(T));c.lineTo(pl+w,Y(T));c.stroke();c.textAlign='right';c.fillText(T,pl-8,Y(T))}
+ const step=xm<=24?2:xm<=50?5:10;
+ for(let t=0;t<=xm;t+=step){c.beginPath();c.moveTo(X(t),pt);c.lineTo(X(t),pt+h);c.stroke();c.textAlign='center';c.fillText(t,X(t),pt+h+14)}
+ c.strokeStyle='#0b1f3a';c.lineWidth=2;c.beginPath();c.moveTo(pl,pt);c.lineTo(pl,pt+h);c.lineTo(pl+w,pt+h);c.stroke();
+ c.fillStyle='#0b1f3a';c.font='600 13px Inter,system-ui';c.textAlign='center';c.fillText('Masa (minit)',pl+w/2,pt+h+34);
+ c.save();c.translate(16,pt+h/2);c.rotate(-Math.PI/2);c.fillText('Suhu (°C)',0,0);c.restore();
+ // garis takat lebur
+ c.setLineDash([6,5]);c.strokeStyle='#e0412b';c.lineWidth=1.5;c.beginPath();c.moveTo(pl,Y(MP));c.lineTo(pl+w,Y(MP));c.stroke();c.setLineDash([]);
+ c.fillStyle='#e0412b';c.font='600 12px Inter,system-ui';c.textAlign='right';c.fillText(S.mode==='heat'?'Takat lebur ≈ 80 °C':'Takat beku ≈ 80 °C',pl+w-4,Y(MP)-10);
+ // lengkung
+ const P=S.pts;c.lineCap='round';c.lineJoin='round';
+ for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],ph=(a.ph===1||b.ph===1)&&a.T===MP&&b.T===MP?1:b.ph;
+  c.lineWidth=5;c.setLineDash([]);c.strokeStyle=ph===2?'#ee7d1c':'#2f6fe0';c.beginPath();c.moveTo(X(a.t),Y(a.T));c.lineTo(X(b.t),Y(b.T));c.stroke()}
+ // tindihan jingga untuk campuran
+ c.setLineDash([9,9]);c.strokeStyle='#ee7d1c';c.lineWidth=5;c.lineCap='butt';
+ for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];if((a.ph===1||b.ph===1)&&a.T===MP&&b.T===MP){c.lineDashOffset=-X(a.t);c.beginPath();c.moveTo(X(a.t),Y(a.T));c.lineTo(X(b.t),Y(b.T));c.stroke()}}
+ c.setLineDash([]);c.lineDashOffset=0;
+ // titik label
+ for(const [k,v] of Object.entries(S.lab)){const x=X(v.t),y=Y(v.T);
+  c.fillStyle='#fff';c.strokeStyle='#0b1f3a';c.lineWidth=2;c.beginPath();c.arc(x,y,5,0,6.3);c.fill();c.stroke();
+  const up=(S.mode==='heat'&&(k==='B'||k==='D'))||(S.mode==='cool'&&(k==='E'||k==='F'));const ly=up?y-20:y+20,lx=k==='A'||k==='E'?x+14:x;
+  c.fillStyle='#0b1f3a';c.beginPath();c.roundRect(lx-11,ly-11,22,22,6);c.fill();c.fillStyle='#7fe6df';c.font='700 13px Inter,system-ui';c.textAlign='center';c.fillText(k,lx,ly+1)}
+ // penanda semasa
+ if(P.length){const l=P[P.length-1],x=X(l.t),y=Y(l.T),pz=4+3*Math.abs(Math.sin(performance.now()/300));
+  c.setLineDash([3,4]);c.strokeStyle='#9aa3bd';c.lineWidth=1;c.beginPath();c.moveTo(pl,y);c.lineTo(x,y);c.lineTo(x,pt+h);c.stroke();c.setLineDash([]);
+  c.fillStyle='#14b8b0';c.beginPath();c.arc(x,y,6,0,6.3);c.fill();c.strokeStyle='#14b8b055';c.lineWidth=pz;c.beginPath();c.arc(x,y,9,0,6.3);c.stroke();
+  c.fillStyle='#0b1f3a';c.font='700 12px Inter,system-ui';c.textAlign=x>pl+w-90?'right':'left';c.fillText(`${l.T.toFixed(1)} °C`,x+(x>pl+w-90?-14:14),y-14)}
+}
+
+/* ---------- Gelung animasi ---------- */
+let prev=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-prev)/1000)*S.sp;prev=now;
+ const fl=update(dt);const T=Tof(S.E),f=Fof(S.E);
+ const nL=box.set(T,f,S.mode,fl);box.step(dt);box.draw();
+ $('#pCount').textContent=`Zarah cecair: ${nL} / ${box.N}`;
+ $('#flowLbl').textContent=fl>0?'🔥 Haba diserap':fl<0?'❄️ Haba dibebaskan':'';
+ if(S.run||fl){ui()}drawGraph();
+ if(dlg.open){cs.step(dt);cs.draw();cl.step(dt);cl.draw()}
+ requestAnimationFrame(loop)}
+
+/* ---------- Perbandingan ---------- */
+const dlg=$('#dlg'),cs=new Box($('#cS'),{bath:false}),cl=new Box($('#cL'),{bath:false});
+cs.set(60,0,'heat',0);cl.hardReset(true);cl.set(90,1,'heat',0);
+$('#bCmp').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();dlg.showModal()};
+$('#dlgX').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- Kuiz ---------- */
+const Q=[
+ {q:'Mengapakah suhu naftalena tidak berubah semasa peleburan?',o:['Pemanasan dihentikan seketika semasa peleburan.','Tenaga haba yang diserap digunakan untuk mengatasi daya tarikan antara zarah.','Zarah naftalena berhenti bergerak.','Semua tenaga haba hilang ke persekitaran.'],a:1,
+  e:'Tenaga haba yang diserap digunakan untuk mengatasi daya tarikan antara zarah. Tenaga kinetik purata zarah tidak berubah, jadi suhu kekal malar pada ≈ 80 °C.'},
+ {q:'Apakah yang berlaku kepada tenaga kinetik zarah semasa peleburan?',o:['Meningkat.','Berkurang.','Tidak berubah.','Menjadi sifar.'],a:2,
+  e:'Tenaga kinetik purata zarah tidak berubah kerana suhu malar. Tenaga haba digunakan untuk mengatasi daya tarikan antara zarah, bukan untuk meningkatkan tenaga kinetik.'},
+ {q:'Bagaimanakah pergerakan zarah berubah apabila pepejal dipanaskan?',o:['Zarah bergetar semakin pantas pada kedudukan tetap.','Zarah bergerak bebas ke seluruh bekas.','Zarah bergetar semakin perlahan.','Zarah terus meninggalkan kedudukan tetap.'],a:0,
+  e:'Zarah menyerap tenaga haba. Tenaga kinetik meningkat, jadi zarah bergetar semakin pantas. Zarah masih kekal pada kedudukan tetap sehingga takat lebur.'},
+ {q:'Mengapakah suhu kekal malar semasa pembekuan?',o:['Zarah menyerap haba daripada persekitaran.','Tenaga kinetik zarah meningkat.','Naftalena berhenti membebaskan haba.','Haba yang hilang ke persekitaran diimbangi oleh haba yang dibebaskan apabila daya tarikan antara zarah terbentuk.'],a:3,
+  e:'Semasa pembekuan, zarah tertarik antara satu sama lain dan membentuk susunan pepejal. Tenaga haba dibebaskan. Tenaga ini mengimbangi haba yang hilang ke persekitaran, jadi suhu kekal malar.'},
+ {q:'Apakah perbezaan susunan dan pergerakan zarah dalam pepejal dan cecair?',o:['Pepejal: zarah berjauhan dan rawak. Cecair: zarah tersusun teratur.','Pepejal: zarah tersusun rapat dan teratur serta bergetar pada kedudukan tetap. Cecair: zarah rapat tetapi tidak teratur serta bergerak secara rawak dan meluncur antara satu sama lain.','Kedua-duanya mempunyai zarah yang bergerak bebas dan berjauhan.','Zarah pepejal bergerak lebih pantas daripada zarah cecair.'],a:1,
+  e:'Zarah pepejal tersusun rapat dan teratur serta bergetar pada kedudukan tetap. Zarah cecair rapat tetapi tidak teratur serta bergerak secara rawak dan meluncur antara satu sama lain.'}
+];
+const ans=Array(Q.length).fill(null);
+function drawQuiz(){
+ $('#quiz').innerHTML=Q.map((x,i)=>`<div class="q card"><h3><span class="n">${i+1}.</span>${x.q}</h3><div class="opts">${x.o.map((o,j)=>{
+  const cls=ans[i]===null?'':j===x.a?'right':j===ans[i]?'wrong':'';return `<button data-q="${i}" data-o="${j}" class="${cls}" ${ans[i]!==null?'disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`}).join('')}</div>
+  <div class="fb ${ans[i]===null?'':'on '+(ans[i]===x.a?'yes':'no')}">${ans[i]===null?'':`<b>${ans[i]===x.a?'✓ Betul!':'✗ Belum tepat. Jawapan betul: '+'ABCD'[x.a]}</b><br><span>${x.e}</span>`}</div></div>`).join('');
+ $('#score').textContent=`Skor: ${ans.filter((a,i)=>a===Q[i].a).length} / ${Q.length}`+(ans.every(a=>a!==null)?' · Tahniah, kuiz selesai!':'');
+}
+$('#quiz').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;ans[+b.dataset.q]=+b.dataset.o;drawQuiz()};
+$('#qReset').onclick=()=>{ans.fill(null);drawQuiz()};
+
+/* ---------- Jam masa nyata ---------- */
+const HARI=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'],BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
+function tick(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+ $('#clkT').textContent=`${p.hour}:${p.minute}:${p.second}`;$('#clkD').textContent=`${HARI[wd]}, ${p.day.padStart(2,'0')} ${BLN[+p.month-1]} ${p.year}`}
+tick();setInterval(tick,1000);
+
+/* ---------- Mula ---------- */
+drawQuiz();reset();fit();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi Kimia – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Senarai simulasi kimia interaktif mengikut bab Tingkatan 4 dan 5 KSSM. Pilih bab daripada senarai untuk membuka simulasi seperti tindak balas penyesaran logam.">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<header><div class="wrap"><a class="crumb" href="makmal-maya.html">← Makmal Maya</a><div class="top">
+ <div>
+  <h1>KIMIA</h1>
+  <div class="hub">INTERACTIVE LEARNING HUB</div>
+  <div class="sub">Pusat Pembelajaran Digital Kimia SPM</div>
+ </div>
+ <div class="clock"><span id="clkD">&nbsp;</span><b id="clkT">--:--:--</b></div>
+</div></div></header>
+
+<main class="wrap">
+ <h2 style="font-size:clamp(26px,3.4vw,34px)">Simulasi Kimia</h2>
+ <p class="lead">Fahami konsep kimia melalui animasi dan visual interaktif pada peringkat zarah. Pilih tingkatan dan bab.</p>
+ <div class="pick"><label for="bab">Bab:</label><select id="bab"></select></div>
+ <div id="simList"></div>
+</main>
+
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+<script src="data.js"></script>
+<script src="hub.js"></script>
+<script>
+{
+babPicker('#bab','#simList',SIMULASI,'Buka simulasi','simulasi','hubBab');
+}
+</script>
+</body>
+</html>

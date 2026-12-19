@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIMIA – Interactive Learning Hub</title>
+<meta name="claude:search" content="Dashboard pembelajaran kimia SPM dengan empat menu: Buku Teks Kimia, Makmal Maya, Video Pembelajaran dan Praktis SPM. Ada jam dan tarikh masa nyata. Latar ungu-putih lembut dengan header biru navy dan aksen turquoise.">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<header><div class="wrap"><div class="top">
+ <div>
+  <h1>KIMIA</h1>
+  <div class="hub">INTERACTIVE LEARNING HUB</div>
+  <div class="sub">Pusat Pembelajaran Digital Kimia SPM</div>
+ </div>
+ <div class="clock"><span id="clkD">&nbsp;</span><b id="clkT">--:--:--</b></div>
+</div></div></header>
+
+<main class="wrap">
+ <div class="menu" id="menu"><button data-v="buku" aria-pressed="false" class="mbtn"><span class="ic" style="background:#e9e2fb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d4fc2" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></span><b>BUKU TEKS KIMIA</b><span>Rujukan digital Kimia Tingkatan 4 dan 5.</span></button><a href="makmal-maya.html" class="mbtn"><span class="ic" style="background:#d9f5f3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a7f7a" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><b>MAKMAL MAYA</b><span>Terokai konsep Kimia dan jalankan eksperimen secara interaktif.</span></a><button data-v="video" aria-pressed="false" class="mbtn"><span class="ic" style="background:#dbe8fd"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1c6ce6" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="#1c6ce6"/></svg></span><b>VIDEO PEMBELAJARAN</b><span>Koleksi video pembelajaran mengikut bab dan subtopik.</span></button><button data-v="praktis" aria-pressed="false" class="mbtn"><span class="ic" style="background:#fde8dc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c4521d" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><b>PRAKTIS SPM</b><span>Soalan latihan, kuiz dan persediaan SPM.</span></button></div>
+
+ <section class="view" id="v-buku">
+  <h2>Buku Teks Kimia</h2>
+  <p class="lead">Rujukan digital Kimia Tingkatan 4 dan 5, mengikut urutan bab KSSM.</p>
+  <div class="chap" id="chapList"></div>
+ </section>
+
+ <section class="view" id="v-video">
+  <h2>Video Pembelajaran</h2>
+  <p class="lead">Koleksi video pembelajaran mengikut bab dan subtopik.</p>
+  <div class="pick"><label for="vbab">Bab:</label><select id="vbab"></select></div>
+  <div id="vidList"></div>
+ </section>
+
+ <section class="view" id="v-praktis">
+  <h2>Praktis SPM</h2>
+  <p class="lead">Soalan latihan, kuiz dan persediaan SPM.</p>
+  <div class="grid" id="praList"></div>
+ </section>
+</main>
+
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+<script src="data.js"></script>
+<script src="hub.js"></script>
+<script>
+{
+$('#chapList').innerHTML=BAB.map(b=>{const n=SIMULASI.filter(s=>s.bab===b.id).length+EKSPERIMEN.filter(s=>s.bab===b.id).length;
+ return `<div><small>${esc(b.t)}</small><br><b>${esc(label(b))}</b>${n?`<br><small>${n} bahan Makmal Maya</small>`:''}<br>${b.pdf.length?b.pdf.map(([l,u])=>`<a class="pdf" href="${esc(u)}" target="_blank" rel="noopener">${l==='PDF'?'Buka PDF bab':'PDF '+esc(l)} →</a>`).join(' '):'<span class="nopdf">PDF belum dimasukkan</span>'}</div>`}).join('');
+babPicker('#vbab','#vidList',VIDEO,'Tonton video','video','hubVid','pautan');
+const P=[...SIMULASI,...EKSPERIMEN].filter(s=>s.kuiz);
+$('#praList').innerHTML=P.length?P.map(s=>card(s,s.kuiz,'Mula praktis')).join(''):'<div class="empty">Belum ada praktis.</div>';
+const VIEWS=['buku','video','praktis'];
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+$('#menu').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;show(b.dataset.v);try{history.replaceState(null,'','#'+b.dataset.v)}catch(x){}
+ $('#v-'+b.dataset.v).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+const h=location.hash.slice(1);show(VIEWS.includes(h)?h:'buku');
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h))show(h)});
+}
+</script>
+</body>
+</html>
