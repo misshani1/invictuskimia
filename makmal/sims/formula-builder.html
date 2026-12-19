@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ms" class="mosti-hdr-terang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula Builder – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Formula Builder: simulasi Kimia Tingkatan 4 KSSM untuk membina formula ion berdasarkan cas ion. Mod berpandu, bina bebas, kurungan ion poliatom, pengesan kesilapan, cabaran tiga tahap, pustaka rujukan dan lencana. Palet navy, putih dan turquoise.">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#f3f8fc;--card:#fff;--ink:#1d2f5c;--mut:#4a5a7a;--line:#cfe0ec;--tq:#0b6b63;--tqb:#19b5a5;--mint:#d6f3ee;--head:#1f3a82;--navy:#0b1f3a;--blue:#1b4fb8;--warn:#a8420f;--warns:#fdeee6;--ok:#137a3a;--oks:#e3f6ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px;width:100%}
+a{color:var(--tq)}
+.crumb{color:var(--tq);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover:not(:disabled){border-color:var(--tq)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--tq);border-color:var(--tq);color:#fff}
+button[aria-selected=true]{background:var(--tq);border-color:var(--tq);color:#fff}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+input[type=text],input[type=search],select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:44px;width:100%;max-width:340px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;color:var(--head);letter-spacing:.5px}
+h2{font-size:clamp(21px,3.4vw,27px);margin:0 0 4px;color:var(--head)}
+h3{font-size:19px;margin:14px 0 6px;color:var(--head)}
+.lead{margin:0 0 12px;color:var(--mut)}
+sub,sup{line-height:0}
+.hero{background:#fff;border:2px solid var(--line);border-left:8px solid var(--tqb);border-radius:16px;padding:14px 18px;margin:4px 0 12px}
+.hero .misi{font-weight:700;color:var(--tq);letter-spacing:1px;margin-top:2px}
+.hero .tag{color:var(--mut);margin:4px 0 0;font-style:italic}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.badge{border:2px dashed var(--line);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;color:var(--mut);background:#f7fafc}
+.badge.on{border:2px solid var(--tq);background:var(--mint);color:var(--tq)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,40px);opacity:0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;transition:.4s;z-index:90;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px}
+#tabs button{flex:0 0 auto;white-space:nowrap}
+main.wrap{flex:1;padding-bottom:30px}
+section.sec{display:none}section.sec.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--mint);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.warnbox{background:var(--warns);color:var(--warn);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.okbox{background:var(--oks);color:var(--ok);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.def{background:#fff;border:2px solid var(--tq);border-radius:14px;padding:12px 16px;margin:10px 0;font-weight:600}
+.big{font-size:clamp(22px,4vw,34px);font-weight:700;color:var(--head);margin:6px 0;overflow-wrap:anywhere}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{padding:6px 12px;min-height:44px}
+/* kad ion */
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.ionc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;min-height:96px;text-align:center;font-weight:400}
+.ionc .sy{font-size:26px;font-weight:700;line-height:1.15}
+.ionc .nm{font-size:13px;color:var(--mut);line-height:1.2}
+.ionc .cg{font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px}
+.ionc.cat{border-color:#b9c9ee}.ionc.cat .sy{color:var(--head)}.ionc.cat .cg{background:#e4ecfb;color:var(--blue)}
+.ionc.an{border-color:#a8dcd5}.ionc.an .sy{color:var(--tq)}.ionc.an .cg{background:var(--mint);color:var(--tq)}
+.ionc.sel{border-color:var(--tq);box-shadow:0 0 0 3px #19b5a566}
+.ionc.ghost{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:80;width:96px;opacity:.92;box-shadow:0 10px 24px #0b1f3a44}
+.ionc.big1{min-width:150px;padding:14px 18px}.ionc.big1 .sy{font-size:44px}.ionc.big1 .nm{font-size:16px}.ionc.big1 .cg{font-size:15px}
+.ionc.cur{cursor:default}
+/* kawasan bina */
+.zone{position:relative;min-height:230px;border:3px dashed #9fb4e6;border-radius:18px;background:#ffffffd9;display:flex;align-items:center;justify-content:center;gap:56px;padding:62px 16px 16px;transition:border-color .2s,background .2s;flex-wrap:wrap}
+.zone.over{border-color:var(--tq);background:#e7f8f5}
+.zone.merged{border-style:solid;border-color:var(--tqb);background:#f1fbf9}
+.zhint{position:absolute;left:0;right:0;top:50%;text-align:center;color:var(--mut);font-weight:600;pointer-events:none;transform:translateY(-10%)}
+.grp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:46%;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+@media(max-width:560px){.grp{max-width:100%}.zone{gap:20px}}
+.tok{width:68px;height:68px;border-radius:50%;border:0;color:#fff;font-size:22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0;min-height:0;box-shadow:0 4px 10px #1f3a8244;cursor:default}
+button.tok{cursor:pointer}
+.tok.lg{font-size:17px}
+.tok.pop{animation:pop .35s ease both}
+.tok.cat{background:linear-gradient(145deg,#1b4fb8,#1f3a82)}
+.tok.an{background:linear-gradient(145deg,#0e9a8d,#0b6b63)}
+.tok sup{font-size:.58em;margin-left:1px}
+.fpill{position:absolute;top:10px;left:50%;transform:translateX(-50%) scale(.6);opacity:0;background:var(--navy);color:#fff;border-radius:14px;padding:0 18px;font-size:30px;font-weight:700;transition:opacity .5s .7s,transform .5s .7s;white-space:nowrap}
+.zone.merged .fpill{opacity:1;transform:translateX(-50%) scale(1)}
+.scale{width:100%;max-width:420px;display:block;margin:10px auto 0}
+.scale .beam{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.pips{display:grid;grid-template-columns:repeat(var(--n),minmax(0,30px));gap:4px;justify-content:center;margin:10px 0 4px}
+.pips i{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#fff;font-size:min(15px,3.2vw);position:relative;line-height:1}
+.pips .pp{background:var(--blue)}.pips .pn{background:#0e9a8d}
+.pips .ex{outline:3px solid #c2570c;outline-offset:1px}
+.pips.bal i::after{content:"";position:absolute;left:50%;width:2px;height:6px;background:var(--ok)}
+.pips.bal .pp::after{top:100%}
+.pips.bal .pn::after{bottom:100%}
+.eq{font-weight:700;color:var(--head);text-align:center;overflow-wrap:anywhere;margin:6px 0}
+.eq small{display:block;font-weight:400;color:var(--mut)}
+.stp{display:inline-flex;align-items:center;gap:6px;margin-right:12px}
+.stp b{min-width:28px;text-align:center;font-size:22px}
+.stp button{min-width:44px;padding:4px 10px;font-size:22px;line-height:1}
+.steps{display:flex;gap:6px;margin:4px 0 10px}
+.steps i{flex:1;height:8px;border-radius:99px;background:#e1ecf4}
+.steps i.on{background:var(--tqb)}
+.fml{font-size:clamp(30px,6vw,48px);font-weight:700;color:var(--head)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.statbar b{color:var(--head)}
+.qbox{background:var(--mint);border-radius:12px;padding:12px 16px;font-size:20px}
+.pv{margin:6px 0;color:var(--mut)}.pv b{font-size:24px;color:var(--head)}
+.qk{display:flex;gap:6px}
+.qk button{min-width:44px;padding:4px 10px}
+.fb{margin-top:8px}
+.fb h4{margin:0 0 4px;font-size:20px}
+.fb p{margin:2px 0}
+.hbox{margin-top:8px}.hbox div{background:#fff;border:2px solid var(--tqb);border-radius:12px;padding:6px 12px;margin:6px 0}
+.lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.lvl{grid-template-columns:minmax(0,1fr)}}
+.lvl .card{margin:0}
+.brk{font-size:96px;font-weight:300;color:var(--tq);line-height:1;align-self:center;opacity:0;transform:scale(.3);animation:pop .5s ease forwards}
+.bn{font-size:34px;font-weight:700;color:#c2570c;align-self:flex-end;animation:pop .5s ease both}
+.bkrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;font-size:22px}
+.opt.right{background:var(--oks);border-color:var(--ok)}.opt.wrong{background:var(--warns);border-color:var(--warn)}
+.libg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.lc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;font-weight:400;display:block;width:100%;min-height:0}
+.lc .sy{font-size:28px;font-weight:700;color:var(--head)}
+.lc .nm{font-weight:700}
+.lc small{display:block;color:var(--mut)}
+.lc.an .sy{color:var(--tq)}
+.lc.open{border-color:var(--tq)}
+.bdg{display:flex;gap:12px;align-items:center;border:2px dashed var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;background:#f7fafc}
+.bdg.on{border:2px solid var(--tq);background:var(--mint)}
+.bdg .ic{font-size:34px;filter:grayscale(1);opacity:.5}.bdg.on .ic{filter:none;opacity:1}
+table.sum{border-collapse:collapse;width:100%}table.sum td,table.sum th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../tema-mosti.css">
+</head>
+<body><div class="mosti-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="wrap">
+ <div><a class="crumb" href="../simulasi.html">← Makmal Maya</a><a class="crumb" href="../index.html">Kembali ke Dashboard</a></div>
+ <div class="hero">
+  <h1>FORMULA BUILDER</h1>
+  <div class="misi">CHEM-FORMULA LAB</div>
+  <p class="tag">“Pilih. Gabung. Seimbangkan cas. Bina formula.”</p>
+  <p style="margin:6px 0 0">Bina formula kimia berdasarkan cas ion.</p>
+  <small style="color:var(--mut)">Kimia Tingkatan 4 · Bab 3 · 3.3 Formula Kimia</small>
+  <div class="badges" id="badges"></div>
+  <div class="row"><button id="resetAll">Reset sesi</button></div>
+ </div>
+</header>
+<main class="wrap">
+ <nav id="tabs" role="tablist" aria-label="Mod dan seksyen"></nav>
+
+ <!-- A. BERPANDU -->
+ <section class="sec" id="s1">
+  <h2>A. Mod Berpandu</h2>
+  <p class="lead">Belajar langkah demi langkah. Pilih misi.</p>
+  <div class="chips" id="gMis" role="group" aria-label="Pilih misi"></div>
+  <div class="card" style="margin-top:12px">
+   <div class="steps" id="gSteps" aria-hidden="true"></div>
+   <h3 id="gTitle" style="margin-top:0"></h3>
+   <div id="gBody"></div>
+   <div class="hbox" id="gHint" aria-live="polite"></div>
+   <div class="row" id="gBtns"></div>
+  </div>
+ </section>
+
+ <!-- B. BINA BEBAS -->
+ <section class="sec" id="s2">
+  <h2>B. Mod Bina Bebas</h2>
+  <p class="lead">Pilih satu kation dan satu anion. Seret atau ketik kad ion. Seimbangkan cas. Jana formula.</p>
+  <div class="two">
+   <div class="card">
+    <h3 style="margin-top:0">Kation (ion positif)</h3><div class="pal" id="palC"></div>
+    <h3>Anion (ion negatif)</h3><div class="pal" id="palA"></div>
+   </div>
+   <div class="card">
+    <div id="fbStage"></div>
+    <div class="row">
+     <span class="stp">Kation <button id="fcM" aria-label="Kurangkan kation">−</button><b id="fcN">0</b><button id="fcP" aria-label="Tambah kation">+</button></span>
+     <span class="stp">Anion <button id="faM" aria-label="Kurangkan anion">−</button><b id="faN">0</b><button id="faP" aria-label="Tambah anion">+</button></span>
+    </div>
+    <div class="row"><button class="pri" id="fbGen">JANA FORMULA</button><button id="fbAuto">BANTU SEIMBANG</button><button id="fbRst">RESET</button></div>
+    <div id="fbOut" aria-live="polite"></div>
+   </div>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">Lihat contoh pengimbangan cas</h3>
+   <p class="lead" style="margin-bottom:8px">Ketik satu contoh. Lihat mengapa nisbah ion itu diperlukan.</p>
+   <div class="chips" id="fbEx"></div>
+   <div class="note"><b>Analogi:</b> Cas seperti tarian berpasangan. Setiap cas <b>+</b> mesti ada pasangan cas <b>−</b>. Tiada cas yang tertinggal.</div>
+  </div>
+ </section>
+
+ <!-- KURUNGAN -->
+ <section class="sec" id="s3">
+  <h2>Kuasai Kurungan</h2>
+  <p class="lead">Kurungan digunakan bila ada lebih daripada satu ion poliatom dalam formula.</p>
+  <div class="card">
+   <div class="chips" id="bkSel" role="group" aria-label="Pilih sebatian"></div>
+   <div class="steps" id="bkSteps" aria-hidden="true" style="margin-top:12px"></div>
+   <div class="zone" style="border-style:solid;cursor:default"><div class="bkrow" id="bkStage"></div></div>
+   <div class="note" id="bkTxt" aria-live="polite"></div>
+   <div class="row"><button class="pri" id="bkPlay">MULA</button><button id="bkNext">SETERUSNYA</button><button id="bkRep">ULANG</button><button id="bkRst">RESET</button></div>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">Bila perlu kurungan?</h3>
+   <div class="two" id="bkRule"></div>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">Kuiz: Pilih penulisan yang betul</h3>
+   <div id="bqBox"></div>
+  </div>
+ </section>
+
+ <!-- PENGESAN -->
+ <section class="sec" id="s4">
+  <h2>Pengesan Kesilapan</h2>
+  <p class="lead">Taip formula. Sistem memeriksa cas, nisbah dan kurungan. Petunjuk diberi dahulu, jawapan kemudian.</p>
+  <div class="card">
+   <div class="row"><select id="pgSel" aria-label="Pilih soalan"></select><button id="pgRnd">SOALAN RAWAK</button><button id="pgEx">CUBA CONTOH: AlO</button></div>
+   <div id="pgChk"></div>
+  </div>
+ </section>
+
+ <!-- C. CABARAN -->
+ <section class="sec" id="s5">
+  <h2>C. Mod Cabaran</h2>
+  <p class="lead">Soalan rawak. Ada skor, pemasa, petunjuk dan ringkasan prestasi.</p>
+  <div id="chSel" class="lvl"></div>
+  <div id="chPlay" hidden>
+   <div class="statbar"><span>Soalan <b id="chQ"></b></span><span>Skor <b id="chS"></b></span><span>Masa <b id="chT"></b></span><button id="chRst">RESET</button><button id="chQuit">Pilih tahap</button></div>
+   <div class="card"><div id="chChk"></div><div class="row"><button class="pri" id="chNext" hidden></button></div></div>
+  </div>
+  <div id="chSum" hidden></div>
+ </section>
+
+ <!-- RUJUKAN -->
+ <section class="sec" id="s6">
+  <h2>Pustaka Rujukan Formula</h2>
+  <p class="lead">Cari ion dan sebatian ionik. Ketik kad untuk melihat butiran.</p>
+  <div class="row"><input type="search" id="libQ" placeholder="Cari nama, simbol atau formula" aria-label="Cari"><span class="chips" id="libF" role="group" aria-label="Tapis"></span></div>
+  <div class="libg" id="libG"></div>
+ </section>
+
+ <!-- LENCANA -->
+ <section class="sec" id="s7">
+  <h2>Lencana</h2>
+  <p class="lead">Lencana dibuka mengikut prestasi dalam sesi ini.</p>
+  <div id="bdgList"></div>
+ </section>
+</main>
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const MIN='−';
+const H=s=>String(s).replace(/(\d+)/g,'<sub>$1</sub>');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chgT=c=>(Math.abs(c)>1?Math.abs(c):'')+(c>0?'+':MIN);
+const ionH=i=>H(i.s)+'<sup>'+chgT(i.c)+'</sup>';
+const num=c=>(c>0?'+':MIN)+Math.abs(c);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const W=['','satu','dua','tiga','empat','lima','enam','tujuh','lapan'];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ============ 1. PANGKALAN DATA ION ============ */
+const mk=(id,s,c,n,e,poly)=>({id,s,c,n,e,poly:!!poly});
+const CAT=[mk('H','H',1,'hidrogen',{H:1}),mk('Na','Na',1,'natrium',{Na:1}),mk('K','K',1,'kalium',{K:1}),mk('Ag','Ag',1,'argentum',{Ag:1}),mk('NH4','NH4',1,'ammonium',{N:1,H:4},1),mk('Mg','Mg',2,'magnesium',{Mg:1}),mk('Ca','Ca',2,'kalsium',{Ca:1}),mk('Zn','Zn',2,'zink',{Zn:1}),mk('Cu','Cu',2,'kuprum(II)',{Cu:1}),mk('Fe2','Fe',2,'ferum(II)',{Fe:1}),mk('Fe3','Fe',3,'ferum(III)',{Fe:1}),mk('Al','Al',3,'aluminium',{Al:1})];
+const ANI=[mk('Cl','Cl',-1,'klorida',{Cl:1}),mk('Br','Br',-1,'bromida',{Br:1}),mk('I','I',-1,'iodida',{I:1}),mk('OH','OH',-1,'hidroksida',{O:1,H:1},1),mk('NO3','NO3',-1,'nitrat',{N:1,O:3},1),mk('HCO3','HCO3',-1,'hidrogen karbonat',{H:1,C:1,O:3},1),mk('O','O',-2,'oksida',{O:1}),mk('S','S',-2,'sulfida',{S:1}),mk('SO4','SO4',-2,'sulfat',{S:1,O:4},1),mk('CO3','CO3',-2,'karbonat',{C:1,O:3},1),mk('SO3','SO3',-2,'sulfit',{S:1,O:3},1),mk('PO4','PO4',-3,'fosfat',{P:1,O:4},1)];
+const ION={};[...CAT,...ANI].forEach(i=>ION[i.id]=i);
+const ionCat=i=>(i.c>0?'Kation':'Anion')+' · '+(i.poly?'ion poliatom':'ion monoatom');
+
+/* ============ 2. LOGIK FORMULA ============ */
+function ratio(c,a){const g=gcd(c.c,-a.c);return[-a.c/g,c.c/g]} // [bilangan kation, bilangan anion]
+const part=(i,n)=>n===1?i.s:(i.poly?'('+i.s+')'+n:i.s+n);
+const ACID={Cl:'HCl',Br:'HBr',I:'HI',OH:'H2O',NO3:'HNO3',HCO3:'H2CO3',O:'H2O',S:'H2S',SO4:'H2SO4',CO3:'H2CO3',SO3:'H2SO3',PO4:'H3PO4'};
+function fPlain(c,a,nc,na){if(c.id==='H')return ACID[a.id];if(nc==null){[nc,na]=ratio(c,a)}return part(c,nc)+part(a,na)}
+const ACIDN={Cl:'hidrogen klorida (asid hidroklorik)',Br:'hidrogen bromida (asid hidrobromik)',I:'hidrogen iodida (asid hidroiodik)',OH:'air',NO3:'asid nitrik',HCO3:'asid karbonik',O:'air',S:'hidrogen sulfida',SO4:'asid sulfurik',CO3:'asid karbonik',SO3:'asid sulfurus',PO4:'asid fosforik'};
+const nameOf=(c,a)=>c.id==='H'?ACIDN[a.id]:c.n+' '+a.n;
+const NOEX={'Ag|OH':'Argentum hidroksida tidak stabil. Ia terurai menjadi argentum oksida.','Fe3|I':'Ion Fe³⁺ mengoksidakan ion I⁻. FeI₃ tidak wujud.','Cu|I':'Ion Cu²⁺ mengoksidakan ion I⁻. CuI₂ tidak wujud.','Al|CO3':'Aluminium karbonat tidak wujud sebagai pepejal stabil.','Fe3|CO3':'Ferum(III) karbonat tidak wujud sebagai pepejal stabil.','Al|HCO3':'Aluminium hidrogen karbonat tidak wujud.','Fe3|HCO3':'Ferum(III) hidrogen karbonat tidak wujud.','Fe3|SO3':'Ferum(III) sulfit tidak stabil.','Fe3|S':'Ferum(III) sulfida tidak stabil.','Al|S':'Aluminium sulfida terurai oleh air.','NH4|O':'Ammonium oksida tidak wujud.','NH4|S':'Ammonium sulfida wujud dalam larutan sahaja.','NH4|OH':'Ammonium hidroksida ialah larutan ammonia dalam air.'};
+['Mg','Ca','Zn','Cu','Fe2','Ag'].forEach(k=>NOEX[k+'|HCO3']='Hidrogen karbonat ini wujud dalam larutan sahaja, bukan pepejal.');
+function status(c,a){
+ if(c.id==='H')return{k:'asid',msg:'Hidrogen bergabung dengan '+a.n+' menghasilkan asid atau molekul kovalen, bukan sebatian ionik pepejal. Formula di sini menunjukkan nisbah cas sahaja.'};
+ const m=NOEX[c.id+'|'+a.id];return m?{k:'tak',msg:m+' Formula ini hanya menunjukkan nisbah ion.'}:{k:'ok',msg:''}}
+/* sebatian disahkan: [kation, anion, formula, tahap] */
+const RAW=[['Na','Cl','NaCl',1],['Mg','O','MgO',1],['Ca','Cl','CaCl2',1],['Na','O','Na2O',1],['Mg','Cl','MgCl2',1],
+['Al','O','Al2O3',2],['Fe2','Cl','FeCl2',2],['Fe3','Cl','FeCl3',2],['Cu','SO4','CuSO4',2],['Ca','CO3','CaCO3',2],['Na','SO4','Na2SO4',2],
+['Ca','OH','Ca(OH)2',3],['Al','OH','Al(OH)3',3],['Mg','NO3','Mg(NO3)2',3],['Al','SO4','Al2(SO4)3',3],['NH4','SO4','(NH4)2SO4',3],['Ca','PO4','Ca3(PO4)2',3],
+['Ca','O','CaO',0],['Al','Cl','AlCl3',0],['K','Cl','KCl',0],['K','Br','KBr',0],['K','I','KI',0],['Na','OH','NaOH',0],['K','OH','KOH',0],['Mg','OH','Mg(OH)2',0],['Zn','OH','Zn(OH)2',0],['Ca','NO3','Ca(NO3)2',0],['Na','NO3','NaNO3',0],['Ag','NO3','AgNO3',0],['Ag','Cl','AgCl',0],['Zn','SO4','ZnSO4',0],['Mg','SO4','MgSO4',0],['Ca','SO4','CaSO4',0],['Cu','O','CuO',0],['Zn','O','ZnO',0],['Fe2','O','FeO',0],['Fe3','O','Fe2O3',0],['Ag','O','Ag2O',0],['K','SO4','K2SO4',0],['Na','CO3','Na2CO3',0],['K','CO3','K2CO3',0],['Zn','CO3','ZnCO3',0],['NH4','Cl','NH4Cl',0],['NH4','NO3','NH4NO3',0],['Na','HCO3','NaHCO3',0],['Al','NO3','Al(NO3)3',0],['Fe2','SO4','FeSO4',0],['Fe3','SO4','Fe2(SO4)3',0],['Cu','Cl','CuCl2',0],['Zn','Cl','ZnCl2',0],['Cu','NO3','Cu(NO3)2',0],['Cu','OH','Cu(OH)2',0],['Fe2','OH','Fe(OH)2',0],['Fe3','OH','Fe(OH)3',0],['Na','S','Na2S',0],['Zn','S','ZnS',0],['Cu','S','CuS',0],['Na','PO4','Na3PO4',0],['Mg','PO4','Mg3(PO4)2',0],['Al','PO4','AlPO4',0],['Na','SO3','Na2SO3',0]];
+const COMPS=RAW.map(([ci,ai,f,lv])=>{const c=ION[ci],a=ION[ai],[nc,na]=ratio(c,a);const cat=ai==='O'?'Oksida logam':ai==='OH'?'Hidroksida':['Cl','Br','I'].includes(ai)?'Garam halida':'Garam';return{c,a,f,lv,nc,na,name:nameOf(c,a),cat}});
+const BYF={};COMPS.forEach(x=>BYF[x.f]=x);
+const atomsOf=(c,a,nc,na)=>{const m={};for(const e in c.e)m[e]=(m[e]||0)+c.e[e]*nc;for(const e in a.e)m[e]=(m[e]||0)+a.e[e]*na;return m};
+const same=(x,y)=>{for(const e of new Set([...Object.keys(x),...Object.keys(y)]))if((x[e]||0)!==(y[e]||0))return false;return true};
+
+/* ============ 3. PENGESAN KESILAPAN ============ */
+const norm=t=>t.replace(/[\u2080-\u2089]/g,d=>String(d.charCodeAt(0)-0x2080)).replace(/\s+/g,'').replace(/[\[{]/g,'(').replace(/[\]}]/g,')');
+function parseF(s){let i=0,one=false;
+ const n=()=>{const m=/^\d+/.exec(s.slice(i));if(!m)return 1;i+=m[0].length;if(+m[0]===1)one=true;return +m[0]};
+ function seq(){const m={};while(i<s.length&&s[i]!==')'){
+  if(s[i]==='('){i++;const inn=seq();if(s[i]!==')')throw'br';i++;const k=n();for(const e in inn)m[e]=(m[e]||0)+inn[e]*k}
+  else{const mm=/^[A-Z][a-z]?/.exec(s.slice(i));if(!mm)throw'sym';i+=mm[0].length;const k=n();m[mm[0]]=(m[mm[0]]||0)+k}}
+  return m}
+ const m=seq();if(i<s.length)throw'br';return{m,one}}
+const keyEl=(x,y)=>Object.keys(x.e).find(e=>!(e in y.e));
+function semak(cp,raw){
+ const bad=(kind,lines,title)=>({ok:false,kind,title:title||'BELUM TEPAT!',lines});
+ const t=norm(raw);
+ if(!t)return bad('kosong',['Taip formula dahulu.'],'Tiada jawapan');
+ if(/^\d/.test(t))return bad('pekali',['Nombor di hadapan ialah pekali (untuk persamaan kimia).','Dalam formula ion, subskrip (nombor kecil di bawah) menunjukkan bilangan ion.']);
+ let P;try{P=parseF(t)}catch(e){return bad('format',[e==='br'?'Kurungan tidak berpasangan. Setiap ( mesti ada ).':'Simbol tidak sah. Mulakan simbol dengan huruf besar, contoh Mg, Cl, Al.'],'Format formula')}
+ if(t===cp.f)return{ok:true};
+ if(t.replace(/([A-Za-z)])1(?![0-9])/g,'$1')===cp.f)return bad('sub1',['Jangan tulis subskrip 1.','Jika hanya ada satu ion, tidak perlu tulis nombor.']);
+ const pre=P.one?['Jangan tulis subskrip 1.']:[];
+ const c=cp.c,a=cp.a,exp=atomsOf(c,a,cp.nc,cp.na);
+ const strip=s=>s.replace(/[()]/g,'');
+ if(strip(t)===strip(cp.f)){
+  const needB=cp.f.includes('('),hasB=t.includes('(');
+  if(needB&&!hasB)return bad('kurungan',[...pre,'Ion poliatom yang berulang mesti diletakkan dalam kurungan.','Nombor di luar kurungan menunjukkan bilangan ion.']);
+  if(!needB&&hasB)return bad('kurungan',[...pre,'Kurungan tidak perlu di sini.','Kurungan hanya digunakan bila ada lebih daripada satu ion poliatom.']);
+  return bad('kurungan',[...pre,'Letak kurungan pada ion poliatom yang berulang sahaja.']);
+ }
+ if(same(P.m,exp))return bad('susunan',[...pre,'Atom betul, tetapi susunan simbol tidak tepat.','Tulis kation dahulu, kemudian anion. Kekalkan ion poliatom sebagai satu kumpulan, contoh OH atau SO₄.']);
+ const kc=keyEl(c,a),ka=keyEl(a,c);let nc=null,na=null;
+ if(kc&&ka){const x=P.m[kc]/c.e[kc],y=P.m[ka]/a.e[ka];if(Number.isInteger(x)&&Number.isInteger(y)&&x>0&&y>0&&same(P.m,atomsOf(c,a,x,y))){nc=x;na=y}}
+ if(nc===null)return bad('ion',[...pre,'Formula ini tidak sepadan dengan ion yang diperlukan: '+ionH(c)+' dan '+ionH(a)+'.','Semak simbol dan cas ion. Jangan ubah simbol atau subskrip di dalam ion poliatom.']);
+ const sum=nc*c.c+na*a.c;
+ if(sum!==0){
+  const L=[...pre,'Ion '+c.n+' = '+num(c.c),'Ion '+a.n+' = '+num(a.c),'Jumlah cas ialah '+(sum>0?'+':MIN)+Math.abs(sum)+', bukan 0.'];
+  const xi=-(na*a.c)/nc,yi=(nc*c.c)/na;
+  if(Number.isInteger(xi)&&xi>0&&xi!==c.c)L.push('Adakah kamu menganggap cas ion '+c.n+' ialah +'+xi+'? Cas sebenar ialah '+num(c.c)+'.');
+  else if(Number.isInteger(yi)&&yi>0&&yi!==-a.c)L.push('Adakah kamu menganggap cas ion '+a.n+' ialah '+MIN+yi+'? Cas sebenar ialah '+num(a.c)+'.');
+  L.push('Petunjuk: cari nisbah nombor bulat paling ringkas yang menjadikan jumlah cas sama dengan sifar.');
+  return bad(xi!==c.c&&Number.isInteger(xi)&&xi>0||Number.isInteger(yi)&&yi>0&&yi!==-a.c?'cas':'nisbah',L);
+ }
+ const g=gcd(nc,na);
+ if(g>1)return bad('nisbah',[...pre,'Jumlah cas sudah sifar, tetapi nisbah ion ('+nc+' : '+na+') belum paling ringkas.','Bahagikan kedua-dua nombor dengan '+g+'.']);
+ return bad('susunan',[...pre,'Semak semula susunan dan kurungan.']);
+}
+function hints(cp){const c=cp.c,a=cp.a,l=c.c*(-a.c)/gcd(c.c,-a.c);
+ const polyN=(c.poly&&cp.nc>1)||(a.poly&&cp.na>1);
+ return['Ion yang terlibat: '+ionH(c)+' (cas '+num(c.c)+') dan '+ionH(a)+' (cas '+num(a.c)+').',
+ 'Jumlah cas positif mesti sama dengan jumlah cas negatif. Cari gandaan sepunya terkecil bagi '+c.c+' dan '+(-a.c)+': ialah '+l+'.',
+ 'Perlu '+cp.nc+' ion '+c.n+' dan '+cp.na+' ion '+a.n+'. '+(polyN?'Ion poliatom yang lebih daripada satu mesti dalam kurungan.':'Satu ion poliatom tidak perlu kurungan.')]}
+
+/* ============ 4. SESI DAN LENCANA ============ */
+let S={exp:[],bal:[],gd:[],bq:0,ch:{},bd:{},mis:{}};
+try{const r=JSON.parse(sessionStorage.getItem('fb1')||'null');if(r&&r.exp)S=r}catch(e){}
+const save=()=>{try{sessionStorage.setItem('fb1',JSON.stringify(S))}catch(e){}};
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3200)}
+const BADGES=[
+ {id:'ie',n:'ION EXPLORER',ic:'🧭',d:'Pilih atau buka 10 ion berbeza.',ok:()=>S.exp.length>=10,p:()=>Math.min(S.exp.length,10)+' / 10 ion'},
+ {id:'cm',n:'CHARGE MASTER',ic:'⚖️',d:'Seimbangkan cas kepada sifar untuk 5 sebatian berbeza dalam Bina Bebas (tanpa bantuan).',ok:()=>S.bal.length>=5,p:()=>Math.min(S.bal.length,5)+' / 5 sebatian'},
+ {id:'fb',n:'FORMULA BUILDER',ic:'🧪',d:'Siapkan 3 misi dalam Mod Berpandu.',ok:()=>S.gd.length>=3,p:()=>Math.min(S.gd.length,3)+' / 3 misi'},
+ {id:'bm',n:'BRACKET MASTER',ic:'🔗',d:'Skor 5 daripada 6 atau lebih dalam kuiz kurungan.',ok:()=>S.bq>=5,p:()=>'terbaik '+S.bq+' / 6'},
+ {id:'ex',n:'CHEMICAL FORMULA EXPERT',ic:'🏆',d:'Siapkan 3 tahap Cabaran dengan skor 70% atau lebih.',ok:()=>[1,2,3].every(l=>S.ch[l]&&S.ch[l].best>=70),p:()=>[1,2,3].map(l=>'T'+l+': '+(S.ch[l]?S.ch[l].best+'%':'-')).join(' · ')}];
+function chk(quiet){BADGES.forEach(b=>{if(b.ok()&&!S.bd[b.id]){S.bd[b.id]=1;if(!quiet)toast('Lencana dibuka: '+b.n)}});save();renderBadges()}
+function renderBadges(){
+ $('#badges').innerHTML=BADGES.map(b=>`<span class="badge ${S.bd[b.id]?'on':''}">${b.ic} ${b.n}</span>`).join('');
+ $('#bdgList').innerHTML=BADGES.map(b=>`<div class="bdg ${S.bd[b.id]?'on':''}"><span class="ic" aria-hidden="true">${b.ic}</span><div><b>${b.n}</b> ${S.bd[b.id]?'✓ Dibuka':'(terkunci)'}<br><small>${b.d}</small><br><small><b>Kemajuan:</b> ${b.p()}</small></div></div>`).join('')+
+ `<div class="card"><h3 style="margin-top:0">Skor sesi</h3><table class="sum"><tr><th>Tahap</th><th>Skor terbaik</th></tr>${[1,2,3].map(l=>`<tr><td>Tahap ${l}</td><td>${S.ch[l]?S.ch[l].best+'%':'-'}</td></tr>`).join('')}</table><p class="lead" style="margin:8px 0 0">Skor disimpan semasa sesi pembelajaran ini sahaja.</p></div>`}
+function explore(id){if(!S.exp.includes(id)){S.exp.push(id);chk()}}
+$('#resetAll').onclick=()=>{S={exp:[],bal:[],gd:[],bq:0,ch:{},bd:{},mis:{}};save();renderBadges();toast('Sesi di-reset')};
+
+/* ============ 5. KOMPONEN KAWASAN BINA ============ */
+function scaleSVG(pos,neg){const ang=-Math.max(-20,Math.min(20,(pos-neg)*4));
+ return `<svg class="scale" viewBox="0 0 400 150" role="img" aria-label="Neraca cas: positif ${pos}, negatif ${neg}"><path d="M200 78 L178 140 L222 140 Z" fill="#cfe0ec"/><g class="beam" style="transform:rotate(${ang}deg);transform-origin:200px 74px"><rect x="40" y="70" width="320" height="9" rx="4.5" fill="#1f3a82"/><circle cx="200" cy="74" r="7" fill="#19b5a5"/><path d="M70 79 L28 104 M70 79 L112 104 M330 79 L288 104 M330 79 L372 104" stroke="#1f3a82" stroke-width="2"/><rect x="18" y="104" width="104" height="34" rx="10" fill="#1b4fb8"/><text x="70" y="127" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">+${pos}</text><rect x="278" y="104" width="104" height="34" rx="10" fill="#0b6b63"/><text x="330" y="127" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">${MIN}${neg}</text></g></svg>`}
+function eqLong(nc,cc,na,ac){const it=[];for(let i=0;i<nc;i++)it.push(num(cc));for(let i=0;i<na;i++)it.push(num(ac));
+ return it.map((x,i)=>i?'('+x+')':x).join(' + ')}
+/* st={c,a,nc,na}; opt={remove,pill,note} */
+function stageRender(el,st,opt={}){
+ const {c,a,nc,na}=st,pos=c?nc*c.c:0,neg=a?-na*a.c:0,prev=el._p||{};
+ const tk=(ion,n,k,old)=>ion?Array.from({length:n},(_,j)=>{const lg=ion.s.length>=3?' lg':'';const cls=`tok ${k}${lg}${j>=old?' pop':''}`;const inner=ionH(ion);
+  return opt.remove?`<button class="${cls}" data-k="${k}" aria-label="Buang satu ion ${ion.n}">${inner}</button>`:`<span class="${cls}">${inner}</span>`}).join(''):'';
+ const oc=prev.c===(c&&c.id)?prev.nc||0:0,oa=prev.a===(a&&a.id)?prev.na||0:0;
+ el._p={c:c&&c.id,a:a&&a.id,nc,na};
+ const cols=Math.max(pos,neg,1);
+ const pips=`<div class="pips ${pos&&pos===neg?'bal':''}" style="--n:${cols}" aria-hidden="true">${Array.from({length:cols},(_,i)=>i<pos?`<i class="pp ${i>=neg?'ex':''}">+</i>`:'<span></span>').join('')}${Array.from({length:cols},(_,i)=>i<neg?`<i class="pn ${i>=pos?'ex':''}">${MIN}</i>`:'<span></span>').join('')}</div>`;
+ const eqt=(nc&&na)?`${eqLong(nc,c.c,na,a.c)} = ${pos-neg===0?'0':((pos-neg>0?'+':MIN)+Math.abs(pos-neg))}<small>${nc} × (${num(c.c)}) = ${num(pos)} · ${na} × (${num(a.c)}) = ${num(-neg)}</small>`:'';
+ el.innerHTML=`<div class="zone" data-zone><div class="grp gl">${tk(c,nc,'cat',oc)}</div><div class="grp gr">${tk(a,na,'an',oa)}</div><div class="fpill">${opt.pill||''}</div>${(!nc&&!na)?'<div class="zhint">Seret atau ketik kad ion ke sini</div>':''}</div>${scaleSVG(pos,neg)}${pips}<div class="eq">${eqt}</div>`;
+}
+function stageMerge(el){const z=$('.zone',el),l=$('.gl',el),r=$('.gr',el);if(!z||!l||!r)return;
+ requestAnimationFrame(()=>{const a=l.getBoundingClientRect(),b=r.getBoundingClientRect();let tx=0,ty=0,rx=0,ry=0;
+  if(b.left>=a.right-2){const g=(b.left-a.right)/2-4;tx=g;rx=-g}else{const g=(b.top-a.bottom)/2-4;ty=g;ry=-g}
+  l.style.transform=`translate(${tx}px,${ty}px)`;r.style.transform=`translate(${rx}px,${ry}px)`;z.classList.add('merged')})}
+function stageUnmerge(el){const z=$('.zone',el);if(z)z.classList.remove('merged')}
+
+/* ---- seret dan ketik ---- */
+let drag=null;
+const zoneAt=(x,y)=>document.elementsFromPoint(x,y).find(e=>e.classList&&e.classList.contains('zone')&&e.hasAttribute('data-zone'));
+document.addEventListener('pointerdown',e=>{const card=e.target.closest('.ionc[data-drag]');if(!card)return;drag={card,x:e.clientX,y:e.clientY,moved:false,ghost:null}});
+document.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.moved=true;drag.ghost=drag.card.cloneNode(true);drag.ghost.classList.add('ghost');document.body.appendChild(drag.ghost)}
+ if(drag.ghost){drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';const z=zoneAt(e.clientX,e.clientY);$$('.zone').forEach(q=>q.classList.toggle('over',q===z))}});
+const dropEnd=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;if(d.ghost)d.ghost.remove();$$('.zone.over').forEach(q=>q.classList.remove('over'));if(cancel)return;
+ let z=d.moved?zoneAt(e.clientX,e.clientY):(d.card.closest('.sec')||document).querySelector('.zone[data-zone]');
+ if(z)z.dispatchEvent(new CustomEvent('iondrop',{bubbles:true,detail:{k:d.card.dataset.k,id:d.card.dataset.id}}))};
+document.addEventListener('pointerup',e=>dropEnd(e,false));
+document.addEventListener('pointercancel',e=>dropEnd(e,true));
+document.addEventListener('click',e=>{const card=e.target.closest('.ionc[data-drag]');if(card&&e.detail===0){const z=(card.closest('.sec')||document).querySelector('.zone[data-zone]');if(z)z.dispatchEvent(new CustomEvent('iondrop',{bubbles:true,detail:{k:card.dataset.k,id:card.dataset.id}}))}});
+const cardHTML=(i,extra='',big=false)=>`<button class="ionc ${i.c>0?'cat':'an'} ${extra} ${big?'big1 cur':''}" ${big?'':'data-drag="1"'} data-k="${i.c>0?'cat':'an'}" data-id="${i.id}" aria-label="Ion ${i.n}, cas ${num(i.c)}"><span class="sy">${ionH(i)}</span><span class="nm">Ion ${i.n}</span><span class="cg">Cas ${num(i.c)}</span></button>`;
+
+/* ============ 6. TAB ============ */
+const TABS=[['s1','A. Berpandu'],['s2','B. Bina Bebas'],['s3','Kurungan'],['s4','Pengesan'],['s5','C. Cabaran'],['s6','Rujukan'],['s7','Lencana']];
+$('#tabs').innerHTML=TABS.map(([id,t],i)=>`<button role="tab" data-t="${id}" aria-selected="${i===0}">${t}</button>`).join('');
+function showTab(id){$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));$$('section.sec').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='s7')renderBadges()}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)};
+
+/* ============ 7. MOD BERPANDU ============ */
+const MIS=['MgCl2','Al2O3','Ca(NO3)2'].map(f=>BYF[f]);
+const G={m:0,s:0,nc:0,na:0,h:0};
+const gHints=cp=>[
+ ['Kation ialah ion positif. Anion ialah ion negatif. Kenal pasti keduanya.'],
+ ['Bandingkan cas '+ionH(cp.c)+' dan '+ionH(cp.a)+'. Cas positif mesti dibatalkan oleh cas negatif.'],
+ ['Satu '+ionH(cp.c)+' ada cas '+num(cp.c.c)+'. Berapa ion '+ionH(cp.a)+' untuk membatalkan jumlah cas positif?','Cuba '+cp.nc+' ion '+cp.c.n+' dan '+cp.na+' ion '+cp.a.n+'.'],
+ ['Tambah semua cas. Jumlah mesti sama dengan 0.'],
+ ['Satu ion tidak ditulis dengan subskrip 1.'+((cp.c.poly&&cp.nc>1)||(cp.a.poly&&cp.na>1)?' Ion poliatom yang lebih daripada satu guna kurungan.':'')]][G.s-1]||[];
+function gRender(){
+ const cp=MIS[G.m];
+ $('#gMis').innerHTML=MIS.map((x,i)=>`<button data-m="${i}" aria-selected="${i===G.m}">${S.gd.includes(x.f)?'✓ ':''}Bina ${x.name}</button>`).join('');
+ $('#gSteps').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=G.s?'on':''}"></i>`).join('');
+ const T=['Misi: Bina '+cp.name,'Langkah 1: Kenal pasti ion','Langkah 2: Fahami cas','Langkah 3: Pilih bilangan ion','Langkah 4: Jumlah cas','Langkah 5: Formula'];
+ $('#gTitle').textContent=T[G.s].toUpperCase();
+ const body=$('#gBody'),btn=$('#gBtns');let ok=true,btns='';
+ const sum=G.nc*cp.c.c+G.na*cp.a.c;
+ if(G.s===0){body.innerHTML=`<p>Anda akan membina formula <b>${cp.name}</b> dalam 5 langkah. Fikirkan: mengapa nisbah ion perlu begitu?</p>`;btns=`<button class="pri" id="gGo">MULA</button>`}
+ else if(G.s===1){body.innerHTML=`<div class="row" style="justify-content:center;gap:24px">${cardHTML(cp.c,'',1)}<span class="big">+</span>${cardHTML(cp.a,'',1)}</div><p class="note">Kation ialah ion positif. Anion ialah ion negatif.</p>`}
+ else if(G.s===2){body.innerHTML=`<div class="row" style="justify-content:center;gap:24px">${cardHTML(cp.c,'',1)}${cardHTML(cp.a,'',1)}</div><div class="eq big">${ionH(cp.c)} = ${num(cp.c.c)} &nbsp; ${ionH(cp.a)} = ${num(cp.a.c)}</div><p class="note"><b>Peraturan:</b> jumlah cas positif mesti sama dengan jumlah cas negatif. Sebatian ionik adalah neutral.</p>`}
+ else if(G.s===3){
+  ok=G.nc===cp.nc&&G.na===cp.na;
+  let msg;if(!G.nc&&!G.na)msg='<div class="note">Seret atau ketik kad ion ke kawasan bina. Tambah ion sehingga jumlah cas = 0. Gunakan bilangan ion paling sedikit.</div>';
+  else if(ok)msg='<div class="okbox"><b>Tepat!</b> Cas seimbang dengan bilangan ion paling sedikit. Tekan SETERUSNYA.</div>';
+  else if(sum===0)msg='<div class="warnbox">Cas seimbang, tetapi gunakan bilangan ion paling sedikit.</div>';
+  else msg=`<div class="warnbox">Jumlah cas ialah ${(sum>0?'+':MIN)+Math.abs(sum)}. Belum sifar. ${sum>0?'Ada lebihan cas positif.':'Ada lebihan cas negatif.'}</div>`;
+  body.innerHTML=`<div class="pal" style="max-width:260px;margin-bottom:10px">${cardHTML(cp.c)}${cardHTML(cp.a)}</div><div id="gStage"></div>${msg}`;
+  stageRender($('#gStage'),{c:cp.c,a:cp.a,nc:G.nc,na:G.na},{remove:true});
+  btns=`<span class="stp">${cp.c.n} <button id="gcM" aria-label="Kurangkan kation">−</button><b>${G.nc}</b><button id="gcP" aria-label="Tambah kation">+</button></span><span class="stp">${cp.a.n} <button id="gaM" aria-label="Kurangkan anion">−</button><b>${G.na}</b><button id="gaP" aria-label="Tambah anion">+</button></span>`}
+ else if(G.s===4){body.innerHTML=`<div id="gStage"></div><div class="def">${eqLong(cp.nc,cp.c.c,cp.na,cp.a.c)} = 0</div><p class="note">Jumlah cas positif sama dengan jumlah cas negatif. Sebatian ini neutral.</p>`;stageRender($('#gStage'),{c:cp.c,a:cp.a,nc:cp.nc,na:cp.na})}
+ else{const poly=(cp.c.poly&&cp.nc>1)?cp.c:(cp.a.poly&&cp.na>1)?cp.a:null;
+  body.innerHTML=`<div id="gStage"></div><div class="def">${cap(W[cp.nc])} ion ${cp.c.n} bergabung dengan ${W[cp.na]} ion ${cp.a.n} untuk menghasilkan sebatian neutral.</div>${poly?`<p class="note">Ada ${W[poly===cp.c?cp.nc:cp.na]} ion ${poly.n}, maka ditulis dalam kurungan: ${H(part(poly,poly===cp.c?cp.nc:cp.na))}.</p>`:''}`;
+  stageRender($('#gStage'),{c:cp.c,a:cp.a,nc:cp.nc,na:cp.na},{pill:H(cp.f)});stageMerge($('#gStage'));
+  if(!S.gd.includes(cp.f)){S.gd.push(cp.f);chk()}
+  $('#gMis').innerHTML=MIS.map((x,i)=>`<button data-m="${i}" aria-selected="${i===G.m}">${S.gd.includes(x.f)?'✓ ':''}Bina ${x.name}</button>`).join('');
+  btns=`<button id="gRep">ULANG ANIMASI</button>${G.m<2?'<button class="pri" id="gNxtM">MISI SETERUSNYA</button>':''}`}
+ const hs=gHints(cp);
+ if(G.s>0){btns+=(G.s<5?`<button class="pri" id="gNext" ${ok?'':'disabled'}>SETERUSNYA</button>`:'')+`<button id="gHintB" ${hs.length?'':'disabled'}>PETUNJUK</button>`}
+ btns+=`<button id="gRst">RESET</button>`;btn.innerHTML=btns;
+ $('#gHint').innerHTML=hs.slice(0,G.h).map(h=>`<div>💡 ${h}</div>`).join('');
+}
+$('#gMis').onclick=e=>{const b=e.target.closest('button');if(!b)return;G.m=+b.dataset.m;Object.assign(G,{s:0,nc:0,na:0,h:0});gRender()};
+$('#gBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;const cp=MIS[G.m];
+ const go=s=>{G.s=s;G.h=0;gRender()};
+ switch(b.id){case'gGo':go(1);break;case'gNext':go(G.s+1);break;case'gRst':Object.assign(G,{s:0,nc:0,na:0,h:0});gRender();break;
+ case'gHintB':G.h=Math.min(G.h+1,gHints(cp).length);gRender();break;
+ case'gcP':G.nc=Math.min(G.nc+1,8);gRender();break;case'gcM':G.nc=Math.max(G.nc-1,0);gRender();break;
+ case'gaP':G.na=Math.min(G.na+1,8);gRender();break;case'gaM':G.na=Math.max(G.na-1,0);gRender();break;
+ case'gRep':gRender();break;case'gNxtM':G.m++;Object.assign(G,{s:0,nc:0,na:0,h:0});gRender();break}};
+$('#gBody').addEventListener('iondrop',e=>{const cp=MIS[G.m];if(G.s!==3)return;if(e.detail.k==='cat')G.nc=Math.min(G.nc+1,8);else G.na=Math.min(G.na+1,8);explore(e.detail.id);gRender()});
+$('#gBody').addEventListener('click',e=>{const t=e.target.closest('.tok[data-k]');if(!t||G.s!==3)return;if(t.dataset.k==='cat')G.nc=Math.max(0,G.nc-1);else G.na=Math.max(0,G.na-1);gRender()});
+
+/* ============ 8. BINA BEBAS ============ */
+const F={c:null,a:null,nc:0,na:0,gen:false,manual:false};
+$('#palC').innerHTML=CAT.map(i=>cardHTML(i)).join('');$('#palA').innerHTML=ANI.map(i=>cardHTML(i)).join('');
+function fbAdd(k,id,manual=true){const i=ION[id];explore(id);F.manual=manual;
+ if(k==='cat'){if(F.c&&F.c.id===id)F.nc=Math.min(F.nc+1,8);else{F.c=i;F.nc=1}}else{if(F.a&&F.a.id===id)F.na=Math.min(F.na+1,8);else{F.a=i;F.na=1}}
+ F.gen=false;fbRender()}
+function fbRender(){
+ $$('#s2 .ionc').forEach(b=>b.classList.toggle('sel',(F.c&&b.dataset.id===F.c.id)||(F.a&&b.dataset.id===F.a.id)));
+ $('#fcN').textContent=F.nc;$('#faN').textContent=F.na;
+ const sum=(F.c&&F.a)?F.nc*F.c.c+F.na*F.a.c:null;
+ const bal=sum===0&&F.nc>0&&F.na>0;
+ const [rc,ra]=(F.c&&F.a)?ratio(F.c,F.a):[0,0];
+ const st=(F.c&&F.a)?status(F.c,F.a):{k:'ok'};
+ const f=bal?fPlain(F.c,F.a,rc,ra):'';
+ const showMerge=F.gen&&bal;
+ stageRender($('#fbStage'),{c:F.c,a:F.a,nc:F.nc,na:F.na},{remove:true,pill:H(f)});
+ if(showMerge)stageMerge($('#fbStage'));
+ let out='';
+ if(!F.c||!F.a)out='<div class="note">Pilih satu kation dan satu anion.</div>';
+ else if(!F.nc||!F.na)out='<div class="note">Tambah sekurang-kurangnya satu ion kation dan satu ion anion.</div>';
+ else if(!bal)out=`<div class="warnbox"><b>Cas belum sifar.</b> Jumlah cas = ${(sum>0?'+':MIN)+Math.abs(sum)}. ${sum>0?'Ada lebihan cas positif: tambah ion negatif atau kurangkan ion positif.':'Ada lebihan cas negatif: tambah ion positif atau kurangkan ion negatif.'}</div>`;
+ else{
+  const simp=F.nc===rc&&F.na===ra;
+  if(F.gen){
+   out=`<div class="big">Formula: <span class="fml">${H(f)}</span></div><div>Nama: <b>${nameOf(F.c,F.a)}</b></div><div>Nisbah ion paling ringkas: <b>${rc} : ${ra}</b></div>`;
+   if(!simp)out+=`<div class="warnbox">Cas seimbang, tetapi ${F.nc} : ${F.na} boleh diringkaskan kepada ${rc} : ${ra}. Formula menggunakan nisbah paling ringkas.</div>`;
+   if(st.k!=='ok')out+=`<div class="warnbox"><b>Perhatian:</b> ${st.msg}</div>`;
+   else out+=`<div class="okbox">Sebatian ionik yang sah. Jumlah cas = 0.</div>`;
+  }else out=`<div class="okbox">Cas seimbang. Tekan JANA FORMULA.</div>`+(simp?'':`<div class="warnbox">Nisbah ${F.nc} : ${F.na} boleh diringkaskan kepada ${rc} : ${ra}.</div>`);
+ }
+ $('#fbOut').innerHTML=out;
+}
+$('#s2').addEventListener('iondrop',e=>fbAdd(e.detail.k,e.detail.id));
+$('#fbStage').addEventListener('click',e=>{const t=e.target.closest('.tok[data-k]');if(!t)return;F.manual=true;if(t.dataset.k==='cat')F.nc=Math.max(0,F.nc-1);else F.na=Math.max(0,F.na-1);F.gen=false;fbRender()});
+$('#fcP').onclick=()=>{if(F.c){F.nc=Math.min(F.nc+1,8);F.gen=false;F.manual=true;fbRender()}};$('#fcM').onclick=()=>{F.nc=Math.max(F.nc-1,0);F.gen=false;F.manual=true;fbRender()};
+$('#faP').onclick=()=>{if(F.a){F.na=Math.min(F.na+1,8);F.gen=false;F.manual=true;fbRender()}};$('#faM').onclick=()=>{F.na=Math.max(F.na-1,0);F.gen=false;F.manual=true;fbRender()};
+$('#fbAuto').onclick=()=>{if(!F.c||!F.a){toast('Pilih kation dan anion dahulu');return}[F.nc,F.na]=ratio(F.c,F.a);F.manual=false;F.gen=false;fbRender()};
+$('#fbRst').onclick=()=>{Object.assign(F,{c:null,a:null,nc:0,na:0,gen:false,manual:false});$('#fbStage')._p=null;fbRender()};
+$('#fbGen').onclick=()=>{
+ if(!F.c||!F.a||!F.nc||!F.na){fbRender();toast('Pilih kation dan anion, kemudian tambah ion');return}
+ F.gen=true;fbRender();
+ if(F.nc*F.c.c+F.na*F.a.c===0&&F.manual&&status(F.c,F.a).k==='ok'){const f=fPlain(F.c,F.a);if(!S.bal.includes(f)){S.bal.push(f);chk()}}};
+$('#fbEx').innerHTML=['NaCl','MgCl2','Al2O3','CaO','Na2O','MgO','AlCl3','Ca(OH)2','Mg(NO3)2','Al2(SO4)3','(NH4)2SO4','Ca3(PO4)2'].map(f=>`<button data-f="${f}">${H(f)}</button>`).join('');
+$('#fbEx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=BYF[b.dataset.f];F.c=x.c;F.a=x.a;F.nc=x.nc;F.na=x.na;F.manual=false;F.gen=false;fbRender();setTimeout(()=>{F.gen=true;fbRender();$('#fbStage').scrollIntoView({block:'center',behavior:'smooth'})},250)};
+
+/* ============ 9. KURUNGAN ============ */
+const BK=['Ca(OH)2','Mg(OH)2','Al(OH)3','Ca(NO3)2','Mg(NO3)2','Al2(SO4)3','(NH4)2SO4','Ca3(PO4)2'].map(f=>BYF[f]);
+const B={i:3,s:0,t:null};
+$('#bkSel').innerHTML=BK.map((x,i)=>`<button data-i="${i}">${H(x.f)}</button>`).join('');
+$('#bkSteps').innerHTML=[1,2,3,4,5,6].map(()=>'<i></i>').join('');
+const bkTxt=cp=>{const pc=cp.c.poly&&cp.nc>1,pa=cp.a.poly&&cp.na>1,p=pc?cp.c:cp.a,n=pc?cp.nc:cp.na;return[
+ 'Pilih sebatian, kemudian tekan MULA atau SETERUSNYA.',
+ `Langkah 1: Kation ialah ${ionH(cp.c)} (ion ${cp.c.n}), cas ${num(cp.c.c)}.`,
+ `Langkah 2: Anion ialah ${ionH(cp.a)} (ion ${cp.a.n}), cas ${num(cp.a.c)}.`,
+ `Langkah 3: Perlu ${cp.nc} ion ${cp.c.n} (${num(cp.nc*cp.c.c)}) dan ${cp.na} ion ${cp.a.n} (${num(cp.na*cp.a.c)}). Jumlah cas = 0.`,
+ `Langkah 4: Ada ${W[n]} ion ${p.n} (ion poliatom). Masukkan ${H(p.s)} dalam kurungan.`,
+ `Langkah 5: Letak nombor ${n} di luar kurungan sebagai subskrip.`,
+ `Langkah 6: Formula akhir ${H(cp.f)}. Nombor ${n} di luar kurungan menunjukkan terdapat ${W[n]} ion ${p.n}.`][B.s]};
+function bkRender(){const cp=BK[B.i],s=B.s;
+ $$('#bkSel button').forEach((b,i)=>b.setAttribute('aria-selected',i===B.i));
+ $$('#bkSteps i').forEach((e,i)=>e.classList.toggle('on',i<s));
+ const pc=cp.c.poly&&cp.nc>1,pa=cp.a.poly&&cp.na>1;
+ const toks=(ion,n,k)=>Array.from({length:n},()=>`<span class="tok ${k}${ion.s.length>=3?' lg':''} pop">${ionH(ion)}</span>`).join('');
+ const grp=(ion,n,k,poly)=>{let h=`<div class="grp" style="max-width:none;transform:none">${toks(ion,n,k)}</div>`;
+  if(poly&&s>=4)h=`<span class="brk" style="opacity:1;transform:none">(</span>${h}<span class="brk" style="opacity:1;transform:none">)</span>`;
+  if(s>=5&&n>1)h+=`<sub class="bn" style="font-size:34px">${n}</sub>`;return h};
+ let h='';
+ if(s>=1)h+=grp(cp.c,s>=3?cp.nc:1,'cat',pc);
+ if(s>=2)h+=(s>=1?'<span style="width:14px"></span>':'')+grp(cp.a,s>=3?cp.na:1,'an',pa);
+ if(s>=6)h+=`<div style="width:100%;text-align:center"><span class="fml">${H(cp.f)}</span></div>`;
+ $('#bkStage').innerHTML=h||'<span style="color:var(--mut);font-weight:600">Tekan MULA</span>';
+ $('#bkTxt').innerHTML=bkTxt(cp);
+ $('#bkNext').disabled=s>=6;}
+let bkTm=null;const bkStop=()=>{clearInterval(bkTm);bkTm=null};
+$('#bkSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;bkStop();B.i=+b.dataset.i;B.s=0;explore(BK[B.i].c.id);explore(BK[B.i].a.id);bkRender()};
+$('#bkNext').onclick=()=>{bkStop();if(B.s<6)B.s++;bkRender()};
+$('#bkPlay').onclick=()=>{bkStop();B.s=0;bkRender();bkTm=setInterval(()=>{if(B.s>=6){bkStop();return}B.s++;bkRender()},1700);setTimeout(()=>{if(B.s===0){B.s=1;bkRender()}},50)};
+$('#bkRep').onclick=()=>$('#bkPlay').click();
+$('#bkRst').onclick=()=>{bkStop();B.s=0;bkRender()};
+$('#bkRule').innerHTML=[['NaOH','1 ion OH⁻. Tiada kurungan.',1],['Ca(OH)2','2 ion OH⁻. Guna kurungan.',0],['Na2SO4','1 ion SO₄²⁻. Tiada kurungan. Nombor 2 untuk Na.',1],['(NH4)2SO4','2 ion NH₄⁺. Guna kurungan pada NH₄.',0],['CaCl2','Cl⁻ ialah ion monoatom. Tiada kurungan.',1],['Al2(SO4)3','3 ion SO₄²⁻. Guna kurungan.',0]].map(([f,t,n])=>`<div class="def" style="margin:0"><span class="fml" style="font-size:30px">${H(f)}</span><br><small>${t}</small></div>`).join('');
+/* kuiz kurungan */
+const BQ_ALL=[['kalsium hidroksida','Ca(OH)2','CaOH2','Ca(O)H2'],['natrium hidroksida','NaOH','Na(OH)','(Na)OH'],['magnesium nitrat','Mg(NO3)2','MgNO32','Mg(N)O32'],['natrium sulfat','Na2SO4','Na2(SO4)','(Na)2SO4'],['ammonium sulfat','(NH4)2SO4','NH42SO4','(NH4)2(SO4)'],['kalsium klorida','CaCl2','Ca(Cl)2','(Ca)Cl2'],['aluminium sulfat','Al2(SO4)3','Al2SO43','Al2(SO4)(3)'],['kalsium sulfat','CaSO4','Ca(SO4)','(Ca)SO4']];
+let BQ;
+function bqStart(){BQ={qs:shuffle(BQ_ALL).slice(0,6),i:0,sc:0,ans:false};bqRender()}
+function bqRender(){const box=$('#bqBox');
+ if(BQ.i>=6){chk0();box.innerHTML=`<div class="big">Skor: ${BQ.sc} / 6</div><p>${BQ.sc>=5?'Hebat! Anda menguasai kurungan.':'Cuba lagi. Ingat: kurungan hanya untuk ion poliatom yang berulang.'}</p><div class="row"><button class="pri" id="bqAgain">ULANG</button></div>`;$('#bqAgain').onclick=bqStart;return}
+ const q=BQ.qs[BQ.i],opts=shuffle([q[1],q[2],q[3]]);
+ box.innerHTML=`<p>Soalan ${BQ.i+1} / 6 · Skor ${BQ.sc}</p><p><b>Formula bagi ${q[0]}:</b></p>${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${H(o)}</button>`).join('')}<div id="bqFb" aria-live="polite"></div>`;
+ BQ.ans=false;
+ $$('.opt',box).forEach(b=>b.onclick=()=>{if(BQ.ans)return;BQ.ans=true;const ok=b.dataset.o===q[1];if(ok)BQ.sc++;b.classList.add(ok?'right':'wrong');if(!ok)$$('.opt',box).find(x=>x.dataset.o===q[1]).classList.add('right');
+  $('#bqFb').innerHTML=`<div class="${ok?'okbox':'warnbox'}">${ok?'Tepat!':'Belum tepat.'} Jawapan: ${H(q[1])}. ${q[1].includes('(')?'Ada lebih daripada satu ion poliatom, maka guna kurungan.':'Tiada ion poliatom yang berulang, maka tiada kurungan.'}</div><div class="row"><button class="pri" id="bqN">${BQ.i<5?'SETERUSNYA':'LIHAT SKOR'}</button></div>`;
+  $('#bqN').onclick=()=>{BQ.i++;bqRender()}})}
+function chk0(){if(BQ.sc>S.bq)S.bq=BQ.sc;chk()}
+
+/* ============ 10. PENYEMAK (Pengesan dan Cabaran) ============ */
+function Checker(root,cb,o={}){
+ root.innerHTML=`<div class="qbox"><span class="qt"></span><div class="qi"></div></div>
+ <div class="row"><input type="text" class="fin" aria-label="Formula anda" placeholder="Taip formula, contoh Al2O3" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="qk">${['(',')','2','3','4'].map(k=>`<button data-k="${k}" aria-label="Sisip ${k}">${k}</button>`).join('')}<button data-k="⌫" aria-label="Padam">⌫</button></span></div>
+ <div class="pv" aria-live="polite">Pratonton: <b class="pvb">…</b></div>
+ <div class="row"><button class="pri semak">SEMAK</button><button class="hint">PETUNJUK</button><button class="rev" hidden>TUNJUK JAWAPAN</button><button class="rst">RESET</button></div>
+ <div class="fb" role="status" aria-live="polite"></div><div class="hbox"></div>`;
+ const q=s=>root.querySelector(s),inp=q('.fin');let cp,att,hn,wr,done,mis,t0;
+ const upd=()=>{q('.pvb').innerHTML=inp.value.trim()?H(esc(norm(inp.value))):'…'};
+ inp.oninput=upd;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+ root.querySelector('.qk').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;const k=b.dataset.k;if(k==='⌫')inp.value=inp.value.slice(0,-1);else inp.value+=k;upd()};
+ function load(c,opt={}){cp=c;att=0;hn=0;wr=0;done=false;mis=[];t0=Date.now();inp.value='';inp.disabled=false;upd();
+  q('.qt').innerHTML=`Bina formula bagi <b>${c.name}</b>.`;q('.qi').innerHTML=opt.ions?`<small>Ion: ${ionH(c.c)} + ${ionH(c.a)}</small>`:'';
+  q('.fb').innerHTML='';q('.hbox').innerHTML='';q('.rev').hidden=true;q('.semak').disabled=false;q('.hint').disabled=false}
+ function check(){if(done||!cp)return;const r=semak(cp,inp.value);
+  if(r.ok){done=true;inp.disabled=true;const c=cp.c,a=cp.a;
+   q('.fb').innerHTML=`<div class="okbox"><h4>TEPAT!</h4><p>${H(cp.f)} · ${cp.name}</p><p>Jumlah cas: ${cp.nc} × (${num(c.c)}) + ${cp.na} × (${num(a.c)}) = 0</p></div>`;
+   q('.semak').disabled=true;q('.hint').disabled=true;q('.rev').hidden=true;
+   cb({ok:true,cp,wrongs:wr,hints:hn,rev:false,mis,time:(Date.now()-t0)/1000})}
+  else{if(r.kind!=='kosong'){wr++;mis.push(r.kind);S.mis[r.kind]=(S.mis[r.kind]||0)+1;save()}
+   q('.fb').innerHTML=`<div class="warnbox"><h4>${r.title}</h4>${r.lines.map(l=>`<p>${l}</p>`).join('')}<p><small>Cuba lagi. Gunakan PETUNJUK jika perlu.</small></p></div>`;
+   if(wr>=2||hn>=3)q('.rev').hidden=false}}
+ function hint(){if(done||!cp)return;const hs=hints(cp);if(hn<3)hn++;q('.hbox').innerHTML=hs.slice(0,hn).map(h=>`<div>💡 ${h}</div>`).join('');if(hn>=3)q('.rev').hidden=false;if(hn>=3)q('.hint').disabled=true}
+ function reveal(){if(done)return;done=true;inp.disabled=true;q('.fb').innerHTML=`<div class="warnbox"><h4>Jawapan</h4><p class="fml">${H(cp.f)}</p><p>${cp.nc} ion ${cp.c.n} (${num(cp.nc*cp.c.c)}) dan ${cp.na} ion ${cp.a.n} (${num(cp.na*cp.a.c)}). Jumlah cas = 0.</p></div>`;q('.semak').disabled=true;q('.hint').disabled=true;q('.rev').hidden=true;
+  cb({ok:false,cp,wrongs:wr,hints:hn,rev:true,mis,time:(Date.now()-t0)/1000})}
+ q('.semak').onclick=check;q('.hint').onclick=hint;q('.rev').onclick=reveal;
+ q('.rst').onclick=()=>{if(o.full&&cp)load(cp,{ions:o.ions});else{inp.value='';inp.disabled=done;upd();if(!done)q('.fb').innerHTML=''}};
+ return{load,fill:v=>{inp.value=v;upd()},check};
+}
+/* Pengesan */
+$('#pgSel').innerHTML=COMPS.slice().sort((a,b)=>(a.lv||9)-(b.lv||9)).map(x=>`<option value="${COMPS.indexOf(x)}">${cap(x.name)}</option>`).join('');
+const pg=Checker($('#pgChk'),()=>{},{full:true});
+const pgLoad=i=>{$('#pgSel').value=i;pg.load(COMPS[i],{ions:false})};
+$('#pgSel').onchange=()=>pgLoad(+$('#pgSel').value);
+$('#pgRnd').onclick=()=>pgLoad(Math.floor(Math.random()*COMPS.length));
+$('#pgEx').onclick=()=>{pgLoad(COMPS.indexOf(BYF['Al2O3']));pg.fill('AlO');pg.check()};
+
+/* ============ 11. CABARAN ============ */
+const CH={lv:0,qs:[],i:0,pts:0,t0:0,res:[],tm:null};
+const LVN=['','TAHAP 1: ASAS','TAHAP 2: SEDERHANA','TAHAP 3: LANJUTAN'];
+function chSelect(){clearInterval(CH.tm);$('#chSel').hidden=false;$('#chPlay').hidden=true;$('#chSum').hidden=true;
+ $('#chSel').innerHTML=[1,2,3].map(l=>`<div class="card"><h3 style="margin-top:0">${LVN[l]}</h3><p>${COMPS.filter(x=>x.lv===l).map(x=>H(x.f)).join(' · ')}</p><p class="lead" style="margin:0 0 8px">Skor terbaik: <b>${S.ch[l]?S.ch[l].best+'%':'-'}</b></p><button class="pri" data-l="${l}">MULA</button></div>`).join('')}
+$('#chSel').onclick=e=>{const b=e.target.closest('button[data-l]');if(b)chStart(+b.dataset.l)};
+const fmtT=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const chk5=Checker($('#chChk'),r=>{const pts=r.rev?0:Math.max(2,10-2*r.hints-2*r.wrongs);CH.pts+=pts;CH.res.push({...r,pts});$('#chS').textContent=CH.pts+' / '+CH.qs.length*10;
+ const last=CH.i>=CH.qs.length-1;$('#chNext').hidden=false;$('#chNext').textContent=last?'LIHAT KEPUTUSAN':'SOALAN SETERUSNYA';
+ if(r.ok)toast('+'+pts+' mata')});
+function chStart(l){CH.lv=l;CH.qs=shuffle(COMPS.filter(x=>x.lv===l));CH.i=0;CH.pts=0;CH.res=[];CH.t0=Date.now();
+ $('#chSel').hidden=true;$('#chSum').hidden=true;$('#chPlay').hidden=false;clearInterval(CH.tm);CH.tm=setInterval(()=>{$('#chT').textContent=fmtT((Date.now()-CH.t0)/1000)},500);$('#chT').textContent='00:00';chQ()}
+function chQ(){$('#chQ').textContent=(CH.i+1)+' / '+CH.qs.length;$('#chS').textContent=CH.pts+' / '+CH.qs.length*10;$('#chNext').hidden=true;chk5.load(CH.qs[CH.i],{ions:CH.lv===1})}
+$('#chNext').onclick=()=>{if(CH.i>=CH.qs.length-1)chEnd();else{CH.i++;chQ()}};
+$('#chRst').onclick=()=>chStart(CH.lv);$('#chQuit').onclick=chSelect;
+function chEnd(){clearInterval(CH.tm);const n=CH.qs.length,max=n*10,pct=Math.round(CH.pts/max*100),tt=(Date.now()-CH.t0)/1000;
+ const hs=CH.res.reduce((a,r)=>a+r.hints,0),wr=CH.res.reduce((a,r)=>a+r.wrongs,0),ok1=CH.res.filter(r=>r.ok&&r.wrongs===0&&r.hints===0).length;
+ const mk={};CH.res.forEach(r=>r.mis.forEach(m=>mk[m]=(mk[m]||0)+1));
+ const ML={cas:'Cas ion salah',nisbah:'Nisbah ion salah',kurungan:'Kurungan salah',sub1:'Subskrip 1 ditulis',susunan:'Susunan salah',ion:'Ion tidak sepadan',format:'Format formula',pekali:'Pekali dan subskrip keliru'};
+ if(!S.ch[CH.lv]||pct>S.ch[CH.lv].best)S.ch[CH.lv]={best:pct};chk();
+ const msg=pct>=90?'Cemerlang!':pct>=70?'Bagus. Teruskan.':pct>=50?'Memuaskan. Ulang untuk mengukuhkan.':'Perlu latihan. Gunakan Mod Berpandu dan Pengesan.';
+ $('#chPlay').hidden=true;$('#chSum').hidden=false;
+ $('#chSum').innerHTML=`<div class="card"><h3 style="margin-top:0">Ringkasan ${LVN[CH.lv]}</h3><div class="big">${CH.pts} / ${max} mata (${pct}%)</div><p>${msg}</p>
+ <table class="sum"><tr><td>Masa</td><td><b>${fmtT(tt)}</b></td></tr><tr><td>Betul tanpa petunjuk dan tanpa silap</td><td><b>${ok1} / ${n}</b></td></tr><tr><td>Petunjuk digunakan</td><td><b>${hs}</b></td></tr><tr><td>Percubaan salah</td><td><b>${wr}</b></td></tr></table>
+ ${Object.keys(mk).length?`<h3>Jenis kesilapan</h3><ul>${Object.entries(mk).map(([k,v])=>`<li>${ML[k]||k}: ${v}</li>`).join('')}</ul>`:''}
+ <h3>Soalan</h3><table class="sum">${CH.res.map(r=>`<tr><td>${r.ok?'✓':'✗'} ${H(r.cp.f)}</td><td>${cap(r.cp.name)}</td><td>${r.pts} mata</td></tr>`).join('')}</table>
+ <div class="row"><button class="pri" id="chAg">ULANG</button>${CH.lv<3?'<button id="chNl">TAHAP SETERUSNYA</button>':''}<button id="chBk">Pilih tahap</button></div></div>`;
+ $('#chAg').onclick=()=>chStart(CH.lv);if($('#chNl'))$('#chNl').onclick=()=>chStart(CH.lv+1);$('#chBk').onclick=chSelect}
+
+/* ============ 12. RUJUKAN ============ */
+const LIBF=[['semua','Semua'],['kation','Kation'],['anion','Anion'],['poli','Ion poliatom'],['sebatian','Sebatian ionik']];
+let libFilter='semua';
+$('#libF').innerHTML=LIBF.map(([k,t])=>`<button data-f="${k}" aria-selected="${k==='semua'}">${t}</button>`).join('');
+const ionsIn=i=>COMPS.filter(x=>x.c===i||x.a===i).slice(0,4).map(x=>H(x.f)).join(', ');
+function libRender(){
+ const q=norm($('#libQ').value||'').toLowerCase();const items=[];
+ [...CAT,...ANI].forEach(i=>{const k=i.c>0?'kation':'anion';
+  if(libFilter==='sebatian'||(libFilter!=='semua'&&libFilter!==k&&!(libFilter==='poli'&&i.poly)))return;
+  const hay=(i.n+' '+i.s+' '+chgT(i.c)+' ion '+ionCat(i)).toLowerCase();if(q&&!hay.includes(q))return;
+  items.push(`<button class="lc ${k==='anion'?'an':''}" data-id="${i.id}"><span class="sy">${ionH(i)}</span><span class="nm"> Ion ${i.n}</span><small>Simbol: ${H(i.s)} · Cas: ${num(i.c)}</small><small>Kategori: ${ionCat(i)}</small><small class="more" hidden>Contoh sebatian: ${ionsIn(i)||'-'}</small></button>`)});
+ if(libFilter==='semua'||libFilter==='sebatian')COMPS.forEach(x=>{const hay=(x.name+' '+x.f+' '+x.cat).toLowerCase();if(q&&!hay.includes(q))return;
+  items.push(`<div class="lc"><span class="sy">${H(x.f)}</span><span class="nm"> ${cap(x.name)}</span><small>Ion: ${x.nc} ${ionH(x.c)} : ${x.na} ${ionH(x.a)}</small><small>Kategori: ${x.cat} (sebatian ionik)</small><button data-b="${x.f}" style="margin-top:6px">Bina dalam Bina Bebas</button></div>`)});
+ $('#libG').innerHTML=items.join('')||'<p>Tiada hasil. Cuba kata kunci lain.</p>'}
+$('#libQ').oninput=libRender;
+$('#libF').onclick=e=>{const b=e.target.closest('button');if(!b)return;libFilter=b.dataset.f;$$('#libF button').forEach(x=>x.setAttribute('aria-selected',x===b));libRender()};
+$('#libG').onclick=e=>{const bb=e.target.closest('button[data-b]');
+ if(bb){const x=BYF[bb.dataset.b];F.c=x.c;F.a=x.a;F.nc=x.nc;F.na=x.na;F.manual=false;F.gen=false;showTab('s2');fbRender();setTimeout(()=>{F.gen=true;fbRender()},300);return}
+ const b=e.target.closest('button.lc');if(!b)return;b.classList.toggle('open');$('.more',b).hidden=!b.classList.contains('open');explore(b.dataset.id)};
+
+/* ============ MULA ============ */
+renderBadges();gRender();fbRender();bkRender();bqStart();chSelect();libRender();pgLoad(COMPS.indexOf(BYF['Al2O3']));showTab(/^#s[1-7]$/.test(location.hash)?location.hash.slice(1):'s1');chk(true);
+window.FB_selftest=()=>{const bad=[];COMPS.forEach(x=>{if(fPlain(x.c,x.a)!==x.f)bad.push(x.f+' != '+fPlain(x.c,x.a));if(x.nc*x.c.c+x.na*x.a.c!==0)bad.push('cas '+x.f);if(status(x.c,x.a).k!=='ok')bad.push('status '+x.f);if(/(^|[A-Za-z)])1(?!\d)/.test(x.f))bad.push('sub1 '+x.f)});return bad};
+</script>
+</body>
+</html>
