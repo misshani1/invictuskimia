@@ -55,6 +55,9 @@ const SIMULASI=[
  {bab:'T4B4',tajuk:'Peneroka Kumpulan 1: Mengapakah Kereaktifan Meningkat?',sub:'Sifat Fizik dan Sifat Kimia Unsur Kumpulan 1',
   ringkas:'Terokai saiz atom, elektron valens, ikatan logam, takat lebur dan takat didih Li, Na dan K. Panaskan logam, lihat tindak balas dengan air, oksigen dan klorin, dan jawab Misi Kumpulan 1.',
   fail:'sims/peneroka-kumpulan1.html',warna:'#0b6b63',simbol:'Li  Na  K',kuiz:'sims/peneroka-kumpulan1.html'},
+ {bab:'T4B4',tajuk:'Peneroka Kumpulan 17: Dunia Halogen',sub:'Sifat Fizik dan Sifat Kimia Unsur Kumpulan 17',
+  ringkas:'Terokai saiz atom, molekul dwiatom, keadaan fizik, takat lebur, takat didih dan kereaktifan Cl, Br dan I. Lihat tindak balas dengan air, logam dan alkali, dan jawab Misi Halogen.',
+  fail:'sims/peneroka-kumpulan17.html',warna:'#0b6b63',simbol:'F₂  Cl₂  Br₂  I₂',kuiz:'sims/peneroka-kumpulan17.html'},
  {bab:'T4B2',tajuk:'Struktur Atom: Lukis 20 Unsur Pertama',sub:'2.3 Struktur Atom (Aktiviti 2.6)',
   ringkas:'Pilih unsur, tulis perwakilan piawai dan susunan elektron, kemudian lukis rajah struktur atom dengan proton, neutron dan elektron. Semak jawapan dan lihat semua 20 unsur.',
   fail:'sims/struktur-atom.html',warna:'#1b4fb8',simbol:'²³₁₁Na  2.8.1',kuiz:'sims/struktur-atom.html'}
