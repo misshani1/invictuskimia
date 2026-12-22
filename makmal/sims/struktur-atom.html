@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html class="mosti-hdr-terang" lang="ms">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,6 +83,7 @@ footer{text-align:center;padding:10px;color:var(--mut);font-size:14px}
 @media print{body{background:#fff}body::before,header,#tabs,footer,.noprint,.toast{display:none!important}section.sec{display:none!important}#sec-semua{display:block!important}.grid20{grid-template-columns:repeat(4,1fr)}.card{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="../tema-mosti.css">
 </head>
 <body>
 <header class="wrap">
@@ -371,5 +372,6 @@ $('inZ').addEventListener('input',e=>{S.u.Z=e.target.value;S.res=null;$('stdLive
 $('inS').addEventListener('input',e=>{S.u.s=e.target.value.trim();S.res=null;$('stdLive').innerHTML=std(S.u.A||'?',S.u.Z||'?',S.u.s||'?');$('fb').innerHTML=''});
 chips();progress();updLukis();rujuk();semua();
 </script>
+<script src="../tema-sidebar.js"></script>
 </body>
 </html>
