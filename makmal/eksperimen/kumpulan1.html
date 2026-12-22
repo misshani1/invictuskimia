@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html class="mosti-hdr-terang" lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eksperimen 4.1: Mengkaji Sifat Kimia Unsur Kumpulan 1 – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Eksperimen maya Kimia Tingkatan 4 KSSM Eksperimen 4.1: sifat kimia unsur Kumpulan 1 (litium, natrium, kalium). Tindak balas dengan air, oksigen dan klorin, ujian kertas litmus merah, helaian pemerhatian, graf kereaktifan relatif, susunan elektron 2.1 2.8.1 2.8.8.1, kuiz dan laporan.">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#f3f8fc;--card:#fff;--ink:#1d2f5c;--mut:#4a5a7a;--line:#cfe0ec;--tq:#0b6b63;--mint:#d6f3ee;--head:#1f3a82;--warn:#a8420f;--warns:#fdeee6;--ok:#137a3a;--oks:#e3f6ea;
+ --li:#d61f45;--na:#b07d00;--k:#7c4dde;--lis:#fde4ea;--nas:#fff2c4;--ks:#ece4ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(#d3e1ee 1.1px,transparent 1.2px) 0 0/22px 22px;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px;width:100%}
+header{padding:18px 0 6px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.crumb{color:var(--tq);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.clock{text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px}
+.clock b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.1}
+.clock span{font-size:13px;font-weight:600;color:var(--mut)}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.1;margin:6px 0 4px;color:var(--head)}
+.obj{margin:0 0 10px;color:var(--mut)}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover:not(:disabled):not(.dis){border-color:var(--tq)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.dis{opacity:.5;cursor:not-allowed}
+button.pri{background:var(--tq);border-color:var(--tq);color:#fff}
+button.cur{box-shadow:0 0 0 3px #14b8b055;border-color:var(--tq)}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+nav.tabs button{min-height:40px;padding:6px 12px;font-size:15px}
+nav.tabs button[aria-selected=true]{background:var(--tq);border-color:var(--tq);color:#fff}
+nav.tabs button .lk{margin-left:4px;font-size:13px}
+main.wrap{flex:1;padding-bottom:36px}
+section.pg{display:none}section.pg.on{display:block}
+h2{font-size:24px;margin:0 0 4px;color:var(--head)}
+h3{font-size:19px;margin:0 0 6px;color:var(--head)}
+.lead{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--mint);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.warnbox{background:var(--warns);color:var(--warn)}
+.okbox{background:var(--oks);color:var(--ok)}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.scroll{overflow-x:auto}
+select,input[type=text],textarea{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}
+select:disabled,input:disabled,textarea:disabled,textarea[readonly],select.ro{background:#eef3f8;color:var(--ink);opacity:1}
+label{font-weight:600;display:block;margin:8px 0 3px}
+.fb{min-height:28px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--warn)}
+.bar{height:12px;background:var(--line);border-radius:7px;overflow:hidden;display:flex;gap:3px}
+.bar span{flex:1;height:100%;background:var(--line);border-radius:7px;overflow:hidden;display:block}.bar{background:none}.bar i{display:block;height:100%;background:var(--tq);width:0;transition:width .4s}
+.stage{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.eqb{font-weight:700;color:var(--head);font-size:19px;margin:4px 0}
+.metals{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.metals button{flex:1 1 90px;font-weight:700}
+.metals button[data-m=Li][aria-pressed=true]{background:var(--li);border-color:var(--li);color:#fff}
+.metals button[data-m=Na][aria-pressed=true]{background:var(--na);border-color:var(--na);color:#fff}
+.metals button[data-m=K][aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:8px;font-size:15px;color:var(--mut)}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.steps li.now{background:var(--mint);color:var(--ink);font-weight:600}
+.steps li.now::before{background:var(--tq);color:#fff}
+.steps li.ok::before{content:"✓";background:var(--ok);color:#fff}
+.ins{background:var(--mint);border-radius:12px;padding:10px 14px;margin:0 0 8px;font-weight:600}
+.exp{display:flex;flex-direction:column;gap:8px}
+.exp svg{width:100%;height:auto;border-radius:12px;background:#eaf1f8}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;border:2px solid var(--line);background:#fff}
+.badge.c{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+.chip{display:inline-block;border-radius:8px;padding:0 8px;font-weight:700;margin-right:4px;font-size:14px;border:2px solid var(--line);background:#fff}
+.chip.c{border-color:var(--ok);color:var(--ok);background:var(--oks)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.good{background:var(--oks);border-color:var(--ok)}
+.opt.bad{background:var(--warns);border-color:var(--warn)}
+.atoms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.atoms button{padding:6px;border-radius:14px;display:flex;flex-direction:column;align-items:center}
+.atoms button[aria-pressed=true]{background:var(--mint);border-color:var(--tq)}
+.atoms svg{width:100%;max-width:150px;height:auto}
+.safe li{margin:8px 0}
+.mdl{font-size:14px;background:var(--ks);color:var(--k);border-radius:8px;padding:6px 10px;margin:0 0 10px;font-weight:600}
+.sheet td:first-child{width:34%;font-weight:600;background:var(--bg)}
+.sx{margin:6px 0}
+.q-ans{background:var(--oks);border-left:5px solid var(--ok);padding:8px 12px;border-radius:8px;margin-top:6px}
+.big{font-size:clamp(22px,3.2vw,32px);font-weight:700;color:var(--head)}
+footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+.sr{position:absolute;left:-9999px}
+@media(max-width:640px){.stage{overflow-x:auto}.stage svg{min-width:600px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media print{
+ body{background:#fff!important;padding-left:0!important}
+ .hx-side,header,nav.tabs,footer,section.pg:not(#p-lap),.noprint,button{display:none!important}
+ #p-lap{display:block!important}
+ .card{break-inside:avoid;border-color:#999}
+}
+</style>
+<link rel="stylesheet" href="../tema-mosti.css">
+</head>
+<body>
+<header class="wrap">
+ <div class="top">
+  <div><a class="crumb" href="../eksperimen.html">← Eksperimen Maya</a></div>
+  <div class="clock"><b id="jam">--:--:--</b><span id="tarikh"></span></div>
+ </div>
+ <h1>Mengkaji Sifat Kimia Unsur Kumpulan 1</h1>
+ <p class="obj"><b>Eksperimen 4.1</b> · Kimia Tingkatan 4 KSSM · Misi Kereaktifan: kenali logam alkali (Li, Na, K)</p>
+</header>
+<main class="wrap">
+<div id="guru" class="note noprint" hidden>Mod guru: semua bahagian dibuka untuk semakan.</div>
+<nav class="tabs noprint" id="tabs" role="tablist" aria-label="Bahagian modul"></nav>
+
+<!-- UTAMA -->
+<section class="pg on" id="p-utama">
+ <div class="card">
+  <p class="big" style="margin:0">Adakah semua logam Kumpulan 1 bertindak balas dengan cara yang sama?</p>
+  <p class="lead">Jalankan tiga eksperimen dengan litium (Li), natrium (Na) dan kalium (K). Rekod pemerhatian anda sendiri, bandingkan kereaktifan, kemudian jawab kuiz.</p>
+  <label for="nama">Nama pelajar</label>
+  <input type="text" id="nama" maxlength="60" placeholder="Taip nama anda" autocomplete="off">
+  <div class="note" style="margin-top:12px">Baca <button id="go-safe" style="min-height:32px;padding:2px 10px">Keselamatan Makmal</button> dahulu. Eksperimen sebenar mesti dijalankan oleh guru terlatih.</div>
+ </div>
+ <div class="card">
+  <h3>Cara guna</h3>
+  <ol style="margin:0;padding-left:22px"><li>Taip nama anda.</li><li>Pilih satu eksperimen dan tekan MULA EKSPERIMEN.</li><li>Pilih logam, jalankan simulasi dan perhatikan.</li><li>Tulis pemerhatian anda sendiri dan tekan SIMPAN PEMERHATIAN.</li><li>Ulang untuk Li, Na dan K. Selepas itu buka Analisis, Atom dan Kuiz.</li></ol>
+ </div>
+ <div class="card">
+  <h3>Kemajuan anda</h3>
+  <div class="bar" id="mbar" aria-label="Kemajuan eksperimen"><i></i><i></i><i></i></div>
+  <p class="lead" id="mtxt" style="margin:8px 0 0"></p>
+ </div>
+ <div class="three" id="cards"></div>
+ <div class="row noprint"><button id="reset-all">Padam semua rekod</button></div>
+</section>
+
+<!-- STESEN A -->
+<section class="pg" id="p-air">
+ <h2>Stesen A: Tindak Balas dengan Air</h2>
+ <p class="lead"><b>Objektif:</b> Mengkaji kereaktifan litium, natrium dan kalium apabila bertindak balas dengan air.</p>
+ <div class="two">
+  <div>
+   <div class="stage"><svg id="sv-air" viewBox="0 0 760 380" role="img" aria-label="Tiga bikar air suling, sampel logam, forseps dan kertas litmus merah"></svg></div>
+   <p class="fb" id="fb-air" aria-live="polite"></p>
+  </div>
+  <div>
+   <div class="card">
+    <div class="ins" id="ins-air"></div>
+    <b>Pilih logam</b>
+    <div class="metals" id="mt-air"></div>
+    <div class="row" style="margin-top:0"><button class="pri" id="b-air-start">MULA EKSPERIMEN</button><button id="b-air-lit">UJI LITMUS MERAH</button><button id="b-air-reset">SET SEMULA</button></div>
+    <ol class="steps" id="st-air"></ol>
+   </div>
+  </div>
+ </div>
+ <div id="eq-air"></div>
+ <div id="trig-air"></div>
+ <div class="card" id="sh-air"></div>
+</section>
+
+<!-- STESEN B -->
+<section class="pg" id="p-oks">
+ <h2>Stesen B: Tindak Balas dengan Oksigen</h2>
+ <p class="lead"><b>Objektif:</b> Mengkaji tindak balas litium, natrium dan kalium dengan oksigen.</p>
+ <div class="two">
+  <div>
+   <div class="stage"><svg id="sv-oks" viewBox="0 0 760 400" role="img" aria-label="Sudu balang gas, balang gas berisi oksigen, penunu Bunsen dan sampel logam"></svg></div>
+   <p class="fb" id="fb-oks" aria-live="polite"></p>
+  </div>
+  <div>
+   <div class="card">
+    <div class="ins" id="ins-oks"></div>
+    <b>Pilih logam</b>
+    <div class="metals" id="mt-oks"></div>
+    <div class="row" id="bt-oks" style="margin-top:0"></div>
+    <ol class="steps" id="st-oks"></ol>
+   </div>
+  </div>
+ </div>
+ <div id="eq-oks"></div>
+ <div class="card" id="sh-oks"></div>
+</section>
+
+<!-- STESEN C -->
+<section class="pg" id="p-cl">
+ <h2>Stesen C: Tindak Balas dengan Klorin</h2>
+ <p class="lead"><b>Objektif:</b> Mengkaji tindak balas litium, natrium dan kalium dengan gas klorin.</p>
+ <div class="warnbox card" style="padding:8px 14px">Gas klorin ialah gas toksik. Ini simulasi sahaja.</div>
+ <div class="two">
+  <div>
+   <div class="stage"><svg id="sv-cl" viewBox="0 0 760 400" role="img" aria-label="Sudu balang gas, balang gas berisi klorin, penunu Bunsen dan sampel logam"></svg></div>
+   <p class="fb" id="fb-cl" aria-live="polite"></p>
+  </div>
+  <div>
+   <div class="card">
+    <div class="ins" id="ins-cl"></div>
+    <b>Pilih logam</b>
+    <div class="metals" id="mt-cl"></div>
+    <div class="row" id="bt-cl" style="margin-top:0"></div>
+    <ol class="steps" id="st-cl"></ol>
+   </div>
+  </div>
+ </div>
+ <div id="eq-cl"></div>
+ <div class="card" id="sh-cl"></div>
+</section>
+
+<!-- ANALISIS -->
+<section class="pg" id="p-ana"></section>
+<!-- ATOM -->
+<section class="pg" id="p-atom"></section>
+<!-- KESELAMATAN -->
+<section class="pg" id="p-safe"></section>
+<!-- KUIZ -->
+<section class="pg" id="p-kuiz"></section>
+<!-- LAPORAN -->
+<section class="pg" id="p-lap"></section>
+</main>
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var GURU=/[?&]guru\b/.test(location.search);
+var KEY='g1lab.v1';
+var S={nama:'',tarikh:'',done:{air:{},oks:{},cl:{}},sheets:{},trig:false,safe:false,quiz:null,ans:{}};
+try{var R=JSON.parse(localStorage.getItem(KEY));if(R){for(var k in R)S[k]=R[k]}}catch(e){}
+['air','oks','cl'].forEach(function(e){S.done[e]=S.done[e]||{}});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+var ORD=['Li','Na','K'];
+var MT={
+ Li:{n:'Litium',c:'#d61f45',f1:'#ff3b4e',f2:'#ffc2c8',fs:'#b0102e',fn:'merah'},
+ Na:{n:'Natrium',c:'#b07d00',f1:'#ffc800',f2:'#fff3a0',fs:'#a26b00',fn:'kuning'},
+ K:{n:'Kalium',c:'#7c4dde',f1:'#c9a8ff',f2:'#f3eaff',fs:'#6d3fd0',fn:'ungu muda (lilac)'}};
+var EXN={air:'Tindak Balas dengan Air',oks:'Tindak Balas dengan Oksigen',cl:'Tindak Balas dengan Klorin'};
+var MI=function(m){return ORD.indexOf(m)};
+function rnd(i){var x=Math.sin(i*12.9898+4.1)*43758.5453;return x-Math.floor(x)}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function lerp(a,b,u){return a+(b-a)*u}
+function ease(u){u=clamp(u,0,1);return u*u*(3-2*u)}
+function seg(t,a,b){return clamp((t-a)/(b-a),0,1)}
+function mix(c1,c2,u){var a=[1,3,5].map(function(i){return parseInt(c1.substr(i,2),16)}),b=[1,3,5].map(function(i){return parseInt(c2.substr(i,2),16)});
+ return 'rgb('+a.map(function(v,i){return Math.round(lerp(v,b[i],u))}).join(',')+')'}
+function nDone(e){return ORD.filter(function(m){return S.done[e][m]}).length}
+function expDone(e){return nDone(e)===3}
+function allExp(){return GURU||(expDone('air')&&expDone('oks')&&expDone('cl'))}
+
+/* ---------- SVG bahagian bersama ---------- */
+var DEFS='<defs>'+
+ '<linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeaf9"/><stop offset="1" stop-color="#8fcbee"/></linearGradient>'+
+ '<linearGradient id="gMt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset=".5" stop-color="#c3cad4"/><stop offset="1" stop-color="#9aa3b0"/></linearGradient>'+
+ '<linearGradient id="gGl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".18" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>'+
+ '<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c29c"/><stop offset="1" stop-color="#b99a6b"/></linearGradient>'+
+ ORD.map(function(m){var c=MT[m];return '<radialGradient id="gl'+m+'"><stop offset="0" stop-color="'+c.f1+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c.f1+'" stop-opacity="0"/></radialGradient>'}).join('')+
+ '<radialGradient id="glB"><stop offset="0" stop-color="#7fb8ff" stop-opacity=".6"/><stop offset="1" stop-color="#7fb8ff" stop-opacity="0"/></radialGradient>'+
+ '</defs>';
+function wall(H,benchY){var h='<rect width="760" height="'+H+'" fill="#e6eef7"/>';
+ for(var x=0;x<=760;x+=76)h+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+benchY+'" stroke="#d3dfec" stroke-width="2"/>';
+ for(var y=0;y<benchY;y+=76)h+='<line x1="0" y1="'+y+'" x2="760" y2="'+y+'" stroke="#d3dfec" stroke-width="2"/>';
+ h+='<rect y="'+benchY+'" width="760" height="'+(H-benchY)+'" fill="url(#gWood)"/><rect y="'+benchY+'" width="760" height="6" fill="#8e7650"/>';return h}
+function lab(x,y,txt,sz,col,anchor){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||13)+'" font-weight="700" fill="'+(col||'#1d2f5c')+'" text-anchor="'+(anchor||'middle')+'" font-family="Inter,system-ui,sans-serif">'+txt+'</text>'}
+function tag(x,y,w,txt,col){return '<rect x="'+(x-w/2)+'" y="'+(y-12)+'" width="'+w+'" height="22" rx="11" fill="'+col+'"/>'+lab(x,y+4,txt,13,'#fff')}
+function pill(x,y,w,txt){return '<rect x="'+(x-w/2)+'" y="'+(y-13)+'" width="'+w+'" height="21" rx="8" fill="#fff" stroke="#b7c6d8"/>'+lab(x,y+2,txt,12)}
+function forceps(x,y){return '<g transform="translate('+x+','+y+')" stroke-linecap="round"><path d="M-1 0L14 -88M3 0L20 -88" stroke="#6b7280" stroke-width="4" fill="none"/><rect x="11" y="-124" width="14" height="40" rx="6" fill="#4b5563" transform="rotate(8 18 -104)"/></g>'}
+function flame(x,y,sc,m,t,k){ // api logam; k ialah keamatan 0..1
+ if(k<=0.02)return '';var c=MT[m],fl=1+.18*Math.sin(t*23)+.1*Math.sin(t*37+1);var s=sc*k*fl;
+ var h='<circle cx="'+x+'" cy="'+(y-16*sc)+'" r="'+(46*sc*k)+'" fill="url(#gl'+m+')"/>';
+ h+='<g transform="translate('+x+','+y+') scale('+(.9*s)+','+s+')"><path d="M-14 0C-22 -22 -6 -30 -2 -58C8 -36 20 -24 14 0Z" fill="'+c.f1+'" stroke="'+c.fs+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M-7 0C-10 -12 -2 -18 0 -34C6 -20 10 -12 7 0Z" fill="'+c.f2+'"/></g>';
+ return h}
+function sparks(x,y,sc,m,t,n,k){var h='',c=MT[m];for(var i=0;i<n;i++){var a=((t*1.7+i/n)%1),ang=rnd(i)*6.28,d=a*38*sc;
+ h+='<circle cx="'+(x+Math.cos(ang)*d).toFixed(1)+'" cy="'+(y-10-Math.abs(Math.sin(ang))*d).toFixed(1)+'" r="'+(2.2*(1-a)).toFixed(2)+'" fill="'+c.f1+'" stroke="'+c.fs+'" stroke-width=".6" opacity="'+(k*(1-a)).toFixed(2)+'"/>'}return h}
+function litPack(cx,y){var h='<rect x="'+(cx-20)+'" y="'+(y-26)+'" width="40" height="32" rx="4" fill="#fff" stroke="#9fb2c8" stroke-width="2"/>';
+ [-11,0,11].forEach(function(d,i){h+='<rect x="'+(cx+d-4)+'" y="'+(y-66+i*4)+'" width="8" height="46" fill="#d63a3a" stroke="#8f1d1d"/>'});
+ return h+lab(cx,y+22,'Litmus merah',12)}
+/* jalur litmus. tl: masa fasa; (px,py) asal; tx x sasaran; hover atas; dipB hujung bawah semasa celup; surf aras permukaan cecair */
+function strip(tl,px,py,tx,hoverTop,dipBottom,surf){
+ var L=70,top,x,t=tl;
+ if(t<1.2){var u=ease(t/1.2);x=lerp(px,tx,u);top=lerp(py,hoverTop,u)-Math.sin(u*Math.PI)*30}
+ else if(t<2.2){x=tx;top=lerp(hoverTop,dipBottom-L,ease(t-1.2))}
+ else if(t<4.5){x=tx;top=dipBottom-L}
+ else{x=tx;top=lerp(dipBottom-L,hoverTop,ease((t-4.5)/1))}
+ var p=ease(seg(t,2.2,4.5)),bottom=top+L,wet=(t>=4.5)?dipBottom-surf:clamp(bottom-surf,0,L);if(t>=4.5)wet=Math.min(L,dipBottom-surf);
+ var col=mix('#d63a3a','#2f5fd6',p);
+ return '<g><rect x="'+(x-4).toFixed(1)+'" y="'+top.toFixed(1)+'" width="8" height="'+(L-wet).toFixed(1)+'" fill="#d63a3a" stroke="#6b1b1b" stroke-width="1"/>'+
+  '<rect x="'+(x-4).toFixed(1)+'" y="'+(top+L-wet).toFixed(1)+'" width="8" height="'+wet.toFixed(1)+'" fill="'+col+'" stroke="#333" stroke-width="1" opacity=".95"/></g>'}
+
+/* ---------- Helaian pemerhatian ---------- */
+function Sheet(exp,box){
+ var me={exp:exp,m:null,vis:false};
+ function key(){return exp+'|'+me.m}
+ function get(){return S.sheets[key()]||(S.sheets[key()]={b:'',d:'',a:'',l:'',c:'',saved:false})}
+ var LITOPT=['','Merah kekal merah','Merah bertukar biru','Biru bertukar merah','Tiada perubahan / tidak diuji'];
+ function render(){
+  if(!me.vis||!me.m){box.innerHTML='<h3>Helaian Pemerhatian Makmal</h3><p class="lead" style="margin:0">Helaian pemerhatian dibuka selepas simulasi selesai. Rekod pemerhatian anda sendiri.</p>';return}
+  var s=get(),ro=s.saved?' disabled':'',cl=exp==='cl';
+  var litSel=cl?'<select id="'+exp+'-l" disabled><option>Tidak berkenaan (tiada ujian litmus di stesen ini)</option></select>'
+   :'<select id="'+exp+'-l"'+ro+'>'+LITOPT.map(function(o,i){return '<option value="'+esc(o)+'"'+(s.l===o?' selected':'')+'>'+(i?esc(o):'— pilih keputusan —')+'</option>'}).join('')+'</select>';
+  function ta(id,f,ph){return '<textarea id="'+exp+'-'+id+'" placeholder="'+ph+'"'+ro+'>'+esc(s[f])+'</textarea>'}
+  box.innerHTML='<h3>Helaian Pemerhatian Makmal</h3><p class="lead" style="margin:0 0 8px">Tulis pemerhatian anda sendiri. Guna perkataan seperti warna, pergerakan, gelembung gas, nyalaan dan hasil.</p>'+
+  '<div class="scroll"><table class="sheet"><tr><td>Nama eksperimen</td><td>'+EXN[exp]+'</td></tr>'+
+  '<tr><td>Jenis logam</td><td><select disabled><option>'+me.m+' ('+MT[me.m].n+')</option></select></td></tr>'+
+  '<tr><td>Pemerhatian sebelum tindak balas</td><td>'+ta('b','b','Contoh: rupa dan keadaan logam')+'</td></tr>'+
+  '<tr><td>Pemerhatian semasa tindak balas</td><td>'+ta('d','d','Apa yang anda nampak semasa tindak balas?')+'</td></tr>'+
+  '<tr><td>Pemerhatian selepas tindak balas</td><td>'+ta('a','a','Apa yang tinggal selepas tindak balas?')+'</td></tr>'+
+  '<tr><td>Keputusan ujian litmus</td><td>'+litSel+'</td></tr>'+
+  '<tr><td>Kesimpulan</td><td>'+ta('c','c','Tulis kesimpulan anda dalam ayat sendiri')+'</td></tr></table></div>'+
+  '<div class="row noprint"><button class="pri" id="'+exp+'-sv"'+(s.saved?' disabled':'')+'>SIMPAN PEMERHATIAN</button><button id="'+exp+'-ed"'+(s.saved?'':' disabled')+'>UBAH</button><button id="'+exp+'-vr">LIHAT LAPORAN</button></div>'+
+  '<div class="fb" id="'+exp+'-fb" aria-live="polite">'+(s.saved?'Pemerhatian disimpan.':'')+'</div><div id="'+exp+'-rp"></div>';
+  ['b','d','a','c'].forEach(function(f){var e=$(exp+'-'+f);if(e)e.oninput=function(){s[f]=e.value;save()}});
+  var le=$(exp+'-l');if(le&&!cl)le.onchange=function(){s.l=le.value;save()};
+  $(exp+'-sv').onclick=function(){
+   var miss=[];if(s.b.trim().length<3)miss.push('sebelum');if(s.d.trim().length<3)miss.push('semasa');if(s.a.trim().length<3)miss.push('selepas');if(!cl&&!s.l)miss.push('ujian litmus');if(s.c.trim().length<3)miss.push('kesimpulan');
+   var f=$(exp+'-fb');if(miss.length){f.className='fb no';f.textContent='Lengkapkan ruang: '+miss.join(', ')+'.';return}
+   s.saved=true;if(cl)s.l='Tidak berkenaan';S.done[exp][me.m]=true;save();render();var f2=$(exp+'-fb');f2.className='fb ok';f2.textContent='Pemerhatian disimpan. '+me.m+' selesai.';me.onsave&&me.onsave()};
+  $(exp+'-ed').onclick=function(){s.saved=false;save();render()};
+  $(exp+'-vr').onclick=function(){var rp=$(exp+'-rp');rp.innerHTML=rp.innerHTML?'':reportOf(exp)};
+ }
+ me.show=function(m){me.m=m;me.vis=true;render()};
+ me.hide=function(){me.vis=false;me.m=null;render()};
+ me.render=render;
+ render();return me}
+function reportOf(exp){var rows=ORD.filter(function(m){return S.sheets[exp+'|'+m]&&S.sheets[exp+'|'+m].saved});
+ if(!rows.length)return '<div class="note">Belum ada pemerhatian disimpan untuk eksperimen ini.</div>';
+ return '<div class="scroll"><table><tr><th>Logam</th><th>Sebelum</th><th>Semasa</th><th>Selepas</th><th>Litmus</th><th>Kesimpulan</th></tr>'+rows.map(function(m){var s=S.sheets[exp+'|'+m];
+  return '<tr><td><b>'+m+'</b></td><td>'+esc(s.b)+'</td><td>'+esc(s.d)+'</td><td>'+esc(s.a)+'</td><td>'+esc(s.l)+'</td><td>'+esc(s.c)+'</td></tr>'}).join('')+'</table></div>'}
+
+/* ---------- Pemilih logam dan senarai langkah ---------- */
+function metalBtns(id,onpick){var el=$('mt-'+id);el.innerHTML=ORD.map(function(m){return '<button data-m="'+m+'" aria-pressed="false">'+m+' · '+MT[m].n+'</button>'}).join('');
+ el.querySelectorAll('button').forEach(function(b){b.onclick=function(){onpick(b.dataset.m)}})}
+function markMetal(id,m){$('mt-'+id).querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false')})}
+function stepList(id,list,cur,allok){$('st-'+id).innerHTML=list.map(function(t,i){return '<li class="'+(allok||i<cur?'ok':i===cur?'now':'')+'">'+t+'</li>'}).join('')}
+var ST=[];
+
+/* ---------- STESEN A: AIR ---------- */
+(function(){
+ var id='air',sec=$('p-air'),svg=$('sv-air'),fb=$('fb-air');
+ var st={m:null,ph:'idle',t:0,sec:sec,acc:0};ST.push(st);
+ var sh=Sheet(id,$('sh-air'));
+ var CX=[150,380,610],DUR={Li:10,Na:8,K:6.5},NB={Li:5,Na:14,K:30},SURF=212;
+ var STEPS=['Pilih logam: Li, Na atau K','Tekan MULA EKSPERIMEN','Logam dimasukkan ke dalam air','Perhatikan gerakan, gelembung gas dan keamatan','Tunggu tindak balas selesai','Pilih UJI LITMUS MERAH','Perhatikan warna kertas litmus','Rekod pemerhatian'];
+ function say(c,t){fb.className='fb '+(c||'');fb.textContent=t}
+ function pos(m,rt){var dx,sp;
+  if(m==='Li'){dx=24*Math.sin(rt*.55)+10*Math.sin(rt*1.3);sp=2}
+  else if(m==='Na'){dx=34*Math.sin(rt*1.9+1)*Math.cos(rt*.7);sp=5}
+  else{dx=40*Math.sin(rt*3.3)*Math.cos(rt*1.9+.5);sp=8}
+  return {dx:dx,dy:Math.sin(rt*sp*3)*(m==='Li'?.8:m==='Na'?1.5:2.5)}}
+ function scale(m,rt){return Math.max(0,1-Math.pow(rt/DUR[m],1.15))}
+ function stepNo(){if(sheetSaved())return 8;var p=st.ph;if(p==='idle')return 0;if(p==='ready')return 1;if(p==='run')return st.t<1.8?2:3;if(p==='done')return 5;if(p==='lit')return 6;return 7}
+ function sheetSaved(){return st.m&&S.sheets[id+'|'+st.m]&&S.sheets[id+'|'+st.m].saved}
+ function refresh(){var n=stepNo();stepList(id,STEPS,n,n>=8);
+  var ins={idle:'Langkah 1: pilih logam yang ingin diuji.',ready:'Tekan MULA EKSPERIMEN.',run:'Perhatikan pergerakan logam, gelembung gas dan keamatan tindak balas.',done:'Tindak balas selesai. Pilih UJI LITMUS MERAH.',lit:'Perhatikan warna kertas litmus merah.',end:'Rekod pemerhatian anda dalam helaian di bawah.'}[st.ph];
+  $('ins-air').textContent=ins;
+  var b1=$('b-air-start'),b2=$('b-air-lit');
+  b1.classList.toggle('dis',st.ph!=='ready');b1.classList.toggle('cur',st.ph==='ready');
+  b2.classList.toggle('dis',st.ph!=='done');b2.classList.toggle('cur',st.ph==='done');
+  markMetal(id,st.m)}
+ function setPh(p){st.ph=p;st.t=0;refresh()}
+ st.tick=function(dt){if(st.paused)return;st.t+=dt;
+  if(st.ph==='run'&&st.t>=1.8+DUR[st.m]){setPh('done');say('ok','Tindak balas selesai. Tekan UJI LITMUS MERAH.')}
+  if(st.ph==='lit'&&st.t>=5.5){setPh('end');sh.show(st.m);renderEq();say('ok','Kertas litmus merah bertukar biru. Rekod pemerhatian anda di bawah.')}
+  st.acc+=dt;if(st.acc>=1/30){st.acc=0;svg.innerHTML=draw()}};
+ function renderEq(){var m=st.m,c=MT[m];
+  $('eq-air').innerHTML='<div class="card"><h3>Persamaan kimia</h3><div class="eqb">Umum: 2M + 2H₂O → 2MOH + H₂</div><div class="eqb" style="color:'+c.c+'">2'+m+' + 2H₂O → 2'+m+'OH + H₂</div>'+
+   '<div class="note">Hasil: hidroksida logam ('+m+'OH) dan gas hidrogen (H₂). Larutan '+m+'OH bersifat <b>alkali</b>, maka kertas litmus merah bertukar biru.</div>'+
+   '<p class="lead" style="margin:8px 0 0">Contoh lain: 2Li + 2H₂O → 2LiOH + H₂ · 2Na + 2H₂O → 2NaOH + H₂ · 2K + 2H₂O → 2KOH + H₂</p></div>';
+  renderTrig()}
+ function renderTrig(){var box=$('trig-air');if(!S.trig&&st.ph!=='end'){box.innerHTML='';return}
+  var o=['Semakin berkurang.','Tidak berubah.','Semakin meningkat.'];
+  box.innerHTML='<div class="card"><h3>Soalan pencetus</h3><p style="margin:0 0 6px">Apakah perubahan kereaktifan apabila menuruni Kumpulan 1?</p>'+o.map(function(t,i){return '<button class="opt" data-i="'+i+'">'+t+'</button>'}).join('')+'<div class="fb" id="trig-fb" aria-live="polite"></div></div>';
+  var f=$('trig-fb');
+  if(S.trig){box.querySelectorAll('.opt').forEach(function(b){b.disabled=true;if(b.dataset.i==='2')b.classList.add('good')});f.className='fb ok';f.textContent='Betul. Tindak balas dengan air menjadi lebih cergas dari Li ke Na ke K.'}
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+   if(b.dataset.i==='2'){S.trig=true;save();renderTrig()}
+   else{b.classList.add('bad');b.disabled=true;f.className='fb no';f.textContent='Belum tepat. Bandingkan gerakan dan gelembung gas Li, Na dan K. Cuba lagi.'}}})}
+ function reset(){st.m=null;setPh('idle');st.paused=false;say('','');sh.hide();$('eq-air').innerHTML='';$('trig-air').innerHTML='';refresh()}
+ metalBtns(id,function(m){
+  if(st.ph==='run'||st.ph==='lit'){say('no','Tunggu simulasi selesai atau tekan SET SEMULA.');return}
+  if(st.ph==='done'||st.ph==='end'){say('no','Tekan SET SEMULA untuk menguji logam lain.');return}
+  st.m=m;setPh('ready');say('ok',MT[m].n+' ('+m+') dipilih. Tekan MULA EKSPERIMEN.')});
+ $('b-air-start').onclick=function(){
+  if(st.ph==='idle'){say('no','Pilih logam dahulu: Li, Na atau K.');return}
+  if(st.ph!=='ready'){say('no',st.ph==='run'?'Simulasi sedang berjalan.':'Tekan SET SEMULA untuk mengulang.');return}
+  setPh('run');say('','Forseps memegang '+MT[st.m].n.toLowerCase()+'. Logam dimasukkan ke dalam air.')};
+ $('b-air-lit').onclick=function(){
+  if(st.ph==='idle'||st.ph==='ready'){say('no','Jalankan tindak balas dahulu.');return}
+  if(st.ph==='run'){say('no','Tunggu tindak balas selesai dahulu.');return}
+  if(st.ph==='lit'||st.ph==='end'){say('no','Ujian litmus sudah dibuat.');return}
+  setPh('lit');say('','Kertas litmus merah dimasukkan ke dalam larutan.')};
+ $('b-air-reset').onclick=reset;
+ function draw(){
+  var m=st.m,h=DEFS+wall(380,312),ph=st.ph,t=st.t,ai=m?MI(m):-1;
+  for(var i=0;i<3;i++){var cx=CX[i],mm=ORD[i],c=MT[mm],act=i===ai;
+   // pinggan sampel
+   h+='<ellipse cx="'+cx+'" cy="136" rx="36" ry="7" fill="#fff" stroke="#94a3b8" stroke-width="2"/>';
+   var gone=act&&(ph!=='ready'&&ph!=='idle')&&!(ph==='run'&&false);
+   if(!gone)h+='<rect x="'+(cx-12)+'" y="123" width="24" height="12" rx="3" fill="url(#gMt)" stroke="'+c.c+'" stroke-width="2"/>';
+   h+=tag(cx,96,104,mm+' · '+c.n,c.c);
+   // bikar
+   h+='<path d="M'+(cx-61)+' '+SURF+'H'+(cx+61)+'V300Q'+(cx+61)+' 311 '+(cx+50)+' 311H'+(cx-50)+'Q'+(cx-61)+' 311 '+(cx-61)+' 300Z" fill="url(#gW)" opacity=".92"/>';
+   [236,260,284].forEach(function(y){h+='<line x1="'+(cx+42)+'" y1="'+y+'" x2="'+(cx+61)+'" y2="'+y+'" stroke="#5b7fa0" stroke-width="1.5"/>'});
+   h+='<path d="M'+(cx-66)+' 166L'+(cx-61)+' 170V300Q'+(cx-61)+' 312 '+(cx-49)+' 312H'+(cx+49)+'Q'+(cx+61)+' 312 '+(cx+61)+' 300V170L'+(cx+66)+' 166" fill="url(#gGl)" stroke="#5b7fa0" stroke-width="3" stroke-linejoin="round"/>';
+   h+=pill(cx,338,112,'Bikar '+(i+1))+lab(cx,362,'Air suling (H₂O)',13);
+   if(act&&ph!=='idle'){h+='<rect x="'+(cx-68)+'" y="160" width="136" height="158" rx="10" fill="none" stroke="'+c.c+'" stroke-width="3" stroke-dasharray="7 6"/>'}
+  }
+  // pek litmus
+  h+=litPack(712,312);
+  if(m){var cx2=CX[ai],c2=MT[m];
+   if(ph==='run'){var t0=t,pcx=cx2,py,px=cx2;
+    if(t0<1.1){py=lerp(124,196,ease(t0/1.1));h+='<rect x="'+(cx2-12)+'" y="'+(py-4)+'" width="24" height="12" rx="3" fill="url(#gMt)" stroke="'+c2.c+'" stroke-width="2"/>'+forceps(cx2,py+6)}
+    else if(t0<1.8){var u=ease((t0-1.1)/.5);py=lerp(196,SURF-6,u);h+='<rect x="'+(cx2-12)+'" y="'+(py-4)+'" width="24" height="12" rx="3" fill="url(#gMt)" stroke="'+c2.c+'" stroke-width="2"/>'+forceps(cx2,lerp(202,-40,ease((t0-1.1)/.7)))}
+    else{var rt=t0-1.8,p=pos(m,rt),s=scale(m,rt),X=cx2+p.dx,Y=SURF-6+p.dy;
+     // gelembung
+     var N=NB[m],life=1;for(var j=0;j<N;j++){var age=((rt+j*life/N)%life),sp=rt-age;if(sp<0||sp>DUR[m]*.96)continue;
+      var bp=pos(m,sp),bx=cx2+bp.dx+(rnd(j+sp*3)-.5)*22,by=SURF+4+ (rnd(j)*34)*(1-age/life);
+      h+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(2+rnd(j+9)*2.2).toFixed(1)+'" fill="#fff" fill-opacity=".75" stroke="#5aa7d6" stroke-width="1"/>'}
+     // percikan
+     if(m!=='Li'&&s>.04){var nd=m==='Na'?4:9;for(var q=0;q<nd;q++){var a=((rt*2+q/nd)%1);h+='<circle cx="'+(X+(rnd(q)-.5)*60*a).toFixed(1)+'" cy="'+(SURF-4-a*26*(.6+rnd(q+3))).toFixed(1)+'" r="2" fill="#cfeaf9" stroke="#5aa7d6" stroke-width=".8" opacity="'+(1-a).toFixed(2)+'"/>'}}
+     if(s>.04){
+      if(m==='Li')h+='<rect x="'+(X-12*s).toFixed(1)+'" y="'+(Y-5*s).toFixed(1)+'" width="'+(24*s).toFixed(1)+'" height="'+(12*s).toFixed(1)+'" rx="3" fill="url(#gMt)" stroke="'+c2.c+'" stroke-width="2"/>';
+      else h+='<ellipse cx="'+X.toFixed(1)+'" cy="'+(Y-1).toFixed(1)+'" rx="'+((m==='Na'?13:10)*s).toFixed(1)+'" ry="'+(8*s).toFixed(1)+'" fill="url(#gMt)" stroke="'+c2.c+'" stroke-width="2"/>';
+      if(m==='K'){h+=flame(X,Y-4,1.0,'K',t,Math.min(1,s*1.6+.2));h+=sparks(X,Y-14,1,'K',t,7,1)}
+     }}
+   }
+   if(ph==='lit'||ph==='end'){h+=strip(ph==='end'?5.5:t,712,246,cx2+30,118,266,SURF)}
+  }
+  if(m&&ph==='run'&&t>1.8)h+=tag(CX[ai],64,196,'Gelembung gas dihasilkan','#475569');
+  return h}
+ st.refresh=refresh;st.draw=draw;st.sheet=sh;
+ sh.onsave=function(){refresh();renderHome()};
+ refresh();svg.innerHTML=draw();
+ window.__air=st;
+})();
+
+/* ---------- STESEN B dan C: BALANG GAS ---------- */
+function Gas(id){
+ var cl=id==='cl',sec=$('p-'+id),svg=$('sv-'+id),fb=$('fb-'+id);
+ var st={m:null,ph:'idle',t:0,sec:sec,acc:0,si:0,paused:false};ST.push(st);
+ var sh=Sheet(id,$('sh-'+id));
+ var SEQ=cl?['pick','place','heat','insert','rec']:['pick','place','heat','insert','water','shake','lit','rec'];
+ var TXT={pick:'Pilih logam: Li, Na atau K',place:'Letakkan sampel logam pada sudu balang gas',heat:'Tekan PANASKAN dan panaskan sampel',insert:'Masukkan logam yang terbakar ke dalam balang gas '+(cl?'berisi klorin':'berisi oksigen'),
+  water:'Tambahkan air suling ke dalam balang gas',shake:'Goncangkan balang gas',lit:'Pilih UJI LITMUS MERAH',rec:'Rekod pemerhatian'};
+ var BTN=cl?[['place','MULA'],['heat','PANASKAN'],['insert','Masukkan ke balang klorin'],['pause','JEDA'],['reset','SET SEMULA'],['obs','PEMERHATIAN']]
+  :[['place','Letak sampel'],['heat','PANASKAN'],['insert','Masukkan ke balang gas'],['water','Tambah air suling'],['shake','Goncang balang gas'],['lit','UJI LITMUS MERAH'],['reset','SET SEMULA']];
+ var BUSY={place:1,heat:1,move:1,burn:1,out:1,water:1,shake:1,lit:1};
+ var B=6,AIR={Li:.45,Na:.65,K:.8},BURN={Li:1,Na:1.45,K:1.8},SMK={Li:.7,Na:.95,K:1};
+ var JX=540,REST=[310,250],HEATP=[170,226],JARP=[JX,276];
+ var AFTERW=/^(water|wdone|shake|sdone|lit|end)$/;
+ function say(c,t){fb.className='fb '+(c||'');fb.textContent=t}
+ var bt=$('bt-'+id);bt.innerHTML=BTN.map(function(b){return '<button data-k="'+b[0]+'"'+(b[0]==='place'?' class="pri"':'')+'>'+b[1]+'</button>'}).join('');
+ function cur(){return SEQ[st.si]}
+ function sheetSaved(){return st.m&&S.sheets[id+'|'+st.m]&&S.sheets[id+'|'+st.m].saved}
+ function refresh(){
+  var n=st.si;if(sheetSaved())n=SEQ.length;
+  stepList(id,SEQ.map(function(k){return TXT[k]}),n,n>=SEQ.length);
+  $('ins-'+id).textContent=st.m?(cur()==='rec'?TXT.rec+' dalam helaian di bawah.':'Langkah '+st.si+': '+TXT[cur()]+'.'):'Langkah 1: '+TXT.pick+'.';
+  bt.querySelectorAll('button').forEach(function(b){var k=b.dataset.k;if(k==='reset'||k==='pause'||k==='obs'){return}
+   var on=st.m&&cur()===k&&!BUSY[st.ph];b.classList.toggle('cur',!!on);b.classList.toggle('dis',!on)});
+  markMetal(id,st.m)}
+ function setPh(p){st.ph=p;st.t=0}
+ function finishRun(){sh.show(st.m);renderEq();refresh()}
+ st.tick=function(dt){
+  if(!st.paused){st.t+=dt;var t=st.t,p=st.ph;
+   if(p==='place'&&t>=1){setPh('placed');st.si=SEQ.indexOf('heat');say('ok','Sampel diletakkan pada sudu. Tekan PANASKAN.');refresh()}
+   else if(p==='heat'&&t>=4.2){setPh('ignited');st.si=SEQ.indexOf('insert');say('ok','Logam mula terbakar. Masukkan ke dalam balang gas.');refresh()}
+   else if(p==='move'&&t>=1.6){setPh('burn');say('','Perhatikan nyalaan dan hasil tindak balas.')}
+   else if(p==='burn'&&t>=B){setPh('out')}
+   else if(p==='out'&&t>=1.8){setPh('after');
+    if(cl){st.si=SEQ.indexOf('rec');say('ok','Tindak balas selesai. Pepejal putih terbentuk. Rekod pemerhatian anda.');finishRun()}
+    else{st.si=SEQ.indexOf('water');say('ok','Tindak balas selesai. Tambah air suling ke dalam balang gas.');renderEq();refresh()}}
+   else if(p==='water'&&t>=3){setPh('wdone');st.si=SEQ.indexOf('shake');say('ok','Air suling ditambah. Goncang balang gas.');refresh()}
+   else if(p==='shake'&&t>=3){setPh('sdone');st.si=SEQ.indexOf('lit');say('ok','Hasil telah larut. Pilih UJI LITMUS MERAH.');refresh()}
+   else if(p==='lit'&&t>=5.5){setPh('end');st.si=SEQ.indexOf('rec');say('ok','Kertas litmus merah bertukar biru. Rekod pemerhatian anda.');finishRun()}
+  }
+  st.acc+=dt;if(st.acc>=1/30){st.acc=0;svg.innerHTML=draw()}};
+ function renderEq(){var m=st.m,c=MT[m],h;
+  if(cl){h='<div class="card"><h3>Persamaan kimia</h3><div class="eqb">Umum: 2M + Cl₂ → 2MCl</div><div class="eqb" style="color:'+c.c+'">2'+m+' + Cl₂ → 2'+m+'Cl</div>'+
+   '<div class="note">Logam Kumpulan 1 melepaskan 1 elektron dan membentuk ion positif bercas +1 ('+m+'⁺). Klorin menerima elektron dan membentuk ion negatif bercas −1 (Cl⁻). Hasilnya ialah pepejal putih, iaitu garam logam klorida.</div>'+
+   '<p class="lead" style="margin:8px 0 0">2Li + Cl₂ → 2LiCl · 2Na + Cl₂ → 2NaCl · 2K + Cl₂ → 2KCl</p></div>'}
+  else if(m==='Li'){h='<div class="card"><h3>Hasil tindak balas</h3><div class="eqb" style="color:'+c.c+'">4Li + O₂ → 2Li₂O</div><div class="note">Litium terbakar dengan nyalaan merah dan membentuk pepejal putih, litium oksida. Apabila dilarutkan dalam air: Li₂O + H₂O → 2LiOH. LiOH ialah alkali.</div></div>'}
+  else{h='<div class="card"><h3>Hasil tindak balas</h3><div class="note">'+c.n+' terbakar dengan nyalaan '+c.fn+' dan membentuk pepejal. Natrium dan kalium boleh membentuk lebih daripada satu jenis oksida, bergantung pada keadaan tindak balas. Formula hasil tidak dipaparkan kerana tidak dapat disahkan untuk simulasi ini. Hasil larut dalam air membentuk larutan alkali.</div></div>'}
+  $('eq-'+id).innerHTML=h}
+ function reset(){st.m=null;st.si=0;st.paused=false;setPh('idle');say('','');sh.hide();$('eq-'+id).innerHTML='';var pb=bt.querySelector('[data-k=pause]');if(pb)pb.textContent='JEDA';refresh()}
+ metalBtns(id,function(m){
+  if(st.si>1||BUSY[st.ph]){say('no','Tekan SET SEMULA untuk menukar logam.');return}
+  st.m=m;st.si=1;setPh('ready');say('ok',MT[m].n+' ('+m+') dipilih. Tekan '+(cl?'START':'Letak sampel')+'.');refresh()});
+ bt.onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k;
+  if(k==='reset')return reset();
+  if(k==='pause'){if(!BUSY[st.ph]){say('no','Tiada animasi untuk dijeda.');return}st.paused=!st.paused;b.textContent=st.paused?'SAMBUNG':'JEDA';say('',st.paused?'Simulasi dijeda.':'Simulasi diteruskan.');return}
+  if(k==='obs'){if(!sh.vis){say('no','Selesaikan simulasi dahulu, kemudian rekod pemerhatian.');return}$('sh-'+id).scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(!st.m){say('no','Pilih logam dahulu: Li, Na atau K.');return}
+  if(BUSY[st.ph]){say('no','Tunggu animasi selesai.');return}
+  if(cur()!==k){say('no',cur()==='rec'?'Eksperimen selesai. Rekod pemerhatian atau tekan SET SEMULA.':'Ikut urutan. Sekarang: '+TXT[cur()]+'.');return}
+  if(k==='place'){setPh('place');say('','Sampel diletakkan pada sudu balang gas.')}
+  else if(k==='heat'){setPh('heat');say('','Sudu dipanaskan pada nyalaan penunu Bunsen.')}
+  else if(k==='insert'){setPh('move');say('','Sudu dimasukkan ke dalam balang gas.')}
+  else if(k==='water'){setPh('water');say('','Air suling dituang ke dalam balang gas.')}
+  else if(k==='shake'){setPh('shake');say('','Balang gas ditutup dan digoncang.')}
+  else if(k==='lit'){setPh('lit');say('','Kertas litmus merah dimasukkan ke dalam larutan.')}
+  refresh()};
+ function cup(){var p=st.ph,t=st.t;
+  if(p==='heat'){var u=ease(t/1);return [lerp(REST[0],HEATP[0],u),lerp(REST[1],HEATP[1],u)-Math.sin(u*Math.PI)*28]}
+  if(p==='ignited')return HEATP;
+  if(p==='move'){var u2=ease(t/1.6);return [lerp(HEATP[0],JARP[0],u2),lerp(HEATP[1],JARP[1],u2)-Math.sin(u2*Math.PI)*70]}
+  if(p==='burn')return JARP;
+  if(p==='out'){if(t<.5)return [JX,lerp(JARP[1],95,ease(t/.5))];var u3=ease((t-.5)/1.3);return [lerp(JX,REST[0],u3),lerp(95,REST[1],u3)-Math.sin(u3*Math.PI)*20]}
+  return REST}
+ function pieceHtml(x,y,s,m,hot){return '<rect x="'+(x-11*s).toFixed(1)+'" y="'+(y-10*s).toFixed(1)+'" width="'+(22*s).toFixed(1)+'" height="'+(11*s).toFixed(1)+'" rx="3" fill="'+(hot?'#f1c27a':'url(#gMt)')+'" stroke="'+(hot?'#e0702a':MT[m].c)+'" stroke-width="2"/>'}
+ function draw(){
+  var m=st.m,ph=st.ph,t=st.t,h=DEFS+wall(400,330),c=m?MT[m]:null,aft=AFTERW.test(ph);
+  var gasCol=cl?'#e3ee5f':'#cfe3f5',gasA=cl?.5:.32;
+  var plateX=0;
+  if(ph==='move')plateX=160*ease((t-.9)/.4);
+  else if(ph==='burn')plateX=160;
+  else if(ph==='out')plateX=160*(1-ease((t-.3)/.4));
+  else if(ph==='water')plateX=160*ease(t/.5);
+  else if(ph==='lit')plateX=160*ease(t/.4);
+  else if(ph==='end')plateX=160;
+  var burnProg=ph==='burn'?t/B:(ph==='out'||ph==='after'||aft?1:0);
+  if(cl&&burnProg>0)gasA=lerp(.5,.28,ease(burnProg));
+  h+='<ellipse cx="170" cy="328" rx="46" ry="8" fill="#6b7280"/><rect x="160" y="262" width="20" height="62" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><rect x="156" y="262" width="28" height="8" fill="#6b7280"/>';
+  if(ph==='heat'||ph==='ignited'){var fl=1+.08*Math.sin(t*25);h+='<ellipse cx="170" cy="236" rx="30" ry="40" fill="url(#glB)"/><path d="M170 262C156 252 158 236 170 214C182 236 184 252 170 262Z" fill="#6aa8ff" stroke="#2f6fd6" stroke-width="1.5" transform="translate(0,'+(262*(1-fl)).toFixed(1)+') scale(1,'+fl.toFixed(3)+')"/><path d="M170 262C164 256 166 246 170 234C174 246 176 256 170 262Z" fill="#dbeaff"/>'}
+  h+=pill(170,350,130,'Penunu Bunsen')+lab(170,372,'(sumber haba)',12);
+  if(m){h+='<ellipse cx="310" cy="326" rx="34" ry="6" fill="#fff" stroke="#94a3b8" stroke-width="2"/>';
+   if(ph==='ready')h+=pieceHtml(310,324,1,m,false);
+   h+=tag(318,352,142,'Sampel: '+m+' ('+c.n+')',c.c)}
+  else h+=lab(310,352,'Pilih logam untuk bermula',13,'#4a5a7a');
+  var shk=ph==='shake',gx=0,gr=0;if(shk){gx=7*Math.sin(t*20);gr=3*Math.sin(t*20+1)}
+  h+='<g transform="translate('+gx.toFixed(1)+',0) rotate('+gr.toFixed(1)+' '+JX+' 330)">';
+  h+='<rect x="472" y="152" width="136" height="176" fill="'+gasCol+'" opacity="'+gasA.toFixed(2)+'"/>';
+  var gp=0;if(ph==='water')gp=ease(seg(t,.8,2.6));else if(/^(wdone|shake|sdone|lit|end)$/.test(ph))gp=1;
+  if(!cl&&gp>0){var sy=328-52*gp,wob=shk?3*Math.sin(t*20):0,turb=(ph==='water')?seg(t,1,3):(ph==='wdone')?1:(ph==='shake')?1-seg(t,0,3):0;
+   h+='<path d="M472 '+(sy+wob).toFixed(1)+' Q506 '+(sy-wob).toFixed(1)+' 540 '+(sy+wob).toFixed(1)+' T608 '+(sy+wob).toFixed(1)+'V328H472Z" fill="url(#gW)" opacity=".95"/>';
+   if(turb>0)h+='<rect x="472" y="'+(sy+4).toFixed(1)+'" width="136" height="'+Math.max(0,324-sy).toFixed(1)+'" fill="#fff" opacity="'+(.5*turb*(ph==='water'?Math.min(1,gp+.2):1)).toFixed(2)+'"/>'}
+  if(burnProg>0&&m){var g=ease(seg(burnProg,.15,1)),fade=1;if(!cl){if(ph==='water')fade=1-seg(t,1.2,3);else if(/^(wdone|shake|sdone|lit|end)$/.test(ph))fade=0}
+   if(fade>0)h+='<ellipse cx="'+JX+'" cy="326" rx="'+(46*g).toFixed(1)+'" ry="'+(8*g).toFixed(1)+'" fill="'+(cl?'#fff':'#f6f0df')+'" stroke="#a7b1c0" stroke-width="1.5" opacity="'+fade.toFixed(2)+'"/>'}
+  if(m&&(ph==='burn'||ph==='out')){var sk=ph==='burn'?Math.min(1,t/1.2):1-seg(t,0,1.8)*.9;
+   for(var i=0;i<16;i++){var a=((t*.45+i/16)%1),x=JX+Math.sin(i*5+a*5)*34*a+(rnd(i)-.5)*20,y=JARP[1]-24-a*100,r=5+12*a;
+    h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+(cl?'#fff':'#f5efe0')+'" stroke="#c0c9d6" stroke-width="1" opacity="'+(sk*SMK[m]*(1-a)*.75).toFixed(2)+'"/>'}}
+  h+='<path d="M464 150L470 154V322Q470 330 478 330H602Q610 330 610 322V154L616 150" fill="url(#gGl)" stroke="#5b7fa0" stroke-width="3" stroke-linejoin="round"/>';
+  h+='<rect x="'+(462+plateX).toFixed(1)+'" y="144" width="156" height="7" rx="2" fill="#cfe3f5" stroke="#5b7fa0" stroke-width="2" opacity=".95"/>';
+  h+='</g>';
+  h+=pill(JX,350,170,'Balang gas')+lab(JX,372,cl?'berisi klorin (Cl₂)':'berisi oksigen (O₂)',12);
+  if(!cl){h+=litPack(715,330);
+   if(ph==='water'){var tl=ease(seg(t,0,.7))*38;h+='<g transform="translate(612,112) rotate('+(-tl).toFixed(1)+') translate(26,0)"><path d="M-26 0V54Q-26 60 -20 60H20Q26 60 26 54V0" fill="url(#gGl)" stroke="#5b7fa0" stroke-width="3"/><path d="M-24 10H24V54Q24 58 20 58H-20Q-24 58 -24 54Z" fill="url(#gW)"/>'+lab(0,40,'H₂O',12)+'</g>';
+    if(t>.6&&t<2.5){var sy2=gp>0?328-52*gp:328;h+='<path d="M588 122Q586 140 588 150L588 '+sy2.toFixed(1)+'" stroke="#8fcbee" stroke-width="5" fill="none" opacity=".95" stroke-linecap="round"/>'}}
+   else{h+='<g transform="translate(662,270)"><path d="M-26 0V54Q-26 60 -20 60H20Q26 60 26 54V0" fill="url(#gGl)" stroke="#5b7fa0" stroke-width="3"/><path d="M-24 10H24V54Q24 58 20 58H-20Q-24 58 -24 54Z" fill="url(#gW)"/></g>'+lab(662,262,'Air suling',12)}}
+  var cp=cup(),cx=cp[0],cy=cp[1];
+  h+='<g><line x1="'+cx.toFixed(1)+'" y1="'+(cy-4).toFixed(1)+'" x2="'+(cx+22).toFixed(1)+'" y2="'+(cy-185).toFixed(1)+'" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>'+
+   '<path d="M'+(cx-17).toFixed(1)+' '+(cy-5).toFixed(1)+'A17 15 0 0 0 '+(cx+17).toFixed(1)+' '+(cy-5).toFixed(1)+'Z" fill="#aab4c3" stroke="#475569" stroke-width="2"/>'+
+   '<rect x="'+(cx+15).toFixed(1)+'" y="'+(cy-215).toFixed(1)+'" width="14" height="38" rx="6" fill="#8b5a2b" transform="rotate(6 '+(cx+22).toFixed(1)+' '+(cy-196).toFixed(1)+')"/></g>';
+  h+=lab(Math.min(cx+38,640),Math.max(14,cy-205),'Sudu balang gas',12,null,'start');
+  if(m){var onCup=ph==='heat'||ph==='ignited'||ph==='move'||(ph==='burn'&&t<B-.2)||ph==='placed';
+   if(ph==='place'){var pu=ease(t/1);h+=pieceHtml(310,lerp(324,cy-6,pu),1,m,false)}
+   else if(onCup){var s=ph==='burn'?1-.8*seg(t,0,B):1,hot=(ph==='heat'&&t>1)||ph==='ignited'||ph==='move'||ph==='burn';h+=pieceHtml(cx,cy-6,s,m,hot)}
+   else if(ph==='out'||ph==='after'||aft)h+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+(cy-8).toFixed(1)+'" rx="8" ry="3.5" fill="'+(cl?'#fff':'#e9e0cc')+'" stroke="#9aa6b6"/>';
+   var fk=0,fs=AIR[m];
+   if(ph==='heat')fk=seg(t,3,4);else if(ph==='ignited')fk=1;
+   if(ph==='move'){fk=1;fs=lerp(AIR[m],BURN[m],seg(t,1.2,1.6))}
+   if(ph==='burn'){fk=t>B-1.2?1-seg(t,B-1.2,B):1;fs=BURN[m]}
+   if(fk>0){var fy=cy-12;h+=flame(cx,fy,fs,m,t,fk);if(ph==='burn'||ph==='move')h+=sparks(cx,fy,fs*(m==='K'?1.3:1),m,t,m==='Li'?3:m==='Na'?8:12,fk)}}
+  if(st.paused)h+='<rect x="300" y="170" width="160" height="40" rx="10" fill="#1d2f5c" opacity=".85"/>'+lab(380,196,'DIJEDA',16,'#fff');
+  if(!cl&&(ph==='lit'||ph==='end'))h+=strip(ph==='end'?5.5:t,715,266,JX+25,60,318,276);
+  return h}
+ sh.onsave=function(){refresh();renderHome()};
+ st.refresh=refresh;st.draw=draw;st.sheet=sh;
+ refresh();svg.innerHTML=draw();
+ return st}
+window.__oks=Gas('oks');window.__cl=Gas('cl');
+
+/* ---------- Halaman utama, tab dan jam ---------- */
+var BLN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+function myNow(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return p}
+function todayStr(){var p=myNow();return (+p.day)+' '+BLN[+p.month-1]+' '+p.year}
+function tickClock(){var p=myNow(),H=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'],wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+ $('jam').textContent=p.hour+':'+p.minute+':'+p.second;$('tarikh').textContent=H[wd]+', '+('0'+p.day).slice(-2)+' '+BLN[+p.month-1].toUpperCase()+' '+p.year}
+var TABS=[['utama','Utama'],['air','A · Air'],['oks','B · Oksigen'],['cl','C · Klorin'],['ana','Analisis'],['atom','Atom'],['safe','Keselamatan'],['kuiz','Kuiz'],['lap','Laporan']];
+function totalDone(){return nDone('air')+nDone('oks')+nDone('cl')}
+function locked(id){if(GURU)return false;if(id==='ana'||id==='atom'||id==='kuiz')return !allExp();if(id==='lap')return !S.quiz;return false}
+var curTab='utama';
+function drawTabs(){$('tabs').innerHTML=TABS.map(function(t){var l=locked(t[0]);return '<button role="tab" data-t="'+t[0]+'" aria-selected="'+(t[0]===curTab)+'">'+t[1]+(l?'<span class="lk" aria-label="terkunci">🔒</span>':'')+'</button>'}).join('');
+ $('tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){go(b.dataset.t)}})}
+function go(id,quiet){
+ if(locked(id)){var msg=id==='lap'?'Laporan dibuka selepas anda menamatkan kuiz.':'Selesaikan ketiga-tiga eksperimen dahulu, termasuk menyimpan pemerhatian ('+totalDone()+' / 9 logam selesai).';
+  var m=$('tabmsg');if(!m){m=document.createElement('div');m.id='tabmsg';m.className='fb no noprint';m.setAttribute('aria-live','polite');$('tabs').insertAdjacentElement('afterend',m)}m.textContent=msg;return}
+ var m2=$('tabmsg');if(m2)m2.textContent='';
+ curTab=id;document.querySelectorAll('.pg').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id)});
+ drawTabs();
+ if(id==='utama')renderHome();if(id==='ana')renderAna();if(id==='atom')renderAtom();if(id==='safe')renderSafe();if(id==='kuiz')renderKuiz();if(id==='lap')renderLap();
+ if(!quiet){try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo(0,0)}}
+function ill(kind){
+ var w='<svg viewBox="0 0 200 110" role="img" aria-label="Ilustrasi">',e='</svg>';
+ if(kind==='air')return w+'<rect width="200" height="110" fill="#eaf1f8"/><rect y="92" width="200" height="18" fill="#cdb892"/><path d="M62 30V84Q62 92 70 92H130Q138 92 138 84V30" fill="#fff" fill-opacity=".5" stroke="#5b7fa0" stroke-width="3"/><path d="M64 48H136V84Q136 90 130 90H70Q64 90 64 84Z" fill="#a9d6f0"/><rect x="88" y="42" width="20" height="9" rx="3" fill="#c3cad4" stroke="#d61f45" stroke-width="2"/><circle cx="100" cy="64" r="3" fill="#fff" stroke="#5aa7d6"/><circle cx="112" cy="72" r="2.4" fill="#fff" stroke="#5aa7d6"/><circle cx="90" cy="76" r="2.4" fill="#fff" stroke="#5aa7d6"/><path d="M150 20L136 40" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>'+e;
+ if(kind==='oks')return w+'<rect width="200" height="110" fill="#eaf1f8"/><rect y="92" width="200" height="18" fill="#cdb892"/><path d="M62 38V86Q62 92 68 92H132Q138 92 138 86V38" fill="#cfe3f5" fill-opacity=".6" stroke="#5b7fa0" stroke-width="3"/><path d="M100 78C92 70 94 62 100 48C106 62 108 70 100 78Z" fill="#ffc800" stroke="#a26b00" stroke-width="2"/><path d="M100 30V70" stroke="#64748b" stroke-width="3"/><text x="100" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="#1d2f5c">O₂</text>'+e;
+ return w+'<rect width="200" height="110" fill="#eaf1f8"/><rect y="92" width="200" height="18" fill="#cdb892"/><path d="M62 38V86Q62 92 68 92H132Q138 92 138 86V38" fill="#e3ee5f" fill-opacity=".6" stroke="#5b7fa0" stroke-width="3"/><path d="M100 78C92 70 94 62 100 48C106 62 108 70 100 78Z" fill="#c9a8ff" stroke="#6d3fd0" stroke-width="2"/><path d="M100 30V70" stroke="#64748b" stroke-width="3"/><text x="100" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="#1d2f5c">Cl₂</text>'+e}
+var OBJ={air:'Mengkaji kereaktifan Li, Na dan K dengan air suling. Uji larutan dengan kertas litmus merah.',oks:'Mengkaji tindak balas Li, Na dan K yang terbakar dalam oksigen. Uji larutan hasil dengan litmus merah.',cl:'Mengkaji tindak balas Li, Na dan K dengan gas klorin. Lihat pembentukan garam klorida.'};
+function renderHome(){
+ if(!S.tarikh&&totalDone()>0){S.tarikh=todayStr();save()}
+ var nm=$('nama');if(nm&&document.activeElement!==nm)nm.value=S.nama||'';
+ var tot=totalDone();
+ $('mbar').innerHTML=['air','oks','cl'].map(function(e){return '<span><i style="width:'+(nDone(e)/3*100).toFixed(0)+'%"></i></span>'}).join('');
+ $('mtxt').textContent=tot+' / 9 logam selesai ('+Math.round(tot/9*100)+'%). Setiap eksperimen perlu Li, Na dan K, dengan pemerhatian disimpan.';
+ $('cards').innerHTML=['air','oks','cl'].map(function(e,i){var n=nDone(e),stt=n===3?'<span class="badge c">Selesai</span>':n===0?'<span class="badge">Belum Mula</span>':'<span class="badge">In Progress · '+n+'/3</span>';
+  return '<div class="card exp" style="margin:0">'+ill(e)+'<h3 style="margin:4px 0 0">'+(i+1)+'. '+EXN[e].toUpperCase()+'</h3><p class="lead" style="margin:0">'+OBJ[e]+'</p><div>'+ORD.map(function(m){return '<span class="chip'+(S.done[e][m]?' c':'')+'">'+m+(S.done[e][m]?' ✓':'')+'</span>'}).join('')+'</div><div>'+stt+'</div><button class="pri" data-go="'+e+'">MULA EKSPERIMEN</button></div>'}).join('');
+ $('cards').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+ drawTabs()}
+
+/* ---------- Analisis ---------- */
+var WATER={Li:['Bergerak perlahan di permukaan air.','Menghasilkan gelembung gas.','Tindak balas kurang cergas.'],Na:['Bergerak lebih pantas di permukaan air.','Gelembung gas lebih ketara.','Tindak balas lebih cergas berbanding litium.'],K:['Bergerak sangat pantas di permukaan air.','Gelembung gas lebih cergas.','Boleh menghasilkan nyalaan.']};
+var anaSel=null;
+var AQ=[['Apakah corak kereaktifan apabila menuruni Kumpulan 1?','Kereaktifan meningkat apabila menuruni Kumpulan 1: Li < Na < K.'],
+ ['Logam manakah paling reaktif?','Kalium (K) paling reaktif antara tiga logam yang diuji.'],
+ ['Mengapakah kereaktifan meningkat apabila menuruni kumpulan?','Bilangan petala bertambah. Elektron valens lebih jauh daripada nukleus dan kesan lindungan meningkat. Tarikan nukleus lebih lemah, jadi elektron valens lebih mudah dilepaskan.'],
+ ['Apakah hubungan antara susunan elektron dengan kereaktifan logam Kumpulan 1?','Semua mempunyai 1 elektron valens (2.1, 2.8.1, 2.8.8.1). Semakin banyak petala, semakin jauh elektron valens dan semakin mudah ia dilepaskan. Maka kereaktifan meningkat.']];
+function renderAna(){
+ var el=$('p-ana');
+ function cell(e,m){var s=S.sheets[e+'|'+m];return s&&s.d?esc(s.d):'<i style="color:var(--mut)">Rekod pemerhatian (belum direkod)</i>'}
+ var H=['Kurang cergas','Lebih cergas','Sangat cergas'];
+ var bars=ORD.map(function(m,i){var x=110+i*150,ht=[60,130,200][i],c=MT[m].c;
+  return '<g class="bar-g" tabindex="0" role="button" data-m="'+m+'" aria-label="'+MT[m].n+': '+H[i]+'" style="cursor:pointer"><rect x="'+x+'" y="'+(250-ht)+'" width="90" height="'+ht+'" rx="8" fill="'+c+'" '+(anaSel===m?'stroke="#1d2f5c" stroke-width="4"':'')+'/><text x="'+(x+45)+'" y="'+(244-ht)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2f5c">'+H[i]+'</text><text x="'+(x+45)+'" y="274" text-anchor="middle" font-size="18" font-weight="700" fill="'+c+'">'+m+'</text></g>'}).join('');
+ var det=anaSel?'<div class="note"><b>'+MT[anaSel].n+' ('+anaSel+') dengan air</b><ul style="margin:6px 0 0;padding-left:20px">'+WATER[anaSel].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+
+  (S.sheets['air|'+anaSel]&&S.sheets['air|'+anaSel].d?'<p style="margin:8px 0 0"><b>Rekod anda:</b> '+esc(S.sheets['air|'+anaSel].d)+'</p>':'')+'</div>':'<p class="lead">Klik pada bar logam untuk melihat pemerhatian eksperimen.</p>';
+ el.innerHTML='<h2>SIAPA LEBIH REAKTIF?</h2><p class="lead">Bandingkan hasil ketiga-tiga eksperimen anda.</p>'+
+ '<div class="card scroll"><table><tr><th>Sifat</th><th>Litium</th><th>Natrium</th><th>Kalium</th></tr>'+
+ '<tr><td><b>Tindak balas dengan air</b></td>'+H.map(function(t){return '<td>'+t+'</td>'}).join('')+'</tr>'+
+ '<tr><td><b>Tindak balas dengan oksigen</b></td>'+ORD.map(function(m){return '<td>'+cell('oks',m)+'</td>'}).join('')+'</tr>'+
+ '<tr><td><b>Tindak balas dengan klorin</b></td>'+ORD.map(function(m){return '<td>'+cell('cl',m)+'</td>'}).join('')+'</tr></table></div>'+
+ '<div class="card"><h3>Kereaktifan relatif dengan air</h3><svg viewBox="0 0 600 300" style="width:100%;height:auto" role="img" aria-label="Graf bar kereaktifan relatif: Li kurang daripada Na kurang daripada K"><line x1="80" y1="250" x2="580" y2="250" stroke="#1d2f5c" stroke-width="2"/><line x1="80" y1="30" x2="80" y2="250" stroke="#1d2f5c" stroke-width="2"/><text x="20" y="150" font-size="13" font-weight="700" fill="#4a5a7a" transform="rotate(-90 20 150)" text-anchor="middle">Kereaktifan relatif (kualitatif)</text>'+bars+'<text x="330" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#1d2f5c">Li &lt; Na &lt; K</text></svg>'+det+'</div>'+
+ '<div class="card"><h3>Soalan</h3>'+AQ.map(function(q,i){var a=(S.ans.ana||{})[i]||'',open=(S.ans.anaOpen||{})[i];return '<div class="sx"><label for="aq'+i+'">'+(i+1)+'. '+q[0]+'</label><textarea id="aq'+i+'" data-i="'+i+'" placeholder="Taip jawapan anda dahulu">'+esc(a)+'</textarea><div class="row" style="margin:6px 0"><button data-chk="'+i+'">Semak dengan jawapan model</button></div><div id="aa'+i+'" aria-live="polite">'+(open?'<div class="q-ans">'+q[1]+'</div>':'')+'</div></div>'}).join('')+'</div>';
+ el.querySelectorAll('.bar-g').forEach(function(g){function pick(){anaSel=g.dataset.m;renderAna()}g.onclick=pick;g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+ S.ans.ana=S.ans.ana||{};S.ans.anaOpen=S.ans.anaOpen||{};
+ el.querySelectorAll('textarea[data-i]').forEach(function(t){t.oninput=function(){S.ans.ana[t.dataset.i]=t.value;save()}});
+ el.querySelectorAll('[data-chk]').forEach(function(b){b.onclick=function(){var i=b.dataset.chk,v=(S.ans.ana[i]||'').trim();
+  if(v.length<10){$('aa'+i).innerHTML='<div class="fb no">Tulis jawapan anda dahulu (sekurang-kurangnya satu ayat).</div>';return}
+  S.ans.anaOpen[i]=true;save();$('aa'+i).innerHTML='<div class="q-ans"><b>Jawapan model:</b> '+AQ[i][1]+'</div>'}})}
+
+/* ---------- Atom ---------- */
+var A={m:'Li',step:0,t:0,lp:0,acc:0};
+var CFG={Li:[2,1],Na:[2,8,1],K:[2,8,8,1]},ZN={Li:3,Na:11,K:19},RAD=[36,68,100,132];
+var ATS=['Nukleus','Petala elektron','Elektron valens','Jarak dari nukleus','Kehilangan elektron'];
+function drawAtom(m,t,step,lp,mini){
+ var cfg=CFG[m],last=cfg.length-1,h='<defs><radialGradient id="nuc'+(mini?'m':'b')+m+'"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></radialGradient></defs>';
+ var showSh=mini||step>=2,hi=mini||step>=3;
+ if(showSh)for(var i=0;i<cfg.length;i++){var op=(i===last&&lp>0)?(1-ease(lp))*.9+.1:1;h+='<circle cx="150" cy="150" r="'+RAD[i]+'" fill="none" stroke="#8aa0b8" stroke-width="'+(mini?3:2)+'" '+(i===last&&lp>0?'stroke-dasharray="5 5"':'')+' opacity="'+op.toFixed(2)+'"/>'}
+ var vpos=null;
+ if(showSh)for(var i2=0;i2<cfg.length;i2++){var n=cfg[i2],w=1.3/Math.pow(i2+1,.8);
+  for(var j=0;j<n;j++){var ang=2*Math.PI*j/n+t*w+i2*.7,r=RAD[i2],val=(i2===last);
+   if(val&&lp>0)r=RAD[i2]+ease(lp)*150;
+   var x=150+Math.cos(ang)*r,y=150+Math.sin(ang)*r;
+   if(val){vpos=[x,y];
+    if(lp>=1)continue;
+    var col=hi?'#f97316':'#3b82f6';
+    if(hi)h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(13+3*Math.sin(t*5)).toFixed(1)+'" fill="#f97316" opacity=".25"/>';
+    h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(hi?8:6)+'" fill="'+col+'" stroke="#fff" stroke-width="2" opacity="'+(lp>0?(1-seg(lp,.75,1)).toFixed(2):1)+'"/>'}
+   else h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(mini?5:6)+'" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>'}}
+ h+='<circle cx="150" cy="150" r="'+(mini?17:19)+'" fill="url(#nuc'+(mini?'m':'b')+m+')" stroke="#b45309" stroke-width="2"/><text x="150" y="'+(mini?157:156)+'" text-anchor="middle" font-size="'+(mini?17:15)+'" font-weight="700" fill="#5b3200" font-family="Inter,system-ui,sans-serif">+'+ZN[m]+'</text>';
+ if(!mini&&step>=4&&vpos&&lp===0){h+='<line x1="150" y1="150" x2="'+vpos[0].toFixed(1)+'" y2="'+vpos[1].toFixed(1)+'" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6 5"/>';
+  var mx=(150+vpos[0])/2,my=(150+vpos[1])/2;h+='<rect x="'+(mx-46).toFixed(1)+'" y="'+(my-12).toFixed(1)+'" width="92" height="22" rx="8" fill="#fff" stroke="#f97316"/><text x="'+mx.toFixed(1)+'" y="'+(my+3).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412" font-family="Inter,system-ui,sans-serif">petala ke-'+(last+1)+'</text>'}
+ if(!mini&&step>=5&&lp>0&&vpos){var ex=clamp(vpos[0],20,280),ey=clamp(vpos[1],20,280);h+='<text x="'+ex.toFixed(1)+'" y="'+ey.toFixed(1)+'" font-size="20" font-weight="700" fill="#f97316" text-anchor="middle" opacity="'+(seg(lp,.2,.6)).toFixed(2)+'" font-family="Inter,system-ui,sans-serif">e⁻</text>';
+  h+='<rect x="96" y="12" width="108" height="30" rx="10" fill="#fff" stroke="#1d2f5c" stroke-width="2" opacity="'+seg(lp,.5,1).toFixed(2)+'"/><text x="150" y="33" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2f5c" opacity="'+seg(lp,.5,1).toFixed(2)+'" font-family="Inter,system-ui,sans-serif">'+m+'⁺ (cas +1)</text>'}
+ return h}
+function renderAtom(){
+ var el=$('p-atom');
+ el.innerHTML='<h2>Penerangan Atom: Mengapa Kereaktifan Meningkat?</h2><p class="lead">Pilih atom. Ikut lima langkah untuk melihat mengapa kereaktifan meningkat.</p>'+
+ '<div class="atoms" id="at-pick">'+ORD.map(function(m){return '<button data-m="'+m+'" aria-pressed="'+(A.m===m)+'"><svg id="am-'+m+'" viewBox="0 0 300 300" aria-hidden="true"></svg><b>'+m+' · '+MT[m].n+'</b><span>'+CFG[m].join('.')+'</span></button>'}).join('')+'</div>'+
+ '<div class="two"><div class="stage"><svg id="at-big" viewBox="0 0 300 300" role="img" aria-label="Model atom"></svg></div><div><div class="card"><h3 id="at-title"></h3><div class="ins" id="at-ins"></div><div class="row"><button id="at-prev">← Sebelum</button><button class="pri" id="at-next">Seterusnya →</button><button id="at-rst">Ulang</button></div><ol class="steps" id="at-steps"></ol></div></div></div>'+
+ '<div class="card" id="at-info"></div>'+
+ '<div class="card"><h3>Penerangan</h3><p style="margin:0">Apabila menuruni Kumpulan 1, bilangan petala elektron bertambah. Elektron valens semakin jauh daripada nukleus dan kesan lindungan meningkat. Tarikan nukleus terhadap elektron valens menjadi lebih lemah. Oleh itu, elektron valens lebih mudah dilepaskan dan kereaktifan meningkat.</p></div>';
+ el.querySelectorAll('#at-pick button').forEach(function(b){b.onclick=function(){A.m=b.dataset.m;A.step=0;A.lp=0;renderAtom()}});
+ $('at-next').onclick=function(){if(A.step<5){A.step++;A.lp=0}atomInfo()};
+ $('at-prev').onclick=function(){if(A.step>0){A.step--;A.lp=0}atomInfo()};
+ $('at-rst').onclick=function(){A.step=0;A.lp=0;atomInfo()};
+ atomInfo()}
+function atomInfo(){if(!$('at-title'))return;var m=A.m,c=CFG[m],ins=['Tekan Seterusnya untuk bermula. Mula-mula, lihat nukleus.','Langkah 1: Nukleus mengandungi proton. Cas nukleus ialah +'+ZN[m]+'.','Langkah 2: Elektron berada dalam petala. Susunan elektron '+c.join('.')+'.','Langkah 3: Elektron valens ialah elektron pada petala terluar. Ia berwarna oren.','Langkah 4: Lihat jarak elektron valens daripada nukleus: petala ke-'+c.length+'.','Langkah 5: Atom melepaskan elektron valens. Elektron dari petala terluar, bukan petala dalam.'][A.step];
+ $('at-title').textContent=MT[m].n+' ('+m+'): '+c.join('.');$('at-ins').textContent=ins;
+ $('at-steps').innerHTML=ATS.map(function(t,i){return '<li class="'+(A.step>i+1?'ok':A.step===i+1?'now':'')+'">'+t+'</li>'}).join('');
+ $('at-prev').classList.toggle('dis',A.step===0);$('at-next').classList.toggle('dis',A.step===5);
+ var inf='';
+ if(A.step>=4)inf+='<h3>Jarak elektron valens (relatif)</h3>'+ORD.map(function(x){var n=CFG[x].length;return '<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><b style="width:28px">'+x+'</b><div style="flex:1;background:var(--line);border-radius:6px;height:16px"><div style="width:'+(RAD[n-1]/132*100)+'%;height:100%;background:'+(x===m?'#f97316':'#9fb2c8')+';border-radius:6px"></div></div><span style="width:78px;font-size:14px">petala ke-'+n+'</span></div>'}).join('');
+ if(A.step>=5)inf+='<div class="eqb" style="margin-top:10px">'+m+' → '+m+'⁺ + e⁻</div><div class="note">Atom '+m+' melepaskan 1 elektron dari petala terluar (petala ke-'+c.length+'). Petala dalam tidak berubah. Ion '+m+'⁺ bercas +1 ('+ZN[m]+' proton, '+(ZN[m]-1)+' elektron). Susunan elektron ion: '+c.slice(0,-1).join('.')+'.</div>';
+ $('at-info').style.display=inf?'':'none';$('at-info').innerHTML=inf;
+ A.lp=0}
+function atomTick(dt){if(!$('p-atom').classList.contains('on')||!$('at-big'))return;A.t+=dt;if(A.step===5&&A.lp<1)A.lp=Math.min(1,A.lp+dt/2.4);
+ A.acc+=dt;if(A.acc<1/30)return;A.acc=0;
+ $('at-big').innerHTML=drawAtom(A.m,A.t,A.step,A.step===5?A.lp:0,false);
+ ORD.forEach(function(m){var e=$('am-'+m);if(e)e.innerHTML=drawAtom(m,A.t,3,0,true)})}
+
+/* ---------- Keselamatan ---------- */
+function renderSafe(){
+ var L=[['🔥','Logam Kumpulan 1 bertindak balas dengan air dan boleh menyebabkan kebakaran.'],['🧑‍🏫','Logam Kumpulan 1 perlu dikendalikan oleh guru yang terlatih.'],['☣️','Gas klorin ialah gas toksik.'],['🥽','Eksperimen sebenar memerlukan langkah keselamatan yang ketat.'],['💻','Simulasi maya tidak memerlukan pengendalian bahan kimia sebenar.']];
+ $('p-safe').innerHTML='<h2>Keselamatan Makmal</h2><p class="lead">Baca peringatan ini sebelum dan selepas eksperimen maya.</p><div class="card"><ul class="safe" style="list-style:none;padding:0;margin:0">'+L.map(function(x){return '<li style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:26px;line-height:1.2" aria-hidden="true">'+x[0]+'</span><span>'+x[1]+'</span></li>'}).join('')+'</ul></div>'+
+ '<div class="note warnbox">Modul ini simulasi. Eksperimen sebenar hanya boleh dijalankan oleh guru terlatih di makmal yang selamat.</div>'+
+ '<div class="row"><button class="pri" id="safe-ok"'+(S.safe?' disabled':'')+'>'+(S.safe?'Anda sudah membaca peringatan ini ✓':'Saya sudah baca peringatan ini')+'</button></div>';
+ $('safe-ok').onclick=function(){S.safe=true;save();renderSafe()}}
+
+/* ---------- Kuiz ---------- */
+var QZ=[
+ ['Apakah pemerhatian bagi litium apabila dimasukkan ke dalam air?','Bergerak perlahan di permukaan air dan menghasilkan gelembung gas.',['Bergerak sangat pantas dan terbakar dengan nyalaan ungu muda.','Tenggelam ke dasar bikar tanpa sebarang gelembung.','Meletup dengan serta-merta.'],'Litium paling kurang reaktif antara tiga logam. Ia bergerak perlahan dan gas hidrogen terbebas sebagai gelembung.'],
+ ['Bagaimanakah tindak balas natrium dengan air berbanding litium?','Lebih cergas: bergerak lebih pantas dan gelembung gas lebih ketara.',['Kurang cergas: bergerak lebih perlahan.','Sama cergas dengan litium.','Tiada tindak balas berlaku.'],'Natrium lebih reaktif daripada litium kerana ia berada di bawah litium dalam Kumpulan 1.'],
+ ['Apakah pemerhatian bagi kalium dalam air?','Bergerak sangat pantas, gelembung gas cergas dan boleh menyala.',['Bergerak perlahan tanpa gelembung gas.','Tenggelam dengan senyap.','Larut tanpa menghasilkan gas.'],'Kalium paling reaktif antara tiga logam. Tindak balasnya sangat cergas dan boleh menghasilkan nyalaan.'],
+ ['Kertas litmus merah dimasukkan ke dalam larutan selepas natrium bertindak balas dengan air. Apakah pemerhatian?','Bertukar menjadi biru.',['Kekal merah.','Bertukar menjadi kuning.','Menjadi tidak berwarna.'],'Larutan natrium hidroksida bersifat alkali. Alkali menukar litmus merah kepada biru.'],
+ ['Apakah hasil tindak balas kalium dengan air?','Kalium hidroksida dan gas hidrogen.',['Kalium oksida dan gas oksigen.','Kalium klorida dan gas hidrogen.','Kalium hidroksida dan gas oksigen.'],'2K + 2H₂O → 2KOH + H₂. Gas yang terbebas ialah hidrogen, bukan oksigen.'],
+ ['Apakah warna nyalaan semasa natrium terbakar dalam oksigen?','Kuning.',['Merah.','Ungu muda (lilac).','Hijau.'],'Litium: merah. Natrium: kuning. Kalium: ungu muda (lilac).'],
+ ['Hasil pembakaran litium dalam oksigen dilarutkan dalam air, lalu diuji dengan kertas litmus merah. Apakah keputusan?','Litmus merah bertukar biru kerana larutan bersifat alkali.',['Litmus merah kekal merah kerana larutan bersifat asid.','Litmus merah bertukar biru kerana larutan bersifat asid.','Litmus merah menjadi putih kerana larutan neutral.'],'Li₂O larut dalam air: Li₂O + H₂O → 2LiOH. LiOH ialah alkali.'],
+ ['Persamaan manakah betul bagi tindak balas natrium dengan klorin?','2Na + Cl₂ → 2NaCl',['Na + Cl₂ → NaCl₂','2Na + Cl₂ → Na₂Cl','Na + Cl → NaCl'],'Klorin ialah molekul diatom (Cl₂). Persamaan perlu seimbang: 2 atom Na, 2 atom Cl.'],
+ ['Dalam natrium klorida, apakah cas ion natrium dan ion klorida?','Na⁺ dan Cl⁻',['Na⁻ dan Cl⁺','Na²⁺ dan Cl²⁻','Na⁺ dan Cl⁺'],'Na melepaskan 1 elektron menjadi Na⁺. Cl menerima 1 elektron menjadi Cl⁻.'],
+ ['Apakah perubahan kereaktifan logam Kumpulan 1 apabila menuruni kumpulan?','Semakin meningkat.',['Semakin berkurang.','Tidak berubah.','Meningkat kemudian berkurang.'],'Li < Na < K. Kereaktifan meningkat menuruni Kumpulan 1.'],
+ ['Susunan elektron kalium ialah 2.8.8.1. Bagaimanakah ini menerangkan kereaktifan kalium?','Elektron valens berada pada petala ke-4, jauh daripada nukleus, jadi mudah dilepaskan.',['Kalium mempunyai 8 elektron valens.','Kalium mempunyai petala terluar yang penuh.','Elektron valens kalium paling hampir dengan nukleus.'],'Kalium hanya ada 1 elektron valens pada petala ke-4. Elektron itu jauh dan mudah dilepaskan.'],
+ ['Mengapakah elektron valens lebih mudah dilepaskan apabila menuruni Kumpulan 1?','Elektron valens lebih jauh daripada nukleus dan tarikan nukleus lebih lemah.',['Bilangan petala berkurang.','Tarikan nukleus terhadap elektron valens bertambah kuat.','Bilangan elektron valens bertambah.'],'Petala bertambah, jarak bertambah dan kesan lindungan meningkat. Tarikan nukleus menjadi lebih lemah.'],
+ ['Apabila atom litium menjadi ion Li⁺, elektron dilepaskan daripada petala yang mana?','Petala terluar (petala kedua).',['Petala pertama (paling dalam).','Kedua-dua petala serentak.','Nukleus.'],'Atom hanya melepaskan elektron valens dari petala terluar. Li (2.1) menjadi Li⁺ (2).']];
+var qz=null;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function newQuiz(){qz={i:0,s:0,sel:-1,done:false,Q:QZ.map(function(q){var o=shuffle([q[1]].concat(q[2]));return {q:q[0],o:o,a:o.indexOf(q[1]),e:q[3]}})}}
+function renderKuiz(){
+ var el=$('p-kuiz');
+ if(!qz){if(S.quiz){el.innerHTML='<h2>Kuiz: Misi Kereaktifan</h2><div class="card"><div class="big">'+S.quiz.score+' / '+S.quiz.total+' ('+S.quiz.pct+'%)</div><p class="lead">Markah kuiz terakhir anda.</p><div class="row"><button class="pri" id="qz-again">CUBA LAGI</button><button id="qz-lap">Lihat laporan</button></div></div>';
+  $('qz-again').onclick=function(){newQuiz();renderKuiz()};$('qz-lap').onclick=function(){go('lap')};return}
+  newQuiz()}
+ if(qz.done){var pct=Math.round(qz.s/qz.Q.length*100);
+  el.innerHTML='<h2>Kuiz: Misi Kereaktifan</h2><div class="card"><div class="bar" style="margin-bottom:10px"><span><i style="width:100%"></i></span></div><div class="big">Markah: '+qz.s+' / '+qz.Q.length+' ('+pct+'%)</div><p class="lead">'+(pct>=80?'Cemerlang. Anda faham kereaktifan Kumpulan 1.':pct>=50?'Baik. Ulang bahagian yang kurang jelas dalam eksperimen dan atom.':'Cuba lagi. Ulang eksperimen dan lihat bahagian Atom.')+'</p><div class="row"><button class="pri" id="qz-again">CUBA LAGI</button><button id="qz-lap">Lihat laporan</button></div></div>';
+  $('qz-again').onclick=function(){newQuiz();renderKuiz()};$('qz-lap').onclick=function(){go('lap')};return}
+ var q=qz.Q[qz.i],n=qz.Q.length;
+ el.innerHTML='<h2>Kuiz: Misi Kereaktifan</h2><div class="card"><div class="bar" style="margin-bottom:8px"><span><i style="width:'+(qz.i/n*100)+'%"></i></span></div><div class="row" style="margin:0 0 6px;justify-content:space-between"><b>Soalan '+(qz.i+1)+' / '+n+'</b><b>Markah: '+qz.s+'</b></div><p style="margin:0 0 6px;font-weight:600">'+q.q+'</p>'+
+ q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'"><b>'+String.fromCharCode(65+i)+'.</b> '+o+'</button>'}).join('')+'<div class="fb" id="qz-fb" aria-live="polite"></div><div id="qz-ex"></div><div class="row"><button class="pri dis" id="qz-next">'+(qz.i===n-1?'Lihat markah':'Soalan seterusnya')+'</button></div></div>';
+ qz.sel=-1;
+ el.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(qz.sel>=0)return;var i=+b.dataset.i;qz.sel=i;
+  el.querySelectorAll('.opt').forEach(function(x){x.disabled=true});
+  b.classList.add(i===q.a?'good':'bad');if(i!==q.a)el.querySelectorAll('.opt')[q.a].classList.add('good');
+  if(i===q.a)qz.s++;
+  $('qz-fb').className='fb '+(i===q.a?'ok':'no');$('qz-fb').textContent=i===q.a?'Betul!':'Belum betul. Jawapan betul ditandakan hijau.';
+  $('qz-ex').innerHTML='<div class="note">'+q.e+'</div>';$('qz-next').classList.remove('dis')}});
+ $('qz-next').onclick=function(){if(qz.sel<0){$('qz-fb').className='fb no';$('qz-fb').textContent='Pilih satu jawapan dahulu.';return}
+  if(qz.i===n-1){qz.done=true;var pct=Math.round(qz.s/n*100);S.quiz={score:qz.s,total:n,pct:pct,date:todayStr()};save();drawTabs()}else qz.i++;renderKuiz()}}
+
+/* ---------- Laporan ---------- */
+var repOpen=false;
+function renderLap(){
+ var q=S.quiz,el=$('p-lap'),tot=totalDone();
+ var rows=['air','oks','cl'].map(function(e){var n=nDone(e);return '<tr><td>'+EXN[e]+'</td><td>'+(n===3?'<span class="badge c">Selesai</span>':'<span class="badge">'+n+'/3 logam</span>')+'</td></tr>'}).join('');
+ el.innerHTML='<h2>LAPORAN MAKMAL MAYA KUMPULAN 1</h2><div class="card"><div class="scroll"><table class="sheet">'+
+  '<tr><td>Nama pelajar</td><td><input type="text" id="lap-nama" value="'+esc(S.nama||'')+'" placeholder="Taip nama anda" maxlength="60"></td></tr>'+
+  '<tr><td>Tarikh eksperimen</td><td>'+esc(S.tarikh||todayStr())+'</td></tr>'+
+  '<tr><td>Eksperimen diselesaikan</td><td><table>'+rows+'</table></td></tr>'+
+  '<tr><td>Markah kuiz</td><td>'+(q?q.score+' / '+q.total:'Belum dijawab')+'</td></tr>'+
+  '<tr><td>Peratus pencapaian</td><td>'+(q?'<b>'+q.pct+'%</b>':'-')+'</td></tr>'+
+  '<tr><td>Kesimpulan pembelajaran</td><td><ul style="margin:0;padding-left:18px"><li>Kereaktifan logam Kumpulan 1 meningkat apabila menuruni kumpulan: Li &lt; Na &lt; K.</li><li>Logam Kumpulan 1 bertindak balas dengan air membentuk hidroksida logam (alkali) dan gas hidrogen: 2M + 2H₂O → 2MOH + H₂.</li><li>Logam Kumpulan 1 bertindak balas dengan klorin membentuk garam klorida: 2M + Cl₂ → 2MCl.</li><li>Menuruni kumpulan, bilangan petala bertambah, elektron valens lebih jauh dan tarikan nukleus lebih lemah, jadi elektron valens lebih mudah dilepaskan.</li></ul></td></tr></table></div></div>'+
+  (repOpen?'<div class="card"><h3>Rekod pemerhatian</h3>'+['air','oks','cl'].map(function(e){return '<h3 style="font-size:16px;margin-top:10px">'+EXN[e]+'</h3>'+reportOf(e)}).join('')+'</div>':'')+
+  '<div class="row noprint"><button class="pri" id="lap-view">LIHAT LAPORAN</button><button id="lap-print">CETAK LAPORAN</button><button id="lap-retake">ULANG KUIZ</button><button id="lap-back">KEMBALI KE MAKMAL MAYA</button></div>';
+ $('lap-nama').oninput=function(){S.nama=this.value;save()};
+ $('lap-view').onclick=function(){repOpen=!repOpen;renderLap()};
+ $('lap-print').onclick=function(){repOpen=true;renderLap();setTimeout(function(){window.print()},60)};
+ $('lap-retake').onclick=function(){newQuiz();go('kuiz')};
+ $('lap-back').onclick=function(){go('utama')}}
+
+/* ---------- Mula ---------- */
+$('nama').oninput=function(){S.nama=this.value;save()};
+$('go-safe').onclick=function(){go('safe')};
+var ra=$('reset-all'),raT=null;
+ra.onclick=function(){if(!raT){ra.textContent='Tekan sekali lagi untuk padam semua rekod';raT=setTimeout(function(){raT=null;ra.textContent='Padam semua rekod'},4000);return}
+ clearTimeout(raT);try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+if(GURU)$('guru').hidden=false;
+var last=performance.now(),frame=0;
+function loop(now){var dt=Math.min(.1,(now-last)/1000);last=now;
+ if(!document.hidden){ST.forEach(function(s){if(s.sec.classList.contains('on'))s.tick(dt)});atomTick(dt)}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+tickClock();setInterval(tickClock,1000);
+var h0=(location.hash||'').slice(1);
+renderHome();
+if(h0&&TABS.some(function(t){return t[0]===h0}))go(h0,true);
+window.__lab={S:S,go:go,ST:ST,A:A,QZ:QZ,getQz:function(){return qz}};
+})();
+</script>
+<script src="../tema-sidebar.js"></script>
+</body>
+</html>
