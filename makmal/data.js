@@ -52,6 +52,9 @@ const SIMULASI=[
  {bab:'T4B2',tajuk:'Isotope Mission: Bagaimana Isotop Mengubah Kehidupan Kita?',sub:'2.4 Isotop dan Penggunaannya',
   ringkas:'Selesaikan 8 misi dunia sebenar, kenali 8 isotop, padankan isotop dengan aplikasi, tonton animasi dan jawab cabaran berpemasa.',
   fail:'sims/isotope-mission.html',warna:'#0b1f3a',simbol:'⁶⁰₂₇Co ¹³¹₅₃I',kuiz:'sims/isotope-mission.html#cabaran'},
+ {bab:'T4B4',tajuk:'Peneroka Kumpulan 1: Mengapakah Kereaktifan Meningkat?',sub:'Sifat Fizik dan Sifat Kimia Unsur Kumpulan 1',
+  ringkas:'Terokai saiz atom, elektron valens, ikatan logam, takat lebur dan takat didih Li, Na dan K. Panaskan logam, lihat tindak balas dengan air, oksigen dan klorin, dan jawab Misi Kumpulan 1.',
+  fail:'sims/peneroka-kumpulan1.html',warna:'#0b6b63',simbol:'Li  Na  K',kuiz:'sims/peneroka-kumpulan1.html'},
  {bab:'T4B2',tajuk:'Struktur Atom: Lukis 20 Unsur Pertama',sub:'2.3 Struktur Atom (Aktiviti 2.6)',
   ringkas:'Pilih unsur, tulis perwakilan piawai dan susunan elektron, kemudian lukis rajah struktur atom dengan proton, neutron dan elektron. Semak jawapan dan lihat semua 20 unsur.',
   fail:'sims/struktur-atom.html',warna:'#1b4fb8',simbol:'²³₁₁Na  2.8.1',kuiz:'sims/struktur-atom.html'}
