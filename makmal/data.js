@@ -67,6 +67,7 @@ const SIMULASI=[
    Tambah: letak fail dalam eksperimen/, kemudian salin contoh ini:
    {bab:'T4B6',tajuk:'Pentitratan Asid-Bes',sub:'6.x ...',ringkas:'...',fail:'eksperimen/pentitratan.html',warna:'#6d4fc2',simbol:'HCl + NaOH'}, */
 const EKSPERIMEN=[
+ {bab:'T5B1',tajuk:'Eksperimen Maya 3D: Pemindahan Elektron pada Suatu Jarak',sub:'1.1 Pengoksidaan dan Penurunan',ringkas:'Tiub-U 3D (Rajah 1.2): KI, KMnO₄ dan H₂SO₄. Ikut 6 langkah, lihat elektron dalam wayar, ujian kanji dan kuiz 8 soalan.',fail:'eksperimen/redoks-3d.html',warna:'#6d4fc2',simbol:'I⁻ → MnO₄⁻',kuiz:'eksperimen/redoks-3d.html#kuiz'},
  {bab:'T4B4',tajuk:'Mengkaji Sifat Kimia Unsur Kumpulan 1',sub:'Eksperimen 4.1 · Group 1 Virtual Lab',
   ringkas:'Uji litium, natrium dan kalium dengan air, oksigen dan klorin. Rekod pemerhatian, bandingkan kereaktifan, kaitkan dengan susunan elektron dan jawab kuiz.',
   fail:'eksperimen/kumpulan1.html',warna:'#0b6b63',simbol:'Li Na K'}

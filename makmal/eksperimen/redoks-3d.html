@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eksperimen Maya 3D: Pemindahan Elektron pada Suatu Jarak – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Makmal kimia maya 3D untuk Tingkatan 5 KSSM Bab 1 Keseimbangan Redoks. Eksperimen pemindahan elektron pada suatu jarak dengan tiub-U kaca, asid sulfurik, larutan kalium iodida dan kalium manganat(VII), elektrod karbon, wayar, klip buaya dan galvanometer analog. Prosedur enam langkah, elektron biru bergerak dalam wayar, perubahan warna larutan, ujian kanji, pandangan molekul dan kuiz lapan soalan. Putar, zum dan jeda eksperimen.">
+<style>@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}</style>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4fd,#120d22);--card:light-dark(#ffffff,#1c1533);--ink:light-dark(#0b1f3a,#ece8f7);--mut:light-dark(#4f5873,#b4abd0);
+--line:light-dark(#e3daf4,#342a57);--navy:#0b1f3a;--tq:#14b8b0;--tqt:light-dark(#0a7f7a,#4fdcd4);--tqs:light-dark(#dff6f4,#0f3b45);
+--pu:light-dark(#6d4fc2,#b9a4f5);--pus:light-dark(#efe9fb,#2a2048);
+--bad:light-dark(#b42318,#ff8a80);--bads:light-dark(#fdecea,#3b1a1a);--ok:light-dark(#137a3a,#5fd98c);--oks:light-dark(#e3f6ea,#123a24);--el:#2f6dff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+h1,h2,h3{line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--tq)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--tq);border-color:var(--tq);color:#04231f}
+button.danger{border-color:#e0412b66}
+button[aria-pressed=true]{border-color:var(--tq);box-shadow:0 0 0 2px var(--tq) inset;background:var(--tqs)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 16px;width:100%}
+header{background:var(--navy);color:#fff;padding:22px 0 0}
+header .brand{font-weight:700;font-size:20px;color:#7fe6df}
+header .sub{font-size:14px;color:#c4d6ea}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.clock{text-align:right;background:#ffffff14;border:1px solid #ffffff2a;border-radius:12px;padding:8px 14px}
+.clock b{display:block;font-size:26px;font-variant-numeric:tabular-nums;color:#fff;line-height:1.1}
+.clock span{font-size:14px;font-weight:600;color:#c4d6ea}
+@media(max-width:600px){.clock{text-align:left;width:100%}}
+header h1{font-size:clamp(22px,3.6vw,36px);margin:10px 0 4px}
+header .tag{font-size:clamp(15px,2vw,19px);color:#7fe6df;font-weight:600}
+header .obj{font-size:14px;color:#c4d6ea;margin:4px 0 12px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#d8e6f3;text-decoration:none;padding:12px 14px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px}
+nav a.back{color:#7fe6df}
+nav a:hover{background:#ffffff14}
+main.wrap{flex:1;padding-bottom:40px}
+section{margin-top:26px;scroll-margin-top:12px}
+section>h2{font-size:clamp(22px,3vw,28px);margin-bottom:4px}
+.lead{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.ttl{font-weight:700;font-size:13px;letter-spacing:.05em;color:var(--tqt);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.modes button{min-height:46px}
+.lab3d{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;align-items:start}
+@media(max-width:1060px){.lab3d{grid-template-columns:minmax(0,1fr)}}
+.stagebox{position:relative;border-radius:18px;overflow:hidden;background:#d9d3e8;border:1px solid var(--line);aspect-ratio:16/10;min-height:400px;touch-action:none}
+@media(max-width:1060px){.stagebox{aspect-ratio:4/3}}
+@media(max-width:640px){.stagebox{aspect-ratio:auto;height:min(78vh,560px);min-height:420px}}
+.stagebox canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stagebox canvas:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;will-change:transform}
+.lb .dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#0b1f3a;border:2px solid #fff;left:-4.5px;top:-4.5px;box-shadow:0 0 0 1px #0b1f3a55}
+.lb .ln{position:absolute;height:1.5px;background:#0b1f3acc;transform-origin:0 50%;left:0;top:-.75px}
+.lb .tx{position:absolute;white-space:nowrap;background:#ffffffee;color:#0b1f3a;border:1.5px solid #0b1f3a;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:600;line-height:1.3;box-shadow:0 2px 8px #0b1f3a30}
+.lb.neg .tx{border-color:#b42318;color:#8f1a10;background:#fff4f2}.lb.neg .dot{background:#b42318}.lb.neg .ln{background:#b42318}
+.lb.pos .tx{border-color:#1f4fc0;color:#143a96;background:#f1f5ff}.lb.pos .dot{background:#1f4fc0}.lb.pos .ln{background:#1f4fc0}
+.lb.el .tx{border-color:#2f6dff;color:#143a96;background:#eef3ff}.lb.el .dot{background:#2f6dff}.lb.el .ln{background:#2f6dff}
+.lb.ok .tx{border-color:#137a3a;color:#0d5a2a;background:#e9f8ef;font-size:14px;font-weight:700}.lb.ok .dot{background:#137a3a}.lb.ok .ln{background:#137a3a}
+.hud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.hud div{background:#0b1f3acc;color:#fff;border-radius:10px;padding:5px 11px;font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
+.hud b{font-variant-numeric:tabular-nums;color:#7fe6df}
+.tools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.tools button{min-height:44px;min-width:44px;padding:4px 8px;background:#ffffffe8;color:#0b1f3a;border-color:#ffffff;font-size:18px;line-height:1;backdrop-filter:blur(4px)}
+.tools button[aria-pressed=true]{background:var(--tqs);color:#04231f}
+.sm .tx{font-size:10.5px!important;padding:3px 6px!important;line-height:1.25}
+.legend{position:absolute;left:10px;bottom:10px;background:#ffffffee;color:#0b1f3a;border-radius:12px;padding:8px 12px;font-size:12.5px;display:none;max-width:min(330px,70%);box-shadow:0 2px 10px #0b1f3a30}
+.legend.on{display:block}
+.legend div{display:flex;align-items:center;gap:7px;margin:2px 0}
+.legend i{width:13px;height:13px;border-radius:50%;flex:none;border:1px solid #0003}
+.obsp{position:absolute;left:10px;right:10px;bottom:10px;background:#ffffffef;color:#0b1f3a;border-radius:14px;padding:10px 14px;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px;box-shadow:0 2px 12px #0b1f3a40}
+.obsp.on{display:grid}
+@media(max-width:700px){.obsp{grid-template-columns:minmax(0,1fr);gap:6px;font-size:12px;padding:8px 10px}}
+.obsp h4{margin:0 0 4px;font-size:12px;letter-spacing:.05em;color:#0a7f7a}
+.sw{display:flex;align-items:center;gap:6px;margin:3px 0}
+.sw i{width:34px;height:20px;border-radius:6px;border:1px solid #0b1f3a55;flex:none}
+.toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#0b1f3af2;color:#fff;border-radius:12px;padding:9px 16px;font-size:14px;font-weight:600;max-width:min(560px,92%);text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.badge{position:absolute;left:50%;top:14px;transform:translateX(-50%) scale(.9);background:#137a3a;color:#fff;border-radius:14px;padding:10px 18px;font-weight:700;font-size:clamp(14px,2vw,19px);opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;text-align:center;box-shadow:0 6px 24px #137a3a66}
+.badge.on{opacity:1;transform:translateX(-50%) scale(1)}
+.nogl,.loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#d9d3e8;color:#0b1f3a;font-weight:600}
+.nogl[hidden],.loading[hidden]{display:none}
+.status{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--tq);border-radius:12px;padding:10px 14px;min-height:64px}
+.status small{font-weight:700;color:var(--tqt);letter-spacing:.05em}
+.status p{margin:2px 0 0}
+.side{display:grid;gap:12px}
+.steps{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;padding:7px 9px;border-radius:10px;border:1.5px solid var(--line);font-size:14.5px;line-height:1.4}
+.steps li b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px}
+.steps li.cur{border-color:var(--tq);background:var(--tqs)}
+.steps li.cur b{background:var(--tq);color:#04231f}
+.steps li.done b{background:var(--ok);color:#fff}
+.steps li.done{opacity:.8}
+.steps li.next{border-style:dashed;border-color:var(--tq)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{flex:1 1 auto}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctl button{font-size:14px;padding:6px 8px}
+.chk{display:grid;gap:2px;margin-top:8px}
+.chk label{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer;font-size:14.5px}
+.chk input{width:18px;height:18px;accent-color:var(--tq)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.eqbox{display:grid;gap:8px}
+.eqbox .e{border-radius:10px;padding:8px 10px;font-family:"Cambria Math","STIX Two Math",Inter,serif;font-size:16.5px;font-weight:600}
+.eqbox .e small{display:block;font-family:Inter,system-ui,sans-serif;font-size:12px;letter-spacing:.05em;margin-bottom:2px}
+.eqbox .x{background:#fdecea;color:#7a160d}.eqbox .y{background:#e8eefc;color:#12358a}.eqbox .t{background:var(--tqs);color:var(--ink)}
+.eqbox p{margin:0;font-size:13.5px;font-family:Inter,system-ui,sans-serif;font-weight:400;color:var(--ink)}
+.expl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.expl2{grid-template-columns:minmax(0,1fr)}}
+.q{max-width:860px}
+.qbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mut);font-weight:600;margin-bottom:8px}
+.qtxt{font-size:clamp(18px,2.4vw,22px);font-weight:700;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font-weight:500;min-height:48px}
+.opts button.right{border-color:var(--ok);background:var(--oks)}
+.opts button.wrong{border-color:var(--bad);background:var(--bads)}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:15.5px}
+.fb.ok{background:var(--oks);border:2px solid var(--ok)}.fb.bad{background:var(--bads);border:2px solid var(--bad)}
+.fb b.h{display:block;margin-bottom:2px}
+.score{font-size:20px;font-weight:700}
+.review li{margin:6px 0}
+footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+sub,sup{line-height:0}
+@media(prefers-reduced-motion:reduce){.toast,.badge{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div><div class="brand">KIMIA</div><div class="sub">INTERACTIVE LEARNING HUB · Pusat Pembelajaran Digital Kimia SPM</div></div>
+   <div class="clock"><b id="clkT">--:--:--</b><span id="clkD">&nbsp;</span></div></div>
+  <h1>Eksperimen Maya 3D: Pemindahan Elektron pada Suatu Jarak</h1>
+  <div class="tag">Redox Electron Transfer Lab · Rajah 1.2</div>
+  <p class="obj">Tingkatan 5 · Bab 1: Keseimbangan Redoks · Aktiviti Makmal 1A</p>
+  <nav>
+   <a href="../eksperimen.html" class="back">← Eksperimen Maya</a>
+   <a href="#makmal">Makmal 3D</a>
+   <a href="#penerangan">Penerangan</a>
+   <a href="#kuiz">Kuiz</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+<section id="makmal" style="margin-top:20px">
+ <div class="modes" role="group" aria-label="Mod paparan">
+  <button data-mode="A" aria-pressed="true">A. Pandangan Eksperimen Biasa</button>
+  <button data-mode="B" aria-pressed="false">B. Pandangan Pergerakan Elektron</button>
+  <button data-mode="C" aria-pressed="false">C. Pandangan Molekul</button>
+  <button data-mode="D" aria-pressed="false">D. Pandangan Pemerhatian</button>
+ </div>
+ <div class="lab3d">
+  <div>
+   <div class="stagebox" id="stage">
+    <canvas id="cv" aria-label="Susunan radas 3D: tiub-U, elektrod karbon, wayar dan galvanometer. Seret untuk memutar."></canvas>
+    <div id="labels"></div>
+    <div class="hud"><div>Langkah <b id="hStep">0</b> / 6</div><div>Masa eksperimen <b id="hTime">00:00</b> min</div></div>
+    <div class="tools" role="group" aria-label="Kawalan kamera">
+     <button id="tZin" aria-label="Zum masuk" title="Zum masuk">＋</button>
+     <button id="tZout" aria-label="Zum keluar" title="Zum keluar">－</button>
+     <button id="tL" aria-label="Putar ke kiri" title="Putar ke kiri (tahan)">⟲</button>
+     <button id="tR" aria-label="Putar ke kanan" title="Putar ke kanan (tahan)">⟳</button>
+     <button id="tAuto" aria-pressed="false" aria-label="Putar automatik" title="Putar automatik">⟳⟳</button>
+     <button id="tView" aria-label="Set semula pandangan" title="Set semula pandangan">◎</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="obsp" id="obsp"></div>
+    <div class="badge" id="badge">KEHADIRAN IODIN DISAHKAN.</div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="loading" id="loading">Memuatkan makmal 3D…</div>
+    <div class="nogl" id="nogl" hidden><div><b>Makmal 3D tidak dapat dipaparkan.</b><p>Pelayar ini tidak menyokong WebGL, atau sambungan internet tidak dapat memuat pustaka 3D. Cuba pelayar lain atau buka simulasi 2D.</p></div></div>
+   </div>
+   <div class="status" aria-live="polite"><small id="stLbl">SEDIA</small><p id="stTxt">Tekan NEXT untuk memulakan Langkah 1.</p></div>
+  </div>
+  <aside class="side">
+   <div class="card">
+    <div class="ttl"><span>PROSEDUR EKSPERIMEN</span></div>
+    <ol class="steps" id="steps"></ol>
+    <div class="row"><button id="bBack">◀ SEBELUM</button><button id="bNext" class="primary">NEXT ▶</button></div>
+    <p class="hint" id="stNote"></p>
+   </div>
+   <div class="card">
+    <div class="ttl"><span>KAWALAN EKSPERIMEN</span></div>
+    <div class="ctl">
+     <button id="bPlay">⏸ Jeda</button>
+     <button id="bReset" class="danger">↺ Reset</button>
+     <button id="bSlow" aria-pressed="false">🐢 Gerakan perlahan</button>
+     <button id="bFF" aria-pressed="false">⏩ Lajak masa</button>
+    </div>
+    <div class="chk">
+     <label><input type="checkbox" id="cE"> Tunjuk pergerakan elektron</label>
+     <label><input type="checkbox" id="cI"> Tunjuk pergerakan ion</label>
+     <label><input type="checkbox" id="cL" checked> Tunjuk label</label>
+     <label><input type="checkbox" id="cQ"> Tunjuk persamaan molekul</label>
+    </div>
+    <p class="hint">Masa eksperimen dipercepat 24 kali. Dalam makmal sebenar, perubahan warna lebih perlahan.</p>
+   </div>
+   <div class="card" id="eqCard" hidden>
+    <div class="ttl"><span>PERSAMAAN</span></div>
+    <div class="eqbox">
+     <div class="e x"><small>ELEKTROD X · PENGOKSIDAAN</small>2I⁻ → I₂ + 2e⁻</div>
+     <div class="e y"><small>ELEKTROD Y · PENURUNAN</small>MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</div>
+     <div class="e t"><small>PERSAMAAN ION KESELURUHAN</small>2MnO₄⁻ + 16H⁺ + 10I⁻ → 2Mn²⁺ + 8H₂O + 5I₂<p>Darab pengoksidaan dengan 5 dan penurunan dengan 2. Sepuluh elektron dibebaskan dan sepuluh elektron diterima.</p></div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="ttl"><span>UJIAN KANJI</span></div>
+    <button id="bStarch" class="primary" style="width:100%" disabled>🧪 UJIAN KANJI</button>
+    <p class="hint" id="stH">Tersedia selepas eksperimen berjalan 30 minit. Gunakan Lajak masa untuk mempercepatkannya.</p>
+    <p class="hint" id="stRes" hidden></p>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section id="penerangan">
+ <h2>Penerangan Elektrod</h2>
+ <p class="lead">Baca bersama pemerhatian dalam makmal 3D selepas Langkah 6.</p>
+ <div class="expl2">
+  <div class="card"><div class="ttl">ELEKTROD X · ANOD · TERMINAL NEGATIF</div>
+   <p style="margin:0 0 6px"><b>Pengoksidaan berlaku.</b> Ion iodida membebaskan elektron.</p>
+   <p class="eq" style="margin:0 0 6px;font-weight:700;font-size:18px">2I⁻ → I₂ + 2e⁻</p>
+   <p style="margin:0">Larutan KI yang tidak berwarna bertukar perang kerana iodin, I₂ terbentuk. Kalium iodida ialah agen penurunan.</p></div>
+  <div class="card"><div class="ttl">ELEKTROD Y · KATOD · TERMINAL POSITIF</div>
+   <p style="margin:0 0 6px"><b>Penurunan berlaku.</b> Ion manganat(VII) menerima elektron dalam keadaan berasid.</p>
+   <p class="eq" style="margin:0 0 6px;font-weight:700;font-size:18px">MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</p>
+   <p style="margin:0">Warna ungu semakin pudar dan akhirnya ternyahwarna kerana ion Mn²⁺ hampir tidak berwarna. Kalium manganat(VII) berasid ialah agen pengoksidaan.</p></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="ttl">PERSAMAAN ION KESELURUHAN</div>
+  <p style="margin:0;font-weight:700;font-size:19px">2MnO₄⁻ + 16H⁺ + 10I⁻ → 2Mn²⁺ + 8H₂O + 5I₂</p>
+  <p style="margin:6px 0 0;color:var(--mut)">Elektron bergerak melalui wayar, bukan melalui larutan. Ion SO₄²⁻ bergerak ke lengan X dan ion H⁺ bergerak ke lengan Y dalam asid sulfurik untuk mengekalkan keseimbangan cas.</p></div>
+</section>
+
+<section id="kuiz">
+ <h2>Kuiz Interaktif</h2>
+ <p class="lead">Jawab lapan soalan. Setiap jawapan disertai maklum balas dan penerangan.</p>
+ <div class="card q" id="quiz"></div>
+</section>
+</main>
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k,sm=k=>k*k*(3-2*k),rnd=(a,b)=>a+Math.random()*(b-a);
+const mixc=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+const grad=(st,p)=>{for(let i=1;i<st.length;i++){if(p<=st[i][0]){const a=st[i-1],b=st[i];return mixc(a[1],b[1],(p-a[0])/(b[0]-a[0]))}}return st[st.length-1][1].slice()};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ===== jam ===== */
+const HARI=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'],BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
+function tick(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+ $('#clkT').textContent=`${p.hour}:${p.minute}:${p.second}`;$('#clkD').textContent=`${HARI[wd]}, ${p.day.padStart(2,'0')} ${BLN[+p.month-1]} ${p.year}`}
+tick();setInterval(tick,1000);
+
+/* ===== keadaan ===== */
+const S={step:0,busy:false,paused:false,slow:false,ff:false,t:0,run:false,a:-5.25,hX:0,hY:0,el:0,clip:0,wire:0,starch:0,mode:'A',reached:false,cur:0,
+ view:{e:false,ion:false,lab:true,eq:false,auto:false}};
+const STEPS=['Tuangkan asid sulfurik 1.0 mol dm⁻³ ke dalam tiub-U sehingga separuh penuh.',
+ 'Masukkan larutan kalium iodida, KI 0.5 mol dm⁻³ ke dalam lengan X.',
+ 'Masukkan larutan kalium manganat(VII), KMnO₄ 0.1 mol dm⁻³ ke dalam lengan Y.',
+ 'Masukkan elektrod karbon ke dalam kedua-dua larutan.',
+ 'Sambungkan elektrod karbon kepada galvanometer menggunakan wayar penyambung.',
+ 'Perhatikan jarum galvanometer yang terpesong dan arah pengaliran elektron.'];
+const NOTES=['','Asid sulfurik berada di bahagian bawah tiub-U. Aras cecair sama di kedua-dua lengan.',
+ 'Larutan KI berada di atas asid dalam lengan X. Aras asid dalam lengan Y naik sedikit.',
+ 'Larutan KMnO₄ berasid berada di atas asid dalam lengan Y. Ion H⁺ diperlukan dalam penurunan MnO₄⁻.',
+ 'Hujung elektrod berada di atas lapisan asid. Elektrod tidak menyentuh asid sulfurik.',
+ 'Elektrod X disambungkan ke terminal negatif (−) dan elektrod Y ke terminal positif (+).',
+ 'Elektron bergerak melalui wayar dari X ke Y. Elektron tidak bergerak melalui larutan.'];
+const STAT={0:['SEDIA','Tekan NEXT untuk memulakan Langkah 1.'],
+ 1:['LANGKAH 1','Asid sulfurik 1.0 mol dm⁻³ memenuhi separuh tiub-U.'],
+ 2:['LANGKAH 2','Larutan KI 0.5 mol dm⁻³ tidak berwarna dalam lengan X.'],
+ 3:['LANGKAH 3','Larutan KMnO₄ 0.1 mol dm⁻³ berwarna ungu dalam lengan Y.'],
+ 4:['LANGKAH 4','Dua elektrod karbon dicelup ke dalam larutan masing-masing. Hujungnya tidak menyentuh asid.'],
+ 5:['LANGKAH 5','Elektrod X dan Y disambungkan kepada galvanometer dengan wayar dan klip buaya.'],
+ 6:['LANGKAH 6','Jarum galvanometer terpesong. Elektron mengalir melalui wayar dari X ke Y.']};
+function status(l,t){$('#stLbl').textContent=l;$('#stTxt').textContent=t}
+let toastT=0;function toast(t,ms=3600){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms)}
+
+/* ===== penunjuk bawah (runner/coroutine) ===== */
+let runners=[];
+const run=g=>{const r={g,d:false};runners.push(r);return r};
+function stepRunners(dt){for(const r of runners){if(r.d)continue;const o=r.g.next(dt);if(o.done)r.d=true}runners=runners.filter(r=>!r.d)}
+function* tw(d,fn){let t=0;fn(0);while(t<d){t+=yield;fn(Math.min(1,t/d))}fn(1)}
+function* wait(d){let t=0;while(t<d)t+=yield}
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+
+/* ===== sistem 3D ===== */
+let lab=null;
+function noGL(){$('#loading').hidden=true;$('#nogl').hidden=false}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function boot(){
+ buildUI();
+ if(!window.THREE){try{await loadScript('https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js')}catch(e){try{await loadScript('https://unpkg.com/three@0.158.0/build/three.min.js')}catch(e2){noGL();return}}}
+ try{start()}catch(err){console.error(err);noGL()}
+}
+
+function start(){
+const T=THREE,cv=$('#cv'),stage=$('#stage');
+let renderer;
+try{renderer=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){noGL();return}
+let PR=Math.min(window.devicePixelRatio||1,2);if(innerWidth<700)PR=Math.min(PR,1.5);
+renderer.setPixelRatio(PR);
+renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.localClippingEnabled=true;
+const scene=new T.Scene();scene.background=new T.Color(0xcfc8e0);
+const camera=new T.PerspectiveCamera(32,1.6,1,500);
+
+/* tekstur */
+const cvTex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+function drawChem(g,s,x,y,px,align='left'){
+ const parts=s.match(/_\{[^}]*\}|\^\{[^}]*\}|[^_^]+/g)||[];
+ const ms=parts.map(p=>{const sub=p[0]==='_'||p[0]==='^';const t=sub?p.slice(2,-1):p;g.font=`600 ${sub?px*.66:px}px Arial,Helvetica,sans-serif`;return {t,sub,ty:sub?p[0]:'',w:g.measureText(t).width}});
+ const W=ms.reduce((a,m)=>a+m.w,0);let cx=align==='center'?x-W/2:align==='right'?x-W:x;
+ ms.forEach(m=>{g.font=`600 ${m.sub?px*.66:px}px Arial,Helvetica,sans-serif`;const dy=m.ty==='_'?px*.22:m.ty==='^'?-px*.38:0;g.fillText(m.t,cx,y+dy);cx+=m.w});
+}
+
+/* persekitaran pantulan */
+function makeEnv(){
+ const es=new T.Scene();const bm=c=>new T.MeshBasicMaterial({color:c,side:T.BackSide});
+ es.add(new T.Mesh(new T.BoxGeometry(120,70,120),[bm(0x9aa0b4),bm(0x9aa0b4),bm(0xdfe4ee),bm(0x2c303c),bm(0x8d94a8),bm(0x767d92)]));
+ const panel=(w,h,p,k)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(k,k,k*1.03),side:T.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);es.add(m)};
+ panel(60,12,[0,34,0],10);panel(16,46,[-38,6,22],14);panel(6,40,[40,8,14],11);panel(30,5,[0,10,56],6);panel(10,30,[22,8,-50],5);
+ const pm=new T.PMREMGenerator(renderer);const rt=pm.fromScene(es,.02);pm.dispose();return rt.texture;
+}
+scene.environment=makeEnv();
+
+/* cahaya */
+const key=new T.DirectionalLight(0xffffff,2.1);key.position.set(-24,46,32);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-42,right:42,top:44,bottom:-24,near:10,far:140});key.shadow.bias=-.0004;key.shadow.normalBias=.03;key.shadow.radius=5;scene.add(key);
+const fill=new T.DirectionalLight(0xd8e4ff,.55);fill.position.set(30,20,25);scene.add(fill);
+scene.add(new T.HemisphereLight(0xffffff,0x8e86a8,.35));
+
+/* bahan */
+const mk=(c,r,m,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
+const M={steel:mk(0xbcc3cd,.28,1),iron:mk(0x1c1e24,.55,.5),rubB:mk(0x131417,.8,0),rubR:mk(0xb3202a,.65,0),carbon:mk(0x18191c,.5,.2),brass:mk(0xc9a227,.32,1),bake:mk(0x14161b,.34,.15),wood:mk(0xb98a55,.7,0),
+ glass:new T.MeshStandardMaterial({color:0x000000,roughness:.03,metalness:0,envMapIntensity:2.4,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}),
+ glassIn:new T.MeshStandardMaterial({color:0x000000,roughness:.05,metalness:0,envMapIntensity:1.3,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.BackSide}),
+ rim:new T.MeshPhysicalMaterial({color:0xcfe8e2,roughness:.12,transparent:true,opacity:.55,depthWrite:false})};
+const liqMat=()=>new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.8,roughness:.1,metalness:0,envMapIntensity:.8,side:T.DoubleSide,depthWrite:false,clearcoat:.4});
+const shadowOn=(o,c=true,r=true)=>{o.castShadow=c;o.receiveShadow=r;return o};
+const world=new T.Group();scene.add(world);
+const add=(m,c=true,r=true,p=world)=>{shadowOn(m,c,r);p.add(m);return m};
+
+/* meja, dinding */
+const BY=-8;
+const benchTex=cvTex(1024,1024,(g,w,h)=>{g.fillStyle='#262c38';g.fillRect(0,0,w,h);for(let i=0;i<26000;i++){const v=Math.random();g.fillStyle=v<.5?'rgba(255,255,255,.05)':'rgba(0,0,0,.12)';g.fillRect(Math.random()*w,Math.random()*h,2,2)}
+ const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'rgba(255,255,255,.05)');gr.addColorStop(1,'rgba(0,0,0,.08)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+benchTex.wrapS=benchTex.wrapT=T.RepeatWrapping;benchTex.repeat.set(4,2.5);
+const bench=add(new T.Mesh(new T.BoxGeometry(260,6,130),mk(0xffffff,.42,.05,{map:benchTex,envMapIntensity:.7})),false,true);bench.position.set(0,BY-3,10);
+const edge=add(new T.Mesh(new T.BoxGeometry(260,.5,1.2),mk(0x8e95a6,.4,.6)),false,false);edge.position.set(0,BY-.1,74.8);
+const tileTex=cvTex(512,512,(g,w,h)=>{g.fillStyle='#cfc7e2';g.fillRect(0,0,w,h);const n=4,s=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=i*s+3,y=j*s+3,gr=g.createLinearGradient(x,y,x+s,y+s);gr.addColorStop(0,'#f6f3fc');gr.addColorStop(1,'#e6e0f2');g.fillStyle=gr;g.fillRect(x,y,s-6,s-6);g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;g.strokeRect(x+1,y+1,s-8,s-8)}});
+tileTex.wrapS=tileTex.wrapT=T.RepeatWrapping;tileTex.repeat.set(11,5);
+const wall=add(new T.Mesh(new T.PlaneGeometry(260,120),mk(0xffffff,.28,0,{map:tileTex,envMapIntensity:.55,side:T.DoubleSide})),false,true);wall.position.set(0,48,-32);
+/* rak botol di dinding */
+(function(){const sh=add(new T.Mesh(new T.BoxGeometry(34,.8,6),M.wood),true,true);sh.position.set(30,16,-28.5);
+ const cols=[0xe9d27a,0x9ec9e6,0xd9a0a0,0xc9e3c0,0xb7a6dd];
+ cols.forEach((c,i)=>{const x=16+i*6.6,h=5+(i%3)*1.6;const b=add(new T.Mesh(new T.CylinderGeometry(1.8,1.9,h,24),mk(c,.15,0,{transparent:true,opacity:.85,envMapIntensity:1.2})),true,false);b.position.set(x+12,16.4+h/2,-28.5);
+  const nk=add(new T.Mesh(new T.CylinderGeometry(.7,.9,1.6,16),M.rubB),true,false);nk.position.set(x+12,16.4+h+.8,-28.5);
+  const lb=add(new T.Mesh(new T.PlaneGeometry(2.6,2.6),new T.MeshBasicMaterial({color:0xfafafa})),false,false);lb.position.set(x+12,16.4+h*.45,-26.6)})})();
+
+/* bayang lembut */
+const blobTex=cvTex(256,256,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);r.addColorStop(0,'rgba(0,0,0,.55)');r.addColorStop(.6,'rgba(0,0,0,.18)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,w,h)});
+const blob=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false}));blob.rotation.x=-Math.PI/2;blob.position.set(0,BY+.03,.5);blob.scale.set(17,9,1);blob.renderOrder=1;world.add(blob);
+const glowTexW=cvTex(256,256,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,w,h)});
+const mkGlow=()=>{const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:glowTexW,transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:0x000000}));m.rotation.x=-Math.PI/2;m.position.y=BY+.05;m.scale.set(8,8,1);m.renderOrder=2;world.add(m);return m};
+const glowX=mkGlow(),glowY=mkGlow();glowX.position.x=-6.5;glowY.position.x=6.5;glowX.position.z=glowY.position.z=3.5;
+
+/* ===== tiub-U ===== */
+const R_I=1.25,R_O=1.45,AX=4,RB=4,HARM=16,ARC=Math.PI*RB;
+class UCurve extends T.Curve{getPoint(t,o=new T.Vector3()){const s=t*(HARM*2+ARC);if(s<HARM)return o.set(-AX,HARM-s,0);if(s<HARM+ARC){const a=(s-HARM)/RB;return o.set(-RB*Math.cos(a),-RB*Math.sin(a),0)}return o.set(AX,s-HARM-ARC,0)}}
+const uc=new UCurve();
+const tubeG=new T.Group();world.add(tubeG);
+const tOut=new T.Mesh(new T.TubeGeometry(uc,260,R_O,40,false),M.glass);tOut.renderOrder=10;tubeG.add(tOut);
+const tIn=new T.Mesh(new T.TubeGeometry(uc,260,R_I+.02,40,false),M.glassIn);tIn.renderOrder=10;tubeG.add(tIn);
+[-AX,AX].forEach(x=>{const r=new T.Mesh(new T.TorusGeometry((R_I+R_O)/2,.12,12,48),M.rim);r.rotation.x=Math.PI/2;r.position.set(x,HARM,0);r.renderOrder=11;tubeG.add(r);
+ const r2=new T.Mesh(new T.TorusGeometry((R_I+R_O)/2,.14,12,48),M.glass);r2.rotation.x=Math.PI/2;r2.position.set(x,HARM,0);r2.renderOrder=12;tubeG.add(r2)});
+
+/* cecair */
+const RL=R_I-.03;
+const mAcid=liqMat(),mKI=liqMat(),mKM=liqMat();
+const pl={bend:new T.Plane(new T.Vector3(0,-1,0),.001),ax:new T.Plane(new T.Vector3(0,-1,0),6),ay:new T.Plane(new T.Vector3(0,-1,0),6),
+ kLo:new T.Plane(new T.Vector3(0,1,0),-6),kHi:new T.Plane(new T.Vector3(0,-1,0),11.5),mLo:new T.Plane(new T.Vector3(0,1,0),-6),mHi:new T.Plane(new T.Vector3(0,-1,0),11.5)};
+const armGeo=new T.CylinderGeometry(RL,RL,HARM,40,1,true);armGeo.translate(0,HARM/2,0);
+const bendGeo=new T.TorusGeometry(RB,RL,28,72,Math.PI);
+const liq=(geo,mat,planes,x=0,ro=5)=>{const m=new T.Mesh(geo,mat.clone());m.material.clippingPlanes=planes;m.position.x=x;m.renderOrder=ro;m.visible=false;tubeG.add(m);return m};
+const lBend=liq(bendGeo,mAcid,[pl.bend]);lBend.rotation.z=Math.PI;
+const lAx=liq(armGeo,mAcid,[pl.ax],-AX),lAy=liq(armGeo,mAcid,[pl.ay],AX);
+const lKI=liq(armGeo,mKI,[pl.kLo,pl.kHi],-AX),lKM=liq(armGeo,mKM,[pl.mLo,pl.mHi],AX);
+const discGeo=new T.CircleGeometry(RL,48);discGeo.rotateX(-Math.PI/2);
+const capMat=(m)=>{const c=m.clone();c.side=T.DoubleSide;c.clippingPlanes=[];return c};
+const cAx=new T.Mesh(discGeo,capMat(mAcid)),cAy=new T.Mesh(discGeo,capMat(mAcid)),cKI=new T.Mesh(discGeo,capMat(mKI)),cKM=new T.Mesh(discGeo,capMat(mKM));
+[[cAx,-AX],[cAy,AX],[cKI,-AX],[cKM,AX]].forEach(([c,x])=>{c.position.x=x;c.renderOrder=6;c.visible=false;tubeG.add(c)});
+const ringGeo=new T.TorusGeometry(RL-.03,.07,8,40);ringGeo.rotateX(Math.PI/2);
+const mkRing=x=>{const r=new T.Mesh(ringGeo,M.glass);r.position.x=x;r.renderOrder=13;r.visible=false;tubeG.add(r);return r};
+const rAx=mkRing(-AX),rAy=mkRing(AX),rKI=mkRing(-AX),rKM=mkRing(AX);
+/* penutup bahagian lengkung (separa penuh) */
+const bendCapGeo=new T.BufferGeometry();bendCapGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(3*6*2*24*3),3));bendCapGeo.setAttribute('normal',new T.BufferAttribute(new Float32Array(3*6*2*24*3),3));
+const bendCap=new T.Mesh(bendCapGeo,capMat(mAcid));bendCap.renderOrder=6;bendCap.visible=false;tubeG.add(bendCap);
+function setBendCap(L){
+ const r=RL,N=24,P=bendCapGeo.attributes.position.array,Nn=bendCapGeo.attributes.normal.array;let n=0;
+ const iv=z=>{const s=Math.sqrt(Math.max(0,r*r-z*z)),ro=RB+s,ri=RB-s;if(ro*ro<L*L)return null;const xo=Math.sqrt(ro*ro-L*L);if(ri*ri<=L*L)return [[-xo,xo]];const xi=Math.sqrt(ri*ri-L*L);return [[-xo,-xi],[xi,xo]]};
+ const push=(x,z)=>{P[n*3]=x;P[n*3+1]=L;P[n*3+2]=z;Nn[n*3]=0;Nn[n*3+1]=1;Nn[n*3+2]=0;n++};
+ for(let i=0;i<N;i++){let a=iv(-r+2*r*i/N),b=iv(-r+2*r*(i+1)/N);if(!a||!b)continue;const z0=-r+2*r*i/N,z1=-r+2*r*(i+1)/N;
+  if(a.length!==b.length){a=[[a[0][0],a[a.length-1][1]]];b=[[b[0][0],b[b.length-1][1]]]}
+  for(let k=0;k<a.length;k++){const [a0,a1]=a[k],[b0,b1]=b[k];push(a0,z0);push(a1,z0);push(b1,z1);push(a0,z0);push(b1,z1);push(b0,z1)}}
+ bendCapGeo.setDrawRange(0,n);bendCapGeo.attributes.position.needsUpdate=true;bendCapGeo.attributes.normal.needsUpdate=true;
+}
+function updateLiquids(){
+ const a=S.a,hX=S.hX,hY=S.hY;let iX,iY,Tt;
+ if(hX<=0&&hY<=0){iX=iY=Tt=a}else{iX=6+(hY-hX)/2;iY=6+(hX-hY)/2;Tt=6+(hX+hY)/2}
+ const low=Math.min(iX,iY);
+ lBend.visible=a>-5.2;pl.bend.constant=low<0?low:.001;
+ bendCap.visible=low<0&&a>-5.2;if(bendCap.visible)setBendCap(low);
+ lAx.visible=iX>.02;pl.ax.constant=iX;lAy.visible=iY>.02;pl.ay.constant=iY;
+ cAx.visible=iX>.02;cAx.position.y=iX+.001;cAy.visible=iY>.02;cAy.position.y=iY+.001;rAx.visible=cAx.visible&&hX<=0;rAx.position.y=iX;rAy.visible=cAy.visible&&hY<=0;rAy.position.y=iY;
+ lKI.visible=hX>.02;pl.kLo.constant=-iX;pl.kHi.constant=Tt;cKI.visible=hX>.02;cKI.position.y=Tt;rKI.visible=hX>.02;rKI.position.y=Tt;
+ lKM.visible=hY>.02;pl.mLo.constant=-iY;pl.mHi.constant=Tt;cKM.visible=hY>.02;cKM.position.y=Tt;rKM.visible=hY>.02;rKM.position.y=Tt;
+ S.iX=iX;S.iY=iY;S.T=Tt;
+}
+const colAcid=[200,222,244,.42];
+function setLiqColor(m,c,k){m.color.setRGB(c[0]/255,c[1]/255,c[2]/255,T.SRGBColorSpace);m.opacity=clamp(c[3]*k,.08,.95)}
+const XST=[[0,[206,226,244,.46]],[.18,[246,232,170,.5]],[.4,[236,178,70,.7]],[.7,[170,96,26,.84]],[1,[96,48,14,.92]]];
+const YST=[[0,[84,10,112,.9]],[.3,[142,28,146,.86]],[.6,[214,120,176,.7]],[.85,[240,206,226,.45]],[1,[206,226,244,.4]]];
+let lqK=1;
+function paintLiquids(p){
+ const cx=grad(XST,p),cy=grad(YST,p);
+ [mKI,lKI.material,cKI.material].forEach(m=>setLiqColor(m,cx,lqK));
+ [mKM,lKM.material,cKM.material].forEach(m=>setLiqColor(m,cy,lqK));
+ [lBend.material,lAx.material,lAy.material,cAx.material,cAy.material,bendCap.material].forEach(m=>setLiqColor(m,colAcid,lqK));
+ glowX.material.color.setRGB(cx[0]/255*.22*cx[3],cx[1]/255*.22*cx[3],cx[2]/255*.22*cx[3]);
+ glowY.material.color.setRGB(cy[0]/255*.3*cy[3],cy[1]/255*.3*cy[3],cy[2]/255*.3*cy[3]);
+ S.colX=cx;S.colY=cy;
+}
+lab={S,T,renderer,scene,camera};
+window.__lab=lab;
+
+/* ===== kaki retort ===== */
+const rodBetween=(a,b,r,mat)=>{const d=new T.Vector3().subVectors(b,a),len=d.length();const m=new T.Mesh(new T.CylinderGeometry(r,r,len,16),mat);m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return add(m,true,false)};
+const stand=new T.Group();world.add(stand);
+const sb=add(new T.Mesh(new T.BoxGeometry(18,1.4,11),M.iron),true,true,stand);sb.position.set(0,BY+.7,-10);
+const sr=add(new T.Mesh(new T.CylinderGeometry(.55,.55,42,20),M.steel),true,false,stand);sr.position.set(0,BY+21,-10);
+const boss=(y)=>{const b=add(new T.Mesh(new T.BoxGeometry(2.6,2.4,2.6),M.steel),true,false,stand);b.position.set(0,y,-10);const k=add(new T.Mesh(new T.CylinderGeometry(.5,.5,1.4,16),M.iron),true,false,stand);k.rotation.z=Math.PI/2;k.position.set(1.9,y,-10)};
+boss(10);boss(19.55);
+[-AX,AX].forEach(x=>{rodBetween(new T.Vector3(0,10,-10),new T.Vector3(x,10,-R_O-.5),.3,M.steel);
+ const ring=add(new T.Mesh(new T.TorusGeometry(R_O+.28,.24,12,40),M.steel),true,false,stand);ring.rotation.x=Math.PI/2;ring.position.set(x,10,0);
+ const bolt=add(new T.Mesh(new T.CylinderGeometry(.34,.34,1.5,14),M.iron),true,false,stand);bolt.rotation.x=Math.PI/2;bolt.position.set(x,10,-R_O-.9)});
+const plate=add(new T.Mesh(new T.BoxGeometry(15,.7,8),M.iron),true,true,stand);plate.position.set(0,19.55,-7.2);
+
+/* ===== galvanometer analog ===== */
+const meter=new T.Group();meter.position.set(0,24.2,-7);world.add(meter);
+(function(){const W=11,H=8.6,D=4.8,bv=.4;const sh=new T.Shape(),w=W-2*bv,h=H-2*bv,r=.5,x=-w/2,y=-h/2;
+ sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);
+ const geo=new T.ExtrudeGeometry(sh,{depth:D-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:4,curveSegments:10});geo.translate(0,0,-(D-2*bv)/2);
+ add(new T.Mesh(geo,M.bake),true,true,meter);
+ const face=cvTex(1000,780,(g,w,h)=>{g.fillStyle='#14161b';g.fillRect(0,0,w,h);
+  g.fillStyle='#f4efe0';g.beginPath();g.roundRect?g.roundRect(70,40,860,590,28):g.rect(70,40,860,590);g.fill();
+  const gr=g.createLinearGradient(0,40,0,630);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(0,0,0,.06)');g.fillStyle=gr;g.fillRect(70,40,860,590);
+  const cx=500,cy=560;g.strokeStyle='#1b1b1b';g.fillStyle='#1b1b1b';g.lineCap='round';
+  g.lineWidth=3;g.beginPath();g.arc(cx,cy,372,(-90-45)*Math.PI/180,(-90+45)*Math.PI/180);g.stroke();
+  for(let v=-30;v<=30;v+=2){const a=(-90+v*1.5)*Math.PI/180,mj=v%10===0;g.lineWidth=mj?4:2;const r1=mj?318:340;g.beginPath();g.moveTo(cx+r1*Math.cos(a),cy+r1*Math.sin(a));g.lineTo(cx+372*Math.cos(a),cy+372*Math.sin(a));g.stroke();
+   if(mj){g.font='600 34px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';const lab=v===0?'0':(v<0?'−':'+')+Math.abs(v);g.fillText(lab,cx+280*Math.cos(a),cy+280*Math.sin(a))}}
+  g.fillStyle='#b42318';g.font='700 40px Arial,sans-serif';g.textAlign='left';g.fillText('−',130,150);g.fillStyle='#1f4fc0';g.textAlign='right';g.fillText('+',870,150);
+  g.fillStyle='#1b1b1b';g.textAlign='center';g.font='700 78px Arial,sans-serif';g.fillText('G',cx,330);g.font='600 26px Arial,sans-serif';g.fillText('GALVANOMETER',cx,386);g.font='500 22px Arial,sans-serif';g.fillText('sifar di tengah',cx,420);
+  g.fillStyle='#fff';g.font='700 46px Arial,sans-serif';g.fillText('−',180,668);g.fillText('+',820,668);g.font='500 20px Arial,sans-serif';g.fillStyle='#bbb';g.fillText('NEGATIF',180,704);g.fillText('POSITIF',820,704);
+  g.textBaseline='alphabetic'});
+ const fp=new T.Mesh(new T.PlaneGeometry(10,7.8),new T.MeshStandardMaterial({map:face,roughness:.5,metalness:0,envMapIntensity:.4}));fp.position.z=D/2+.005;meter.add(fp);
+ const gl=new T.Mesh(new T.PlaneGeometry(8.8,5.9),M.glass);gl.position.set(0,.9,D/2+.35);gl.renderOrder=14;meter.add(gl);
+ const rimG=new T.Mesh(new T.BoxGeometry(9.0,6.1,.5),M.bake);rimG.position.set(0,.9,D/2-.22);rimG.visible=false;meter.add(rimG);
+ [[-1,'#111'],[1,'#b3202a']].forEach(([s,c])=>{const base=add(new T.Mesh(new T.CylinderGeometry(.55,.55,.5,24),M.bake),true,false,meter);base.rotation.x=Math.PI/2;base.position.set(s*3.2,-3.3,D/2+.2);
+  const cap=add(new T.Mesh(new T.CylinderGeometry(.42,.42,.55,24),mk(new T.Color(c),.35,.3)),true,false,meter);cap.rotation.x=Math.PI/2;cap.position.set(s*3.2,-3.3,D/2+.62);
+  const nut=add(new T.Mesh(new T.CylinderGeometry(.2,.2,.3,12),M.brass),true,false,meter);nut.rotation.x=Math.PI/2;nut.position.set(s*3.2,-3.3,D/2+.98)});
+})();
+const needle=new T.Group();needle.position.set(0,-1.7,2.55);meter.add(needle);
+(function(){const nb=new T.Mesh(new T.BoxGeometry(.1,4.3,.05),mk(0xc0151b,.4,.2));nb.position.y=1.65;needle.add(nb);const tail=new T.Mesh(new T.BoxGeometry(.14,.9,.06),mk(0x1b1b1b,.5,.2));tail.position.y=-.55;needle.add(tail);
+ const hub=new T.Mesh(new T.CylinderGeometry(.22,.22,.12,20),mk(0x222222,.4,.6));hub.rotation.x=Math.PI/2;needle.add(hub);needle.traverse(o=>{o.castShadow=false})})();
+
+/* ===== elektrod karbon dan klip buaya ===== */
+const EL_LEN=14.2,EL_TIP=7.8,LEAN=.75,CLIP_Y=12.8;
+function elAxis(side){const off=side*LEAN,ang=Math.atan2(off,HARM-EL_TIP);return {tip:new T.Vector3(side*AX,EL_TIP,0),dir:new T.Vector3(Math.sin(ang),Math.cos(ang),0),ang}}
+function makeClip(boot){const g=new T.Group();
+ const jaws=[];[-1,1].forEach(s=>{const j=new T.Mesh(new T.BoxGeometry(2.0,.72,.1),M.steel);j.position.set(1.0,0,s*.52);g.add(j);jaws.push(j);
+  for(let i=0;i<4;i++){const t=new T.Mesh(new T.BoxGeometry(.12,.5,.14),M.steel);t.position.set(-.02+i*.01,-.2+i*.13,s*.45);g.add(t)}});
+ const bt=new T.Mesh(new T.CylinderGeometry(.62,.7,2.4,22),boot);bt.rotation.z=Math.PI/2;bt.position.x=3.0;g.add(bt);
+ const cap=new T.Mesh(new T.SphereGeometry(.62,16,10,0,Math.PI*2,0,Math.PI/2),boot);cap.rotation.z=-Math.PI/2;cap.position.x=4.2;g.add(cap);
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true}});g.userData.jaws=jaws;return g}
+const E={};
+[-1,1].forEach(side=>{const ax=elAxis(side),g=new T.Group();const rod=new T.Mesh(new T.CylinderGeometry(.45,.45,EL_LEN,28),M.carbon);rod.position.y=EL_LEN/2;shadowOn(rod,true,true);g.add(rod);
+ const tip=new T.Mesh(new T.SphereGeometry(.45,20,10,0,Math.PI*2,Math.PI/2,Math.PI/2),M.carbon);tip.position.y=0;g.add(tip);
+ const cg=makeClip(side<0?M.rubB:M.rubR);cg.position.y=CLIP_Y;if(side<0)cg.rotation.y=Math.PI;g.add(cg);
+ g.rotation.z=-ax.ang;world.add(g);E[side]={g,ax,clip:cg,rod};});
+function setElectrode(k){ // k 0 (di atas) → 1 (di dalam larutan)
+ [-1,1].forEach(side=>{const e=E[side],h=(1-sm(k))*14;e.g.position.copy(e.ax.tip);e.g.position.y+=h;e.g.position.x+=side*(1-sm(k))*1.8;e.g.visible=k>0||S.step>=4||S.el>0})}
+function setClip(k){[-1,1].forEach(side=>{const c=E[side].clip;c.scale.setScalar(Math.max(.001,sm(k)));c.visible=k>.01;c.userData.jaws.forEach((j,i)=>{j.position.z=(i?1:-1)*(.52+(1-sm(k))*.7)})})}
+
+/* ===== wayar ===== */
+const termN=new T.Vector3(-3.2,20.9,-3.9),termP=new T.Vector3(3.2,20.9,-3.9);
+function clipEnd(side){const ax=elAxis(side);return ax.tip.clone().addScaledVector(ax.dir,CLIP_Y).add(new T.Vector3(side*4.45,0,0))}
+const wires={};
+[-1,1].forEach(side=>{const s0=clipEnd(side),tm=side<0?termN:termP;
+ const pts=[s0,s0.clone().add(new T.Vector3(side*.8,.9,-.2)),new T.Vector3(side*9.4,22.4,-2.0),new T.Vector3(side*7.0,22.6,-3.3),new T.Vector3(side*4.6,21.8,-4.2),tm.clone().add(new T.Vector3(side*-.3,.7,-.1)),tm.clone()];
+ const curve=new T.CatmullRomCurve3(pts,false,'catmullrom',.5);const geo=new T.TubeGeometry(curve,90,.16,12,false);
+ const m=new T.Mesh(geo,side<0?M.rubB:M.rubR);shadowOn(m,true,false);world.add(m);geo.userData.cnt=geo.index.count;geo.setDrawRange(0,0);m.visible=false;
+ const lug=new T.Mesh(new T.TorusGeometry(.5,.12,10,24),M.brass);lug.position.copy(tm).add(new T.Vector3(0,0,-.05));lug.visible=false;world.add(lug);
+ wires[side]={curve,mesh:m,geo,lug}});
+function setWire(k){[-1,1].forEach(s=>{const w=wires[s];w.mesh.visible=k>.001;w.lug.visible=k>.97;w.geo.setDrawRange(0,Math.floor(k*w.geo.userData.cnt/6)*6)})}
+
+/* ===== bikar penuang ===== */
+const vessels={};
+const stream=new T.Mesh((()=>{const g=new T.CylinderGeometry(.13,.1,1,12,1,true);g.translate(0,.5,0);return g})(),liqMat());stream.renderOrder=7;stream.visible=false;scene.add(stream);
+function makeVessel(id,o){
+ const g=new T.Group(),R=o.R,Hl=o.H-1.3;
+ const prof=(r,h,t)=>{const p=[new T.Vector2(.001,t),new T.Vector2(r-.35,t)];for(let i=1;i<=6;i++){const a=i/6*Math.PI/2;p.push(new T.Vector2(r-.35+Math.sin(a)*.35,t+.35-Math.cos(a)*.35))}p.push(new T.Vector2(r,h));return p};
+ const out=new T.Mesh(new T.LatheGeometry(prof(R,o.H,0),56),M.glass);out.renderOrder=10;g.add(out);
+ const inn=new T.Mesh(new T.LatheGeometry(prof(R-.15,o.H,.22),56),M.glassIn);inn.renderOrder=10;g.add(inn);
+ const rim=new T.Mesh(new T.TorusGeometry(R-.07,.09,10,56),M.rim);rim.rotation.x=Math.PI/2;rim.position.y=o.H;rim.renderOrder=11;g.add(rim);
+ const lt=cvTex(512,300,(c,w,h)=>{c.fillStyle='#fbfaf4';c.fillRect(0,0,w,h);c.fillStyle=o.col;c.fillRect(0,0,w,36);c.fillStyle='#111';c.textBaseline='alphabetic';drawChem(c,o.l1,w/2,138,o.s1||70,'center');drawChem(c,o.l2,w/2,208,46,'center');c.fillStyle='#555';c.font='500 28px Arial';c.textAlign='center';c.fillText(o.l3||'',w/2,262)});
+ const lm=new T.Mesh(new T.CylinderGeometry(R+.04,R+.04,Hl*.62,40,1,true,-.9,1.8),mk(0xffffff,.6,0,{map:lt}));lm.position.y=o.H*.46;lm.renderOrder=3;g.add(lm);
+ const lg=new T.CylinderGeometry(R-.2,R-.2,Hl,40,1,false);lg.translate(0,.24+Hl/2,0);
+ const mat=liqMat();const plane=new T.Plane(new T.Vector3(0,-1,0),10);mat.clippingPlanes=[plane];mat.color.setRGB(o.c[0]/255,o.c[1]/255,o.c[2]/255,T.SRGBColorSpace);mat.opacity=o.c[3];
+ const lq=new T.Mesh(lg,mat);lq.renderOrder=5;g.add(lq);
+ const smat=mat.clone();smat.clippingPlanes=[];const sf=new T.Mesh(new T.CircleGeometry(R-.22,48),smat);sf.rotation.x=-Math.PI/2;sf.renderOrder=6;scene.add(sf);
+ g.traverse(x=>{x.castShadow=false});shadowOn(lq,false,false);
+ const V={id,g,R,H:o.H,Hl,dir:o.dir,home:new T.Vector3(o.x,BY+.02,o.z),f:o.f0,plane,sf,lq,mat,c:o.c};
+ V.lip=()=>{const p=g.rotation.z,lx=V.dir*R,ly=V.H;return new T.Vector3(g.position.x+lx*Math.cos(p)-ly*Math.sin(p),g.position.y+lx*Math.sin(p)+ly*Math.cos(p),g.position.z)};
+ V.setPose=(x,y,z,th)=>{const p=-V.dir*th,lx=V.dir*R,ly=V.H,rx=lx*Math.cos(p)-ly*Math.sin(p),ry=lx*Math.sin(p)+ly*Math.cos(p);g.rotation.z=p;g.position.set(x-rx,y-ry,z)};
+ V.toHome=()=>{g.rotation.z=0;g.position.copy(V.home);V.update()};
+ V.update=()=>{const depth=.24+V.f*Hl,lipY=V.lip().y,level=Math.min(g.position.y+depth,lipY-.08);plane.constant=level;lq.visible=V.f>.01;
+  sf.visible=Math.abs(g.rotation.z)<.05&&V.f>.01;sf.position.set(g.position.x,level,g.position.z)};
+ world.add(g);vessels[id]=V;V.toHome();return V;
+}
+makeVessel('acid',{R:4,H:10.5,dir:1,x:-20,z:8,col:'#c0392b',l1:'H_{2}SO_{4}',l2:'1.0 mol dm^{−3}',l3:'ASID SULFURIK',c:[226,238,250,.38],f0:1});
+makeVessel('ki',{R:3,H:8,dir:1,x:-11.5,z:13.5,col:'#2f6dff',l1:'KI',l2:'0.5 mol dm^{−3}',l3:'KALIUM IODIDA',s1:88,c:[236,244,252,.3],f0:.95});
+makeVessel('km',{R:3,H:8,dir:-1,x:11.5,z:13.5,col:'#8e24aa',l1:'KMnO_{4}',l2:'0.1 mol dm^{−3}',l3:'KALIUM MANGANAT(VII)',s1:70,c:[84,10,112,.9],f0:.95});
+function thetaSolve(V,f){const d=.24+f*V.Hl;for(let t=0;t<1.5;t+=.01){if(V.H*Math.cos(t)-V.R*Math.sin(t)<=d)return t}return 1.5}
+function* pour(V,armX,fTo,dur,apply,surface){
+ const home=V.home,lipH=new T.Vector3(home.x+V.dir*V.R,home.y+V.H,home.z),lipT=new T.Vector3(armX,19.6,0);
+ const th0=thetaSolve(V,V.f);
+ yield* tw(1.7,k=>{const e=sm(k);V.setPose(lerp(lipH.x,lipT.x,e),lerp(lipH.y,lipT.y,e)+Math.sin(k*Math.PI)*4,lerp(lipH.z,lipT.z,e),th0*e);V.update()});
+ const f0=V.f;stream.material.color.copy(V.mat.color);stream.material.opacity=Math.max(.45,V.mat.opacity);stream.visible=true;
+ yield* tw(dur,k=>{V.f=lerp(f0,fTo,k);const th=thetaSolve(V,V.f)+.05;V.setPose(lipT.x,lipT.y,0,th);V.update();apply(sm(k));
+  const lip=V.lip(),bot=surface(),top=lip.y-.1;stream.position.set(lip.x+V.dir*.05,bot,0);stream.scale.set(1,Math.max(.01,top-bot),1)});
+ stream.visible=false;const thE=thetaSolve(V,V.f)+.05;
+ yield* tw(.9,k=>{V.setPose(lipT.x,lipT.y,0,thE*(1-sm(k)));V.update()});
+ yield* tw(1.6,k=>{const e=sm(k);V.setPose(lerp(lipT.x,lipH.x,e),lerp(lipT.y,lipH.y,e)+Math.sin(k*Math.PI)*3,lerp(lipT.z,lipH.z,e),0);V.update()});
+ V.toHome();
+}
+
+/* ===== rak tabung uji, penitis, botol kanji ===== */
+const RACK={x:21.5,z:5};
+const rack=new T.Group();rack.position.set(RACK.x,BY,RACK.z);world.add(rack);
+(function(){const top=new T.Shape();top.moveTo(-5,-2);top.lineTo(5,-2);top.lineTo(5,2);top.lineTo(-5,2);top.lineTo(-5,-2);
+ [-1.7,1.7].forEach(x=>{const h=new T.Path();h.absarc(x,0,1.18,0,Math.PI*2,true);top.holes.push(h)});
+ const tg=new T.ExtrudeGeometry(top,{depth:.5,bevelEnabled:false,curveSegments:24});tg.rotateX(-Math.PI/2);const tp=add(new T.Mesh(tg,M.wood),true,true,rack);tp.position.y=5.2;
+ const bs=add(new T.Mesh(new T.BoxGeometry(10,.5,4),M.wood),true,true,rack);bs.position.y=.25;
+ [-4.6,4.6].forEach(x=>{const p=add(new T.Mesh(new T.BoxGeometry(.5,5.4,3.6),M.wood),true,true,rack);p.position.set(x,2.9,0)})})();
+const ttMat=liqMat();ttMat.clippingPlanes=[new T.Plane(new T.Vector3(0,-1,0),BY+.5)];ttMat.opacity=.0;
+function makeTube(x,z){const g=new T.Group();g.position.set(x,BY+.5,z);const r=1.0,h=9.2;
+ const prof=(rr,hh,t)=>{const p=[new T.Vector2(.001,t)];for(let i=0;i<=10;i++){const a=i/10*Math.PI/2;p.push(new T.Vector2(Math.sin(a)*rr,t+rr-Math.cos(a)*rr))}p.push(new T.Vector2(rr,hh));p.push(new T.Vector2(rr+.08,hh+.12));return p};
+ const o=new T.Mesh(new T.LatheGeometry(prof(r,h,0),40),M.glass);o.renderOrder=10;g.add(o);const i=new T.Mesh(new T.LatheGeometry(prof(r-.1,h,.1),40),M.glassIn);i.renderOrder=10;g.add(i);
+ const mat=liqMat();const plane=new T.Plane(new T.Vector3(0,-1,0),BY+.5);mat.clippingPlanes=[plane];mat.opacity=0;
+ const lg=new T.LatheGeometry(prof(r-.12,h-.4,.12).slice(0,-1),32);const lq=new T.Mesh(lg,mat);lq.renderOrder=5;g.add(lq);
+ const smat=mat.clone();smat.clippingPlanes=[];const sf=new T.Mesh(new T.CircleGeometry(r-.14,32),smat);sf.rotation.x=-Math.PI/2;sf.renderOrder=6;sf.visible=false;scene.add(sf);
+ world.add(g);return {g,mat,plane,sf,x,z,top:BY+.5+h,level:BY+.5}}
+const tubeA=makeTube(RACK.x-1.7,RACK.z),tubeB=makeTube(RACK.x+1.7,RACK.z);
+function tubeSet(Tb,lv,col,op){Tb.level=BY+.5+lv;Tb.plane.constant=Tb.level+.12;Tb.mat.color.setRGB(col[0]/255,col[1]/255,col[2]/255,T.SRGBColorSpace);Tb.mat.opacity=lv>.05?op:0;const lum=(col[0]+col[1]+col[2])/765;Tb.mat.envMapIntensity=lum<.35?.12:.8;Tb.mat.clearcoat=lum<.35?0:.4;Tb.sf.material.envMapIntensity=Tb.mat.envMapIntensity;Tb.sf.material.clearcoat=Tb.mat.clearcoat;Tb.sf.material.color.copy(Tb.mat.color);Tb.sf.material.opacity=Tb.mat.opacity;Tb.sf.visible=lv>.05;Tb.sf.position.set(Tb.x,Tb.level+.12,Tb.z)}
+function makePipette(col){const g=new T.Group();
+ const tube=new T.Mesh(new T.CylinderGeometry(.24,.24,7.2,16,1,true),M.glass);tube.position.y=3.9;tube.renderOrder=10;g.add(tube);
+ const tp=new T.Mesh(new T.CylinderGeometry(.24,.06,.6,16,1,true),M.glass);tp.position.y=.3;tp.renderOrder=10;g.add(tp);
+ const ig=new T.CylinderGeometry(.18,.12,1,14);ig.translate(0,.5,0);const im=liqMat();const inner=new T.Mesh(ig,im);inner.scale.set(1,.001,1);inner.position.y=.1;inner.renderOrder=5;g.add(inner);
+ const col2=new T.Mesh(new T.CylinderGeometry(.42,.42,.5,18),M.rubB);col2.position.y=7.4;g.add(col2);
+ const bulb=new T.Mesh(new T.SphereGeometry(.85,24,16),M.rubR);bulb.scale.set(1,1.4,1);bulb.position.y=8.8;g.add(bulb);
+ g.traverse(o=>{if(o.isMesh)o.castShadow=o.material===M.rubR||o.material===M.rubB});world.add(g);return {g,inner,im,bulb,col2}}
+const pipA=makePipette(),pipB=makePipette();
+function pipHome(P,x,y,z){P.g.position.set(x,y,z);P.g.rotation.set(0,0,0)}
+pipHome(pipA,15.2,BY+1.2,-2.5);pipA.g.rotation.z=-.1;
+(function(){const bk=new T.Group();bk.position.set(15.2,BY,-2.5);const prof=[];[[0.001,0],[1.7,0],[2.1,.4],[2.1,2.6]].forEach(p=>prof.push(new T.Vector2(p[0],p[1])));prof.push(new T.Vector2(2.1,5.6));
+ const o=new T.Mesh(new T.LatheGeometry(prof,40),M.glass);o.renderOrder=10;bk.add(o);const i=new T.Mesh(new T.LatheGeometry(prof.map(p=>new T.Vector2(Math.max(.001,p.x-.15),p.y+(p.y===0?.2:0))),40),M.glassIn);i.renderOrder=10;bk.add(i);
+ const rr=new T.Mesh(new T.TorusGeometry(2.03,.09,8,40),M.rim);rr.rotation.x=Math.PI/2;rr.position.y=5.6;bk.add(rr);world.add(bk)})();
+/* botol kanji */
+const SB={x:26.3,z:10.5};
+(function(){const bk=new T.Group();bk.position.set(SB.x,BY,SB.z);const prof=[new T.Vector2(.001,0),new T.Vector2(2.1,0),new T.Vector2(2.4,.5),new T.Vector2(2.4,4.6),new T.Vector2(2.0,5.4),new T.Vector2(.95,6.2),new T.Vector2(.95,7.4)];
+ const o=new T.Mesh(new T.LatheGeometry(prof,44),M.glass);o.renderOrder=10;bk.add(o);const i=new T.Mesh(new T.LatheGeometry(prof.map(p=>new T.Vector2(Math.max(.001,p.x-.15),p.y+(p.y===0?.2:0))),44),M.glassIn);i.renderOrder=10;bk.add(i);
+ const lg=new T.CylinderGeometry(2.2,2.2,4.1,40);lg.translate(0,.25+2.05,0);const lm=liqMat();lm.color.set(0xf2f4f8);lm.opacity=.85;const lq=new T.Mesh(lg,lm);lq.renderOrder=5;bk.add(lq);
+ const lt=cvTex(512,300,(c,w,h)=>{c.fillStyle='#fbfaf4';c.fillRect(0,0,w,h);c.fillStyle='#2e7d32';c.fillRect(0,0,w,36);c.fillStyle='#111';c.font='700 82px Arial';c.textAlign='center';c.fillText('KANJI',w/2,160);c.font='600 46px Arial';c.fillText('Larutan kanji',w/2,225);c.fillStyle='#555';c.font='500 30px Arial';c.fillText('1%',w/2,270)});
+ const lb=new T.Mesh(new T.CylinderGeometry(2.45,2.45,2.6,36,1,true,-.95,1.9),mk(0xffffff,.6,0,{map:lt}));lb.position.y=2.6;bk.add(lb);world.add(bk)})();
+pipHome(pipB,SB.x,BY+.3,SB.z);
+pipB.col2.scale.set(2.6,1,2.6);pipB.col2.position.y=7.45;
+
+/* ===== kamera ===== */
+const cam={az:.2,pol:1.4,r:74,tx:0,ty:10.5,tz:0},tgt=Object.assign({},cam);
+const PRE={A:{ty:10.5,tz:-1,hh:22.5,hw:27.5,az:.2,pol:1.4},B:{ty:13.5,tz:-2,hh:19.5,hw:19,az:.12,pol:1.43},C:{tx:-4,ty:6.5,tz:0,hh:13.5,hw:15,az:.1,pol:1.47},D:{ty:5.5,tz:0,hh:17.5,hw:17,az:.12,pol:1.44},
+ RACK:{tx:19.5,ty:2.5,tz:5,hh:9,hw:10.5,az:-.15,pol:1.2},
+ TEST:{ty:5,tz:4,hh:15,hw:24,az:-.05,pol:1.38,tx:6}};
+const fitR=c=>{const t=Math.tan(camera.fov*Math.PI/360);return Math.max(c.hh/t,c.hw*(camera.aspect<.9?.62:1)/(t*camera.aspect))};
+function camTo(k,snap){const c=PRE[k];tgt.tx=c.tx||0;tgt.ty=c.ty;tgt.tz=c.tz;tgt.az=c.az;tgt.pol=c.pol;tgt.r=fitR(c);if(snap)Object.assign(cam,tgt)}
+function camStep(dt){const k=1-Math.exp(-dt*5);for(const p of ['az','pol','r','tx','ty','tz'])cam[p]+=(tgt[p]-cam[p])*k;
+ const sp=Math.sin(cam.pol);camera.position.set(cam.tx+cam.r*sp*Math.sin(cam.az),cam.ty+cam.r*Math.cos(cam.pol),cam.tz+cam.r*sp*Math.cos(cam.az));camera.lookAt(cam.tx,cam.ty,cam.tz)}
+(function(){let ptrs=new Map(),pd=0,moved=false;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===2){const a=[...ptrs.values()];pd=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}});
+ cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;
+  if(ptrs.size===1){tgt.az-=(e.clientX-p.x)*.0065;tgt.pol=clamp(tgt.pol-(e.clientY-p.y)*.0055,.3,1.62);S.view.auto=false;$('#tAuto').setAttribute('aria-pressed','false')}
+  p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2){const a=[...ptrs.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pd>0)tgt.r=clamp(tgt.r*pd/d,14,130);pd=d}});
+ const up=e=>{ptrs.delete(e.pointerId);pd=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();tgt.r=clamp(tgt.r*Math.exp(e.deltaY*.0012),14,130)},{passive:false});
+ const hold=(id,fn)=>{let iv=0;const b=$(id);const st=e=>{e.preventDefault();fn();iv=setInterval(fn,60)},en=()=>clearInterval(iv);b.addEventListener('pointerdown',st);['pointerup','pointerleave','pointercancel'].forEach(n=>b.addEventListener(n,en));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})};
+ hold('#tL',()=>{tgt.az-=.07});hold('#tR',()=>{tgt.az+=.07});
+ $('#tZin').onclick=()=>{tgt.r=clamp(tgt.r*.8,14,130)};$('#tZout').onclick=()=>{tgt.r=clamp(tgt.r*1.25,14,130)};
+ $('#tView').onclick=()=>camTo(S.mode);
+ $('#tAuto').onclick=()=>{S.view.auto=!S.view.auto;$('#tAuto').setAttribute('aria-pressed',S.view.auto)};
+ cv.tabIndex=0;cv.addEventListener('keydown',e=>{const m={ArrowLeft:()=>tgt.az-=.08,ArrowRight:()=>tgt.az+=.08,ArrowUp:()=>tgt.pol=clamp(tgt.pol-.06,.3,1.62),ArrowDown:()=>tgt.pol=clamp(tgt.pol+.06,.3,1.62),'+':()=>tgt.r*=.85,'-':()=>tgt.r*=1.18}[e.key];if(m){e.preventDefault();m()}})})();
+
+/* ===== elektron ===== */
+const eTex=cvTex(128,128,(g,w,h)=>{const r=g.createRadialGradient(50,46,4,64,64,60);r.addColorStop(0,'#bcd8ff');r.addColorStop(.45,'#3f7bff');r.addColorStop(1,'#1238b0');g.fillStyle=r;g.beginPath();g.arc(64,64,58,0,7);g.fill();g.strokeStyle='#ffffffcc';g.lineWidth=5;g.stroke();g.fillStyle='#fff';g.font='700 50px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('e⁻',64,68)});
+const eMat=new T.SpriteMaterial({map:eTex,depthTest:false,transparent:true});
+const eG=new T.Group();world.add(eG);
+const PATH={pts:[],cum:[],L:0,hA:0,hB:0,pX:null,pY:null,dX:null,dY:null};
+(function(){const ex=E[-1].ax,ey=E[1].ax;PATH.pX=ex.tip.clone().addScaledVector(ex.dir,CLIP_Y);PATH.pY=ey.tip.clone().addScaledVector(ey.dir,CLIP_Y);PATH.dX=ex.dir.clone();PATH.dY=ey.dir.clone();
+ const wx=wires[-1].curve.getSpacedPoints(70),wy=wires[1].curve.getSpacedPoints(70).reverse();
+ const mid=[new T.Vector3(-3.2,21.6,-6.4),new T.Vector3(3.2,21.6,-6.4)];
+ const pts=[PATH.pX.clone(),...wx,...mid,...wy,PATH.pY.clone()];const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+pts[i].distanceTo(pts[i-1]));
+ PATH.pts=pts;PATH.cum=cum;PATH.L=cum[cum.length-1];PATH.hA=cum[1+wx.length-1];PATH.hB=cum[1+wx.length+2];
+ const sa=[],sb=[];PATH.wx=wx;PATH.wy=wy})();
+const _pp=new T.Vector3();
+function pathPos(s,out){const P=PATH;if(s<0)return out.copy(P.pX).addScaledVector(P.dX,s);if(s>P.L)return out.copy(P.pY).addScaledVector(P.dY,-(s-P.L));
+ let lo=0,hi=P.cum.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P.cum[m]<=s)lo=m;else hi=m}const k=(s-P.cum[lo])/(P.cum[hi]-P.cum[lo]||1);return out.lerpVectors(P.pts[lo],P.pts[hi],k)}
+const els=[];const eSprites=[];for(let i=0;i<70;i++){const sp=new T.Sprite(eMat);sp.scale.set(.95,.95,1);sp.renderOrder=100;sp.visible=false;eG.add(sp);eSprites.push(sp)}
+function spawnE(y,delay=0){const sp=eSprites.find(s=>!s.userData.on);if(!sp)return;const hx=(y-EL_TIP)/Math.cos(E[-1].ax.ang);const loc=clamp(hx,.4,3.6);
+ const hy=rnd(.5,3.2);sp.userData={on:true,s:-(CLIP_Y-loc),end:PATH.L+(CLIP_Y-hy),delay};sp.visible=false;els.push(sp)}
+const flashes=[];for(let i=0;i<8;i++){const m=new T.Sprite(new T.SpriteMaterial({map:glowTexW,color:0x7fb2ff,depthTest:false,transparent:true,blending:T.AdditiveBlending,opacity:0}));m.scale.set(2.6,2.6,1);m.renderOrder=101;m.userData={t:1};world.add(m);flashes.push(m)}
+function flash(p,col=0x7fb2ff){const f=flashes.find(x=>x.userData.t>=1)||flashes[0];f.position.copy(p);f.material.color.setHex(col);f.userData.t=0;f.material.opacity=1}
+/* anak panah arah elektron */
+const cones=[];(function(){[[PATH.wx,0],[PATH.wy,1]].forEach(([arr,k])=>{[.28,.7].forEach(f=>{const c=new T.Mesh(new T.ConeGeometry(.42,1.3,18),mk(0x2f6dff,.35,.1,{emissive:0x0f2f9a,emissiveIntensity:.7}));c.userData={arr,f,k};c.renderOrder=60;c.material.depthTest=false;world.add(c);cones.push(c)})})})();
+function placeCones(t){cones.forEach(c=>{const arr=c.userData.arr,n=arr.length-1,i=clamp(Math.round(c.userData.f*n+Math.sin(t*3+c.userData.f*6)*3),1,n-1);const a=arr[i-1],b=arr[i+1];const d=new T.Vector3().subVectors(b,a);if(c.userData.k===0)d.normalize();else d.normalize();
+ c.position.copy(arr[i]);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d)})}
+/* arus */
+const curOf=()=>.12+.88*Math.pow(1-clamp(S.t/30,0,1),.6);
+let spawnT=0,arr=0;
+function emitPair(){const y=rnd(8.6,10.8);const fire=()=>{spawnE(y,0);spawnE(y,.28);const p=new T.Vector3(E[-1].ax.tip.x+(y-EL_TIP)*E[-1].ax.dir.x/E[-1].ax.dir.y,y,.5);flash(p)};
+ if(S.view.ion&&S.step>=4&&ionsReady())iEvent(y,fire);else fire()}
+function eStep(dt){
+ spawnT-=dt;if(S.run&&spawnT<=0){emitPair();spawnT=1/(1.0*curOf())}
+ const v=11*Math.pow(curOf(),.5);
+ for(let i=els.length-1;i>=0;i--){const e=els[i],u=e.userData;if(u.delay>0){u.delay-=dt;continue}u.s+=v*dt;
+  if(u.s>=u.end){u.on=false;e.visible=false;els.splice(i,1);arr++;pathPos(u.s>PATH.L?PATH.pY:PATH.pY,_pp);const yy=EL_TIP+(CLIP_Y-(u.end-PATH.L))*Math.cos(E[1].ax.ang);flash(new T.Vector3(E[1].ax.tip.x+(yy-EL_TIP)*E[1].ax.dir.x/E[1].ax.dir.y,yy,.5),0xff8cc8);
+   if(arr%5===0&&S.view.ion&&ionsReady())mEvent(yy);continue}
+  pathPos(u.s,e.position);if(u.s<0||u.s>PATH.L)e.position.z+=.5;
+  const inM=u.s>PATH.hA&&u.s<PATH.hB;e.visible=S.view.e&&!inM;e.scale.setScalar(.95*clamp(Math.min((u.s+CLIP_Y)/1.2,(u.end-u.s)/1.2),.2,1))}
+ flashes.forEach(f=>{if(f.userData.t<1){f.userData.t+=dt*2.2;f.material.opacity=Math.max(0,1-f.userData.t);f.scale.setScalar(1.6+f.userData.t*2)}});
+}
+
+/* ===== zarah molekul ===== */
+const ionG=new T.Group();world.add(ionG);ionG.visible=false;
+const inst=(r,c,n)=>{const m=new T.InstancedMesh(new T.SphereGeometry(r,16,12),mk(c,.22,.1,{envMapIntensity:1.1}),n);m.frustumCulled=false;m.count=0;ionG.add(m);return m};
+const bondGeo=new T.CylinderGeometry(.07,.07,.5,8);bondGeo.rotateZ(Math.PI/2);
+const IM={I:inst(.34,0x7a4cc8,48),I2:inst(.3,0x3a2210,48),K:inst(.19,0x9aa7b8,80),Mn7:inst(.34,0x9b2fb3,24),Mn2:inst(.27,0xf2a6c4,24),H:inst(.15,0xff6a6a,140),S:inst(.3,0xe6c02a,24),O:inst(.17,0xdb3a3a,170)};
+IM.bond=new T.InstancedMesh(bondGeo,mk(0x3a2210,.3,.1),32);IM.bond.frustumCulled=false;IM.bond.count=0;ionG.add(IM.bond);
+const TET=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>new T.Vector3(...v).normalize().multiplyScalar(.52));
+const ions=[];let ionInit=false;const ALEN=6+ARC+6;
+const ionsReady=()=>ionInit&&S.step>=3;
+const inReg=reg=>{const side=reg==='X'?-1:1,a=rnd(0,6.283),r=Math.sqrt(Math.random())*.9;return new T.Vector3(side*AX+Math.cos(a)*r,rnd(6.6,11),Math.sin(a)*r)};
+function newIon(type,reg,pos,sc=1){const o={type,reg,p:pos||inReg(reg),v:new T.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(.5),q:new T.Quaternion().random(),av:new T.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)),sc,tsc:1,job:null,dead:false};ions.push(o);return o}
+function newAcid(type,d){const o=newIon(type,'A',new T.Vector3(),1);o.s=rnd(0,ALEN);o.ox=rnd(-.72,.72);o.oz=rnd(-.72,.72);o.d=d;acidPos(o);return o}
+function acidPos(o){const s=o.s;if(s<6)o.p.set(AX+o.ox,6-s,o.oz);else if(s<6+ARC){const a=(s-6)/RB,c=Math.cos(a),n=Math.sin(a);o.p.set(RB*c+c*o.ox,-RB*n-n*o.ox,o.oz)}else o.p.set(-AX+o.ox,s-6-ARC,o.oz)}
+function initIons(){ions.length=0;
+ for(let i=0;i<18;i++)newIon('I-','X');for(let i=0;i<18;i++)newIon('K+','X');
+ for(let i=0;i<8;i++)newIon('MnO4-','Y');for(let i=0;i<8;i++)newIon('K+','Y');for(let i=0;i<16;i++)newIon('H+','Y');
+ for(let i=0;i<12;i++)newAcid('SO4',1);for(let i=0;i<22;i++)newAcid('H+',-1);ionInit=true}
+const _dq=new T.Quaternion(),_av=new T.Vector3();
+function ionStep(dt){
+ for(const o of ions){o.sc+=(o.tsc-o.sc)*Math.min(1,dt*5);
+  _av.copy(o.av);const w=_av.length();if(w>0){_dq.setFromAxisAngle(_av.multiplyScalar(1/w),w*dt*1.2);o.q.multiply(_dq)}
+  if(o.job){const j=o.job;j.t+=dt;const k=Math.min(1,j.t/j.d);o.p.lerpVectors(j.from,j.to,sm(k));if(k>=1){const cb=j.cb;o.job=null;cb&&cb(o)}continue}
+  if(o.reg==='A'){o.s+=o.d*1.6*dt;if(o.s>ALEN||o.s<0){o.s=o.d>0?0:ALEN;o.sc=0}acidPos(o);continue}
+  const side=o.reg==='X'?-1:1;o.v.x+=rnd(-1,1)*dt*4;o.v.y+=rnd(-1,1)*dt*4;o.v.z+=rnd(-1,1)*dt*4;o.v.multiplyScalar(1-dt*1.2);const m=o.v.length();if(m>.9)o.v.multiplyScalar(.9/m);
+  o.p.addScaledVector(o.v,dt);
+  const dx=o.p.x-side*AX,dz=o.p.z,rr=Math.hypot(dx,dz);if(rr>.92){o.p.x=side*AX+dx*.92/rr;o.p.z=dz*.92/rr;o.v.multiplyScalar(-.5)}
+  const lo=S.iX+.45,hi=S.T-.45;if(o.p.y<lo){o.p.y=lo;o.v.y=Math.abs(o.v.y)}if(o.p.y>hi){o.p.y=hi;o.v.y=-Math.abs(o.v.y)}
+  const ex=side*AX+side*LEAN*(o.p.y-EL_TIP)/(HARM-EL_TIP),ex2=o.p.x-ex,dd=Math.hypot(ex2,o.p.z);if(dd<.74){const k=dd<1e-3?1:.74/dd;o.p.x=ex+(dd<1e-3?.74:ex2*k);o.p.z=dd<1e-3?0:o.p.z*k}}
+ for(let i=ions.length-1;i>=0;i--){const o=ions[i];if(o.dead&&o.sc<.03)ions.splice(i,1)}
+}
+const _M=new T.Matrix4(),_S=new T.Vector3(),_O=new T.Vector3(),_D=new T.Vector3();
+function ionWrite(){const c={I:0,I2:0,K:0,Mn7:0,Mn2:0,H:0,S:0,O:0,bond:0};
+ const put=(k,pos,q,sc)=>{if(c[k]>=IM[k].instanceMatrix.count)return;_S.setScalar(sc);_M.compose(pos,q,_S);IM[k].setMatrixAt(c[k]++,_M)};
+ const atoms=o=>{for(const t of TET){_O.copy(t).applyQuaternion(o.q).multiplyScalar(o.sc).add(o.p);put('O',_O,o.q,o.sc)}};
+ for(const o of ions){if(o.sc<.02)continue;switch(o.type){
+  case 'I-':put('I',o.p,o.q,o.sc);break;case 'K+':put('K',o.p,o.q,o.sc);break;case 'H+':put('H',o.p,o.q,o.sc);break;case 'Mn2+':put('Mn2',o.p,o.q,o.sc);break;
+  case 'MnO4-':put('Mn7',o.p,o.q,o.sc);atoms(o);break;case 'SO4':put('S',o.p,o.q,o.sc);atoms(o);break;
+  case 'I2':_D.set(.3,0,0).applyQuaternion(o.q).multiplyScalar(o.sc);put('I2',_O.copy(o.p).add(_D),o.q,o.sc);put('I2',_O.copy(o.p).sub(_D),o.q,o.sc);put('bond',o.p,o.q,o.sc);break}}
+ for(const k in IM){IM[k].count=c[k];IM[k].instanceMatrix.needsUpdate=true}}
+const surfPt=(side,y)=>new T.Vector3(side*AX+side*LEAN*(y-EL_TIP)/(HARM-EL_TIP),y,.82);
+function iEvent(y,fire){const sp=surfPt(-1,y);const c=ions.filter(o=>o.type==='I-'&&!o.job&&!o.dead).sort((a,b)=>a.p.distanceTo(sp)-b.p.distanceTo(sp)).slice(0,2);
+ if(c.length<2){fire();return}let n=0;
+ c.forEach((o,i)=>{o.job={t:0,d:1.0,from:o.p.clone(),to:sp.clone().add(new T.Vector3(i?.2:-.2,i?.32:-.32,0)),cb:()=>{if(++n<2)return;
+  c.forEach(x=>{x.dead=true;x.tsc=0;x.job=null});const m=newIon('I2','X',sp.clone(),.2);m.v.set(rnd(-.4,-.1),rnd(-.2,.2),rnd(.3,.6));fire();
+  newIon('I-','X',inReg('X'),0);const I2s=ions.filter(q=>q.type==='I2'&&!q.dead);if(I2s.length>7){I2s[0].dead=true;I2s[0].tsc=0}}}})}
+function mEvent(y){const sp=surfPt(1,y);const mn=ions.filter(o=>o.type==='MnO4-'&&!o.job&&!o.dead).sort((a,b)=>a.p.distanceTo(sp)-b.p.distanceTo(sp))[0];if(!mn)return;
+ const hs=ions.filter(o=>o.type==='H+'&&o.reg==='Y'&&!o.job&&!o.dead).sort((a,b)=>a.p.distanceTo(sp)-b.p.distanceTo(sp)).slice(0,3);
+ mn.job={t:0,d:.9,from:mn.p.clone(),to:sp.clone(),cb:()=>{flash(sp,0xff8cc8);mn.type='Mn2+';mn.v.set(rnd(.1,.4),rnd(-.2,.2),rnd(.3,.6));newIon('MnO4-','Y',inReg('Y'),0);
+  const m2=ions.filter(q=>q.type==='Mn2+'&&!q.dead);if(m2.length>7){m2[0].dead=true;m2[0].tsc=0}
+  for(let i=0;i<3;i++)newIon('H+','Y',new T.Vector3(AX+rnd(-.7,.7),6.6,rnd(-.7,.7)),0)}};
+ hs.forEach((h,i)=>{h.job={t:0,d:.9,from:h.p.clone(),to:sp.clone().add(new T.Vector3(.3*(i-1),.35*(i-1),.2)),cb:()=>{h.dead=true;h.tsc=0}}})}
+/* anak panah ion */
+const ionArr=new T.Group();world.add(ionArr);ionArr.visible=false;
+function arcArrow(rad,toX,col){const pts=[];for(let i=0;i<=32;i++){const a=toX?.15+i/32*(Math.PI-.3):Math.PI-.15-i/32*(Math.PI-.3);pts.push(new T.Vector3(rad*Math.cos(a),-rad*Math.sin(a),2.4))}
+ const cv2=new T.CatmullRomCurve3(pts);const mat=new T.MeshBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.95});
+ const tb=new T.Mesh(new T.TubeGeometry(cv2,48,.11,8,false),mat);tb.renderOrder=60;ionArr.add(tb);
+ const e=pts[pts.length-1],d=new T.Vector3().subVectors(e,pts[pts.length-2]).normalize();const cn=new T.Mesh(new T.ConeGeometry(.45,1.2,16),mat);cn.position.copy(e);cn.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);cn.renderOrder=60;ionArr.add(cn)}
+arcArrow(2.6,true,0x1f5fbf);arcArrow(5.6,false,0xe53935);
+
+/* ===== label 3D ===== */
+const LB=[
+ {k:'tube',h:'Tiub-U kaca',a:[5.0,-3.6,1.6],d:[30,38],w:()=>true},
+ {k:'acid',h:'Asid sulfurik, H<sub>2</sub>SO<sub>4</sub><br>1.0 mol dm<sup>−3</sup>',a:[0,-4.4,1.5],d:[-70,50],w:()=>S.a>-4.5},
+ {k:'ki',h:'Larutan KI 0.5 mol dm<sup>−3</sup><br><b>Lengan X</b>',a:[-5.0,10.2,1.1],d:[-215,-34],w:()=>S.hX>.6},
+ {k:'km',h:'Larutan KMnO<sub>4</sub> berasid<br>0.1 mol dm<sup>−3</sup> · <b>Lengan Y</b>',a:[5.0,10.2,1.1],d:[28,-34],w:()=>S.hY>.6},
+ {k:'ex',c:'neg',h:'Elektrod karbon X<br><b>TERMINAL NEGATIF</b> (anod)',a:[-5.4,19.2,.7],d:[-215,-26],w:()=>S.el>.95},
+ {k:'ey',c:'pos',h:'Elektrod karbon Y<br><b>TERMINAL POSITIF</b> (katod)',a:[5.4,19.2,.7],d:[26,-26],w:()=>S.el>.95},
+ {k:'gal',h:'Galvanometer analog',a:[5.5,24.6,-4.6],d:[40,-44],w:()=>true},
+ {k:'wire',h:'Wayar penyambung',a:[9.3,22.2,-2.0],d:[22,-52],w:()=>S.wire>.95},
+ {k:'clip',h:'Klip buaya',a:[-7.6,20.6,.3],d:[-150,64],w:()=>S.clip>.95&&S.mode==='A'},
+ {k:'ret',h:'Kaki retort dan pengapit',a:[-6.0,10,.3],d:[-215,8],w:()=>true},
+ {k:'gap',h:'Hujung elektrod tidak menyentuh asid',a:[-3.6,7.8,1.0],d:[-285,44],w:()=>S.el>.95&&S.hX>5},
+ {k:'ee',c:'el',h:'Elektron bergerak dalam wayar<br><b>X → Y</b>',a:()=>PATH.wx[26],d:[12,-92],w:()=>S.view.e&&S.run},
+ {k:'noe',c:'el',h:'Tiada elektron dalam larutan',a:[0,-3.4,1.6],d:[-80,92],w:()=>S.view.e&&S.run},
+ {k:'so4',c:'pos',h:'SO<sub>4</sub><sup>2−</sup> bergerak ke X',a:[-2.6,-2.2,2.4],d:[-170,-14],w:()=>S.view.ion&&S.step>=2},
+ {k:'hp',c:'neg',h:'H<sup>+</sup> bergerak ke Y',a:[5.4,-3.6,2.4],d:[28,30],w:()=>S.view.ion&&S.step>=2},
+ {k:'rt',c:'ok',h:'KEHADIRAN IODIN DISAHKAN.',a:[RACK.x-1.7,BY+8,RACK.z],d:[-120,-96],w:()=>S.starch===3},
+ {k:'rt2',h:'Sampel larutan X + kanji',a:[RACK.x-1.7,BY+3,RACK.z+1],d:[-215,14],w:()=>S.starch>=2},
+ {k:'kj',h:'Larutan kanji',a:[SB.x,BY+4,SB.z+2.4],d:[16,-8],w:()=>S.starch>=0&&S.step>=6}
+];
+const lbBox=$('#labels');
+LB.forEach(l=>{const e=document.createElement('div');e.className='lb '+(l.c||'');e.innerHTML=`<i class="ln"></i><i class="dot"></i><span class="tx">${l.h}</span>`;e.style.display='none';lbBox.appendChild(e);l.e=e;l.tx=e.querySelector('.tx');l.ln=e.querySelector('.ln');l.pv=Array.isArray(l.a)?new T.Vector3(...l.a):null});
+const _lv=new T.Vector3();
+function labelsUpdate(){const W=stage.clientWidth,H=stage.clientHeight,small=W<620;lbBox.classList.toggle('sm',small);
+ for(const l of LB){const show=S.view.lab&&l.w()&&!(small&&!['ex','ey','rt'].includes(l.k));if(!show){if(l.e.style.display!=='none')l.e.style.display='none';continue}
+  _lv.copy(l.pv||l.a());_lv.project(camera);if(_lv.z>1||Math.abs(_lv.x)>1.1||Math.abs(_lv.y)>1.1){l.e.style.display='none';continue}
+  l.e.style.display='block';const px=(_lv.x*.5+.5)*W,py=(-_lv.y*.5+.5)*H;l.e.style.transform=`translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`;
+  if(!l.set||l.set!==W){l.set=W;const sc=small?.62:1;let dx=l.d[0]*sc,dy=l.d[1]*sc;const w=l.tx.offsetWidth,h=l.tx.offsetHeight;
+   if(small){dx=dx<0?-w-8:8;if(l.k==='ex')dy=-h-22;if(l.k==='ey')dy=26}else if(dx<0&&dx>-w-4)dx=-w-8;
+   {const lim=W-(small?58:62);if(px+dx<4)dx=4-px;else if(px+dx+w>lim)dx=Math.max(4-px,lim-w-px)}
+   l.tx.style.left=dx+'px';l.tx.style.top=dy+'px';const qx=clamp(0,dx,dx+w),qy=clamp(0,dy,dy+h),len=Math.hypot(qx,qy);l.ln.style.width=len+'px';l.ln.style.transform=`rotate(${Math.atan2(qy,qx)}rad)`}}}
+
+/* ===== langkah eksperimen ===== */
+let needleA=0;
+function setNeedle(a){needle.rotation.z=-a*Math.PI/180}
+function starchReset(){S.starch=0;tubeSet(tubeA,0,[240,240,240],0);tubeSet(tubeB,0,[240,240,240],0);pipHome(pipA,15.2,BY+1.2,-2.5);pipA.g.rotation.z=-.1;pipA.inner.scale.y=.001;pipA.bulb.scale.y=1.4;
+ pipHome(pipB,SB.x,BY+.3,SB.z);pipB.inner.scale.y=.001;pipB.bulb.scale.y=1.4;dropM.forEach(d=>d.visible=false);$('#badge').classList.remove('on');$('#stRes').hidden=true;$('#bStarch').textContent='🧪 UJIAN KANJI'}
+const dropM=[0,1,2].map(()=>{const m=new T.Mesh(new T.SphereGeometry(.17,12,10),liqMat());m.visible=false;m.renderOrder=7;scene.add(m);return m});
+function applyStep(n,keep){
+ if(!keep)runners=[];stream.visible=false;S.step=n;S.busy=false;S.run=n>=6;S.t=0;S.reached=false;spawnT=0;arr=0;
+ els.length=0;eSprites.forEach(s=>{s.userData.on=false;s.visible=false});
+ S.a=n>=1?6:-5.25;S.hX=n>=2?5.5:0;S.hY=n>=3?5.5:0;updateLiquids();
+ S.el=n>=4?1:0;setElectrode(S.el);S.clip=n>=5?1:0;setClip(S.clip);S.wire=n>=5?1:0;setWire(S.wire);
+ vessels.acid.f=n>=1?.2:1;vessels.ki.f=n>=2?.55:.95;vessels.km.f=n>=3?.55:.95;Object.values(vessels).forEach(v=>v.toHome());
+ if(!keep||n<6)starchReset();
+ if(n>=3){if(!ionInit)initIons()}else{ionInit=false;ions.length=0}
+ if(n<6){needleA=0;setNeedle(0)}
+ paintLiquids(0);uiRefresh();status(...STAT[n]);$('#stNote').textContent=NOTES[n];
+}
+function* st1(){status('LANGKAH 1','Menuang asid sulfurik 1.0 mol dm⁻³ ke dalam tiub-U. Aras asid sama di kedua-dua lengan.');yield* pour(vessels.acid,-AX,.2,5.5,k=>{S.a=lerp(-5.25,6,k);updateLiquids()},()=>S.a)}
+function* st2(){status('LANGKAH 2','Menuang larutan KI 0.5 mol dm⁻³ ke dalam lengan X. Larutan KI tidak berwarna.');yield* pour(vessels.ki,-AX,.55,4,k=>{S.hX=5.5*k;updateLiquids()},()=>S.T)}
+function* st3(){status('LANGKAH 3','Menuang larutan KMnO₄ berasid 0.1 mol dm⁻³ ke dalam lengan Y. Larutan berwarna ungu.');yield* pour(vessels.km,AX,.55,4,k=>{S.hY=5.5*k;updateLiquids()},()=>S.T)}
+function* st4(){status('LANGKAH 4','Elektrod karbon dimasukkan ke dalam larutan. Hujung elektrod di atas lapisan asid.');yield* tw(3,k=>{S.el=k;setElectrode(k)});yield* wait(.4)}
+function* st5(){status('LANGKAH 5','Klip buaya mengapit elektrod. Wayar disambungkan ke terminal galvanometer.');yield* tw(1.2,k=>{S.clip=k;setClip(k)});yield* tw(2.2,k=>{S.wire=k;setWire(k)});yield* wait(.4)}
+function* st6(){S.run=true;S.t=0;spawnT=0;setMode('B');status('LANGKAH 6','Jarum galvanometer terpesong. Elektron bergerak dalam wayar dari X (negatif) ke Y (positif).');yield* wait(.8)}
+function next(){if(S.busy||S.step>=6)return;const n=S.step+1;S.busy=true;uiRefresh();const g={1:st1,2:st2,3:st3,4:st4,5:st5,6:st6}[n]();
+ run((function*(){yield* g;applyStep(n,true);if(n===6){S.run=true;toast('Eksperimen berjalan. Tukar mod A–D atau tekan Lajak masa.',5000)}})())}
+function back(){if(S.busy||S.step<=0)return;applyStep(S.step-1)}
+
+/* ===== ujian kanji ===== */
+function* pipGo(P,to,dur,arc=0,rz){const f=P.g.position.clone(),r0=P.g.rotation.z;yield* tw(dur,k=>{const e=sm(k);P.g.position.lerpVectors(f,to,e);P.g.position.y+=Math.sin(k*Math.PI)*arc;if(rz!==undefined)P.g.rotation.z=lerp(r0,rz,e)})}
+function* dropsInto(P,Tb,col,lvStep,op,mixTo){
+ for(let i=0;i<3;i++){const d=dropM[i%3];d.material.color.setRGB(col[0]/255,col[1]/255,col[2]/255,T.SRGBColorSpace);d.material.opacity=.92;d.visible=true;
+  const y0=P.g.position.y,y1=Tb.level+.25;yield* tw(.18,k=>{P.bulb.scale.y=1.4*(1-.2*k)});
+  yield* tw(.6,k=>{d.position.set(P.g.position.x,lerp(y0,y1,k*k),P.g.position.z)});d.visible=false;
+  const lv=Tb.level-(BY+.5)+lvStep;const c=mixTo?mixc(S.sampleCol,mixTo,(i+1)/3*.6):S.sampleCol;tubeSet(Tb,lv,c,op);
+  P.inner.scale.y=Math.max(.001,P.inner.scale.y-.9);yield* tw(.15,k=>{P.bulb.scale.y=1.12+.28*k});yield* wait(.35)}
+}
+function* starchTest(){
+ S.busy=true;$('#bStarch').disabled=true;uiRefresh();starchReset();S.starch=1;const sample=S.colX.slice();sample[3]=Math.max(.7,sample[3]);S.sampleCol=sample;
+ camTo('TEST');toast('Ujian kanji bermula. Penitis mengambil sedikit larutan daripada lengan X.',4200);
+ status('UJIAN KANJI · 1','Penitis mengambil sedikit larutan perang daripada lengan X.');
+ const A=pipA,up=new T.Vector3(-3.35,27,.5);
+ yield* pipGo(A,new T.Vector3(10,27,8),1.8,3,0);yield* pipGo(A,up,1.8,0);
+ yield* tw(.5,k=>{A.bulb.scale.y=1.4*(1-.35*k)});
+ yield* pipGo(A,new T.Vector3(-3.35,S.T-3.3,.5),2,0);
+ A.im.color.setRGB(sample[0]/255,sample[1]/255,sample[2]/255,T.SRGBColorSpace);A.im.opacity=.9;
+ yield* tw(1.2,k=>{A.bulb.scale.y=1.4*(.65+.35*k);A.inner.scale.y=lerp(.001,3.0,k)});yield* wait(.4);
+ yield* pipGo(A,up,1.8,0);
+ status('UJIAN KANJI · 2','Sampel dipindahkan ke dalam tabung uji.');camTo('RACK');
+ yield* pipGo(A,new T.Vector3(tubeA.x,tubeA.top+4.6,tubeA.z),2.4,3);
+ yield* dropsInto(A,tubeA,sample,.8,.85);
+ yield* pipGo(A,new T.Vector3(15.2,BY+1.2,-2.5),2.4,4,-.1);A.inner.scale.y=.001;A.bulb.scale.y=1.4;
+ S.starch=2;
+ status('UJIAN KANJI · 3','Larutan kanji ditambah titis demi titis ke dalam sampel larutan X.');toast('Tambah larutan kanji. Kanji digunakan untuk menguji kehadiran iodin.',4800);
+ const B=pipB;B.im.color.set(0xf4f6fa);B.im.opacity=.9;
+ yield* pipGo(B,new T.Vector3(SB.x,BY+14,SB.z),1.6,0);yield* pipGo(B,new T.Vector3(tubeA.x,tubeA.top+4.6,tubeA.z),2.4,3);
+ B.inner.scale.y=2.8;
+ yield* dropsInto(B,tubeA,[246,248,252],.35,.88,[18,24,84]);
+ yield* tw(2.4,k=>{const c=mixc(mixc(sample,[18,24,84],.6),[16,22,84,.97],sm(k));tubeSet(tubeA,tubeA.level-(BY+.5),c,lerp(.88,.97,k))});
+ yield* pipGo(B,new T.Vector3(SB.x,BY+14,SB.z),2.2,2);yield* pipGo(B,new T.Vector3(SB.x,BY+.3,SB.z),1.5,0);B.inner.scale.y=.001;
+ S.starch=3;$('#badge').classList.add('on');
+ status('KEPUTUSAN','Larutan bertukar biru kehitaman. KEHADIRAN IODIN DISAHKAN. Kanji bertindak balas dengan iodin.');
+ const r=$('#stRes');r.hidden=false;r.innerHTML='<b>Biru kehitaman = iodin hadir.</b> Ini membuktikan ion iodida di lengan X telah dioksidakan kepada iodin, I₂.';
+ $('#bStarch').textContent='↻ ULANG UJIAN KANJI';$('#bStarch').disabled=false;S.busy=false;uiRefresh();yield* wait(6);camTo(S.mode);
+}
+
+/* ===== mod dan UI ===== */
+const MODEDEF={A:{e:false,ion:false,g:2.4,k:1},B:{e:true,ion:false,g:1.6,k:.82},C:{e:true,ion:true,g:.9,k:.3},D:{e:false,ion:false,g:2.4,k:1}};
+function setMode(m){
+ if(m==='C'&&S.step<3)toast('Selesaikan Langkah 1 hingga 3 dahulu supaya zarah dalam larutan dapat dilihat.',4200);
+ S.mode=m;const d=MODEDEF[m];S.view.e=d.e;S.view.ion=d.ion;M.glass.envMapIntensity=d.g;lqK=d.k;
+ $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+ $('#legend').classList.toggle('on',m==='C');$('#obsp').classList.toggle('on',m==='D');syncChecks();camTo(m);}
+function syncChecks(){$('#cE').checked=S.view.e;$('#cI').checked=S.view.ion;$('#cL').checked=S.view.lab;$('#cQ').checked=S.view.eq}
+$$('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('#cE').onchange=e=>{S.view.e=e.target.checked};$('#cI').onchange=e=>{S.view.ion=e.target.checked;if(e.target.checked&&S.step<3)toast('Zarah dalam larutan tersedia selepas Langkah 3.')};
+$('#cL').onchange=e=>{S.view.lab=e.target.checked};$('#cQ').onchange=e=>{S.view.eq=e.target.checked;$('#eqCard').hidden=!e.target.checked};
+$('#bNext').onclick=next;$('#bBack').onclick=back;
+$('#bPlay').onclick=()=>{S.paused=!S.paused;uiRefresh();toast(S.paused?'Eksperimen dijeda. Jarum berhenti.':'Eksperimen diteruskan.',1800)};
+$('#bReset').onclick=()=>{applyStep(0);S.paused=false;S.slow=false;S.ff=false;uiRefresh();toast('Eksperimen diset semula.',2000);camTo(S.mode)};
+$('#bSlow').onclick=()=>{S.slow=!S.slow;uiRefresh();toast(S.slow?'Gerakan perlahan: 0.25×. Sesuai untuk menerangkan satu demi satu.':'Kelajuan biasa.',2400)};
+$('#bFF').onclick=()=>{S.ff=!S.ff;uiRefresh()};
+$('#bStarch').onclick=()=>{if(S.busy)return;run(starchTest())};
+const hms=m=>{const s=Math.round(m*60);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function uiRefresh(){
+ renderSteps();$('#hStep').textContent=S.step;
+ $('#bNext').disabled=S.busy||S.step>=6;$('#bBack').disabled=S.busy||S.step<=0;
+ $('#bNext').textContent=S.step>=6?'Selesai ✓':`NEXT ▶ Langkah ${S.step+1}`;
+ $('#bPlay').textContent=S.paused?'▶ Main':'⏸ Jeda';$('#bSlow').setAttribute('aria-pressed',S.slow);$('#bFF').setAttribute('aria-pressed',S.ff);
+ const ok=S.run&&S.t>=30&&!S.busy;$('#bStarch').disabled=!ok;
+ $('#stH').textContent=S.reached?'Eksperimen telah berjalan 30 minit. Tekan UJIAN KANJI.':'Tersedia selepas eksperimen berjalan 30 minit. Gunakan Lajak masa untuk mempercepatkannya.';
+}
+const nameX=p=>p<.08?'tidak berwarna':p<.3?'kuning pucat':p<.55?'kuning keperangan':p<.8?'perang':'perang tua';
+const nameY=p=>p<.12?'ungu':p<.4?'ungu kemerahan':p<.7?'merah jambu':p<.92?'merah jambu pucat':'tidak berwarna';
+const rgba=c=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${Math.min(1,c[3]+.1).toFixed(2)})`;
+let obsT=0;
+function obsUpdate(){const p=sm(clamp(S.t/30,0,1)),run0=S.run;
+ $('#obsp').innerHTML=`<div><h4>LARUTAN X · KI</h4><div class="sw"><i style="background:rgba(236,244,252,.4)"></i>Awal: tidak berwarna</div><div class="sw"><i style="background:${rgba(S.colX||[236,244,252,.3])}"></i>Kini: ${nameX(run0?p:0)}</div><div>Iodin, I<sub>2</sub> terbentuk.</div></div>
+ <div><h4>LARUTAN Y · KMnO<sub>4</sub></h4><div class="sw"><i style="background:rgba(84,10,112,.95)"></i>Awal: ungu</div><div class="sw"><i style="background:${rgba(S.colY||[84,10,112,.9])}"></i>Kini: ${nameY(run0?p:0)}</div><div>MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup></div></div>
+ <div><h4>GALVANOMETER DAN ELEKTRON</h4><div>Jarum: ${run0?(S.paused?'berhenti':'terpesong ke kanan'):'sifar'}</div><div>Elektron: ${run0?'X → Y melalui wayar':'tiada aliran'}</div><div>Ujian kanji: ${S.starch===3?'biru kehitaman':'belum dibuat'}</div></div>`}
+$('#legend').innerHTML=`<div><i style="background:#7a4cc8"></i>I<sup>−</sup> ion iodida</div><div><i style="background:#3a2210"></i>I<sub>2</sub> molekul iodin</div><div><i style="background:#9b2fb3"></i>MnO<sub>4</sub><sup>−</sup> (Mn ungu, O merah)</div><div><i style="background:#f2a6c4"></i>Mn<sup>2+</sup></div><div><i style="background:#ff6a6a"></i>H<sup>+</sup></div><div><i style="background:#e6c02a"></i>SO<sub>4</sub><sup>2−</sup> (S kuning, O merah)</div><div><i style="background:#9aa7b8"></i>K<sup>+</sup> (ion penonton)</div><div><i style="background:#2f6dff"></i>e<sup>−</sup> elektron (dalam wayar sahaja)</div><div style="color:#4f5873;font-size:11.5px">Model zarah: tidak mengikut skala.</div>`;
+
+/* ===== gelung ===== */
+let last=performance.now(),visible=true,slowFrames=0;
+new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(stage);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();camTo(S.mode,false);LB.forEach(l=>l.set=0)}
+new ResizeObserver(resize).observe(stage);
+function frame(now){
+ requestAnimationFrame(frame);const dtR=Math.min(.05,(now-last)/1000);last=now;if(!visible||document.hidden)return;
+ if(dtR>.04){if(++slowFrames>40&&PR>1){PR=1;renderer.setPixelRatio(1);resize();slowFrames=0}}else if(slowFrames>0)slowFrames-=.5;
+ const dt=S.paused?0:dtR*(S.slow?.25:1);
+ stepRunners(dt);
+ if(S.run&&dt>0){const t0=S.t;S.t=Math.min(30,S.t+dt*.4*(S.ff?8:1));if(S.t>=30&&t0<30){S.reached=true;S.ff=false;toast('Eksperimen telah berjalan 30 minit. Tekan UJIAN KANJI. Arus berkurang kerana ion MnO₄⁻ hampir habis.',6500);uiRefresh()}}
+ $('#hTime').textContent=hms(S.t);
+ const p=S.run?sm(clamp(S.t/30,0,1)):0;paintLiquids(p);
+ const tgtA=S.run?34*curOf():0;needleA+=(tgtA-needleA)*Math.min(1,(S.run?dt:dtR)*3);const tr=S.run&&dt>0?Math.sin(now/180)*.5*curOf():0;setNeedle(needleA+tr);
+ if(S.run)eStep(dt);
+ cones.forEach(c=>{c.visible=S.view.e&&S.run});if(S.view.e&&S.run)placeCones(now/1000);
+ ionArr.visible=S.view.ion&&S.step>=2;
+ ionG.visible=S.view.ion&&ionsReady();if(ionG.visible){ionStep(dt);ionWrite()}
+ if(S.view.auto)tgt.az+=dtR*.28;
+ camStep(dtR);
+ if(S.mode==='D'&&now-obsT>250){obsT=now;obsUpdate()}
+ renderer.render(scene,camera);labelsUpdate();
+}
+$('#loading').hidden=true;
+resize();applyStep(0);setMode('A');camTo('A',true);syncChecks();
+requestAnimationFrame(frame);
+window.__lab=Object.assign(window.__lab||{},{tubeSet,tubeA,camTo,S,applyStep,setMode,next,cam,tgt,run,starchTest,renderOnce:()=>{camStep(0);renderer.render(scene,camera);labelsUpdate()}});
+}
+
+/* ===== senarai langkah ===== */
+function renderSteps(){$('#steps').innerHTML=STEPS.map((t,i)=>`<li class="${i<S.step?'done':i===S.step?'next':''}"><b>${i<S.step?'✓':i+1}</b><span>${t}</span></li>`).join('')}
+
+/* ===== kuiz ===== */
+const QS=[
+ {q:'Elektrod manakah mengalami pengoksidaan?',t:'el',a:0,why:'Pada elektrod X, ion iodida kehilangan elektron: 2I⁻ → I₂ + 2e⁻. Kehilangan elektron ialah pengoksidaan.'},
+ {q:'Elektrod manakah mengalami penurunan?',t:'el',a:1,why:'Pada elektrod Y, ion manganat(VII) menerima elektron: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. Penerimaan elektron ialah penurunan.'},
+ {q:'Mengapakah elektron bergerak dari X ke Y?',o:['Ion iodida di X membebaskan elektron, manakala ion manganat(VII) di Y menerima elektron. Elektron mengalir melalui wayar dari X ke Y.','Elektron bergerak melalui larutan asid sulfurik dari X ke Y.','Galvanometer menghasilkan elektron dan menolaknya ke Y.','Ion hidrogen membawa elektron melalui wayar.'],a:0,why:'Elektrod X ialah sumber elektron (pengoksidaan) dan elektrod Y menerima elektron (penurunan). Elektron hanya bergerak melalui wayar luar, bukan melalui larutan.'},
+ {q:'Apakah fungsi asid sulfurik?',o:['Membolehkan ion bergerak untuk mengekalkan keseimbangan cas dan membekalkan ion H⁺ untuk penurunan MnO₄⁻.','Menjadi agen pengoksidaan yang menerima elektron daripada ion iodida.','Membawa elektron dari X ke Y melalui tiub-U.','Menukarkan larutan KI kepada iodin secara langsung.'],a:0,why:'Asid sulfurik ialah medium elektrolit. Ion SO₄²⁻ bergerak ke X dan ion H⁺ bergerak ke Y. Ion H⁺ juga diperlukan dalam setengah persamaan penurunan MnO₄⁻.'},
+ {q:'Mengapakah larutan KI bertukar perang?',o:['Ion iodida dioksidakan kepada iodin, I₂, yang berwarna perang.','Ion iodida diturunkan kepada iodin, I₂, yang berwarna perang.','Ion kalium bertukar menjadi logam kalium.','Larutan KI menyerap haba daripada wayar.'],a:0,why:'Di elektrod X: 2I⁻ → I₂ + 2e⁻. Iodin yang terbentuk berwarna perang. Ujian kanji memberi warna biru kehitaman untuk mengesahkan iodin.'},
+ {q:'Mengapakah larutan KMnO₄ ternyahwarna?',o:['Ion MnO₄⁻ yang berwarna ungu diturunkan kepada ion Mn²⁺ yang hampir tidak berwarna.','Ion MnO₄⁻ dioksidakan kepada ion Mn²⁺ yang tidak berwarna.','Air daripada asid sulfurik mencairkan larutan sehingga tiada warna.','Ion K⁺ bertindak balas dengan elektrod karbon.'],a:0,why:'Di elektrod Y: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. Ion Mn²⁺ hampir tidak berwarna, maka warna ungu semakin pudar.'},
+ {q:'Elektrod manakah terminal negatif?',t:'el',a:0,why:'Elektrod X ialah terminal negatif (anod) kerana elektron dibebaskan di sini dan mengalir keluar melalui wayar.'},
+ {q:'Elektrod manakah terminal positif?',t:'el',a:1,why:'Elektrod Y ialah terminal positif (katod) kerana elektron diterima di sini.'}
+];
+QS.splice(7,0,{q:'Apakah yang membuktikan iodin terbentuk di lengan X selepas 30 minit?',o:['Larutan kanji bertukar biru kehitaman apabila ditambah kepada sampel larutan X.','Larutan kanji bertukar ungu apabila ditambah kepada sampel larutan X.','Jarum galvanometer kembali ke sifar.','Larutan KI menjadi lebih jernih.'],a:0,why:'Kanji digunakan untuk menguji kehadiran iodin. Warna biru kehitaman menunjukkan iodin hadir.'});
+QS.length=8;
+let qi=0,qs=0,qwrong=[],qans=false,qorder=[];
+function quizStart(){qi=0;qs=0;qwrong=[];qorder=QS.map(q=>q.t==='el'?null:shuffle(q.o.map((_,i)=>i)));quizShow()}
+function quizShow(){const box=$('#quiz');
+ if(qi>=QS.length){box.innerHTML=`<div class="score">Markah: ${qs} / ${QS.length}</div><p>${qs===QS.length?'Cemerlang! Semua jawapan betul. 🌸':qs>=6?'Bagus. Baca pembetulan di bawah.':'Cuba lagi selepas mengulang eksperimen.'}</p>${qwrong.length?`<ul class="review">${qwrong.map(i=>`<li><b>${QS[i].q}</b><br>${QS[i].why}</li>`).join('')}</ul>`:''}<button id="qAgain" class="primary">↺ Cuba lagi</button>`;$('#qAgain').onclick=quizStart;return}
+ const q=QS[qi];qans=false;
+ const opts=q.t==='el'?['Elektrod X','Elektrod Y']:qorder[qi].map(i=>q.o[i]);
+ box.innerHTML=`<div class="qbar"><span>Soalan ${qi+1} / ${QS.length}</span><span>Markah: ${qs}</span></div><div class="qtxt">${q.q}</div>${q.t==='el'?'<p class="hint" style="margin:-6px 0 10px">Rujuk model 3D jika perlu. Elektrod X berada di lengan kiri dan elektrod Y di lengan kanan.</p>':''}<div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div id="qfb" aria-live="polite"></div><div style="margin-top:10px"><button id="qNext" class="primary" hidden>${qi===QS.length-1?'Lihat markah ▶':'Soalan seterusnya ▶'}</button></div>`;
+ $$('#quiz .opts button').forEach(b=>{b.onclick=()=>{if(qans)return;qans=true;const sel=+b.dataset.i,real=q.t==='el'?sel:qorder[qi][sel],ok=real===q.a;if(ok)qs++;else qwrong.push(qi);
+  $$('#quiz .opts button').forEach((x,i)=>{const r=q.t==='el'?i:qorder[qi][i];x.disabled=true;x.style.opacity=1;if(r===q.a)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  $('#qfb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b class="h">${ok?'✓ Betul!':'✗ Belum tepat.'}</b>${q.t==='el'&&!ok?`Jawapan betul: ${q.a?'Elektrod Y':'Elektrod X'}. `:''}${q.why}</div>`;$('#qNext').hidden=false;$('#qNext').focus()}});
+ $('#qNext').onclick=()=>{qi++;quizShow()};
+}
+function buildUI(){renderSteps();quizStart();$('#bNext').onclick=null}
+boot();
+})();
+</script></body></html>
