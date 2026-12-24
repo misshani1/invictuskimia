@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atom Evolution: The Journey of Atomic Discovery – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Aplikasi web interaktif Kimia Tingkatan 4 KSSM Bab 2 Jirim dan Struktur Atom. Atom Evolution: perkembangan model atom Dalton, Thomson, Rutherford, Bohr dan Chadwick dengan animasi transformasi model, eksperimen penyerakan zarah alfa pada kepingan emas, mod Watch the Particles, galeri saintis, perbandingan model, permainan ATOM QUEST lima tahap dengan lencana dan sijil digital, serta rumusan pembelajaran.">
+<style>
+:root{color-scheme:light;
+--bg:#f7f4fd;--card:#ffffff;--ink:#0b1f3a;--mut:#4f5873;--line:#e3daf4;--navy:#0b1f3a;--tq:#14b8b0;--tqt:#0a7f7a;--tqs:#dff6f4;
+--p:#e5383b;--n:#8d99ae;--e:#2f6fe0;--warn:#b4441a;--warns:#fdeee6;--ok:#137a3a;--oks:#e3f6ea;--gold:#f59e0b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+h1,h2,h3{line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--tq)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px;width:100%}
+header{background:var(--navy);color:#fff;padding:22px 0 0}
+header .brand{font-weight:700;font-size:20px;color:#7fe6df}
+header .sub{font-size:14px;color:#c4d6ea}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.clock{text-align:right;background:#ffffff14;border:1px solid #ffffff2a;border-radius:12px;padding:8px 14px}
+.clock b{display:block;font-size:26px;font-variant-numeric:tabular-nums;color:#fff;line-height:1.1}
+.clock span{font-size:14px;font-weight:600;color:#c4d6ea}
+@media(max-width:600px){.clock{text-align:left;width:100%}}
+header h1{font-size:clamp(28px,5vw,48px);margin:12px 0 0;letter-spacing:.04em}
+header h1 .k{color:#7fe6df}
+header .h2{font-size:clamp(14px,2vw,18px);letter-spacing:.18em;color:#c4d6ea;font-weight:600;margin:4px 0}
+header .tag{font-size:15px;color:#fff;margin:6px 0 2px}
+header .obj{font-size:14px;color:#c4d6ea;margin:0 0 12px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a,nav button{color:#d8e6f3;text-decoration:none;padding:11px 14px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px;background:transparent;border:0;min-height:44px}
+nav a.back{color:#7fe6df}
+nav button:hover,nav a:hover{background:#ffffff14}
+nav button[aria-selected=true]{background:var(--bg);color:var(--navy)}
+main.wrap{flex:1;padding:18px 16px 40px}
+footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+.view{display:none}.view.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sec-h{font-size:clamp(20px,2.6vw,26px);margin:6px 0 6px}
+.lead{color:var(--mut);margin:0 0 14px}
+details.obj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-bottom:14px}
+details.obj summary{cursor:pointer;font-weight:700;min-height:28px}
+details.obj ol{margin:8px 0 4px;padding-left:22px}
+.note{background:var(--tqs);border-left:5px solid var(--tq);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.note.warm{background:var(--warns);border-color:var(--gold)}
+.note.small{font-size:14px;color:var(--mut);background:#f1eefb;border-color:#b9a8e6}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.speed{display:flex;gap:4px;align-items:center;font-size:14px;color:var(--mut);font-weight:600;flex-wrap:wrap}
+.speed button{padding:6px 10px;min-width:52px}
+.speed button[aria-pressed=true]{border-color:var(--tq);background:var(--tqs);color:var(--tqt)}
+.primary{background:var(--tq);border-color:var(--tq);color:#04231f;font-weight:700}
+.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut);align-items:center}
+.legend i{display:inline-flex;width:22px;height:22px;border-radius:50%;vertical-align:-6px;margin-right:5px;color:#fff;font-style:normal;font-size:10px;font-weight:700;align-items:center;justify-content:center}
+canvas{display:block;width:100%;background:#fff;border-radius:12px}
+
+/* ---- Garis masa ---- */
+.tl{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;position:relative;scroll-snap-type:x mandatory}
+.tl::before{content:"";position:absolute;left:20px;right:20px;top:46px;height:4px;background:linear-gradient(90deg,#f59e0b,#e5383b,#6d4fc2,#2f6fe0,#14b8b0);border-radius:4px;z-index:0}
+.sci{flex:1 0 150px;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 8px;position:relative;z-index:1;scroll-snap-align:start;text-align:center;min-height:0}
+.sci img{width:64px;height:80px;object-fit:cover;border-radius:12px;border:3px solid #fff;box-shadow:0 2px 8px #0b1f3a33}
+.sci b{font-size:14px;line-height:1.2}
+.sci small{font-size:12px;color:var(--mut);font-weight:500}
+.sci .yr{font-size:12px;background:var(--navy);color:#7fe6df;border-radius:20px;padding:1px 10px}
+.sci[aria-pressed=true]{border-color:var(--tq);background:var(--tqs);box-shadow:0 0 0 3px #14b8b044}
+.sci .tick{position:absolute;top:6px;right:8px;font-size:14px;color:var(--ok)}
+.stage{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;margin-top:6px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.profile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:820px){.profile{flex-direction:row;flex-wrap:wrap;align-items:flex-start}.profile .portrait{width:120px}.profile .pinfo{flex:1 1 200px}}
+.portrait{position:relative;width:100%;max-width:232px;margin:0 auto}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;box-shadow:0 4px 14px #0b1f3a33}
+.portrait span{position:absolute;left:6px;bottom:6px;background:#0b1f3acc;color:#fff;font-size:11px;padding:1px 8px;border-radius:8px}
+.pinfo h3{font-size:20px}
+.pinfo .meta{font-size:14px;color:var(--mut)}
+.chip{display:inline-block;background:var(--tqs);color:var(--tqt);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700;margin:2px 4px 2px 0}
+.chip.gold{background:#fff3d6;color:#8a5300}
+.viewer{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;position:relative}
+.viewer:fullscreen,.viewer.maxi{background:var(--bg);overflow:auto;padding:16px;border-radius:0}
+.viewer.maxi{position:fixed;inset:0;z-index:60}
+.mlabel{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.mlabel h3{font-size:clamp(18px,2.4vw,24px);letter-spacing:.06em;color:var(--navy)}
+.cap{background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;margin-top:8px;min-height:52px;font-weight:500;display:flex;gap:10px;align-items:center}
+.cap .st{background:#7fe6df;color:#04231f;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.steps{display:flex;gap:6px;margin-top:8px}
+.steps button{flex:1;min-height:12px;height:12px;padding:0;border-radius:6px;border:0;background:var(--line);position:relative;overflow:hidden}
+.steps button i{position:absolute;inset:0;width:0;background:var(--tq)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ctrl button{flex:1 1 120px}
+#tlCanvas{aspect-ratio:16/10}
+.viewer:fullscreen #tlCanvas,.viewer.maxi #tlCanvas{aspect-ratio:auto;height:calc(100vh - 260px);min-height:260px}
+.expl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.expl ol{margin:6px 0 0;padding-left:22px}
+.expl li{margin:4px 0}
+.expl h4{margin:0;font-size:16px}
+
+/* ---- Watch ---- */
+#watch{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+#watch:fullscreen,#watch.maxi{background:var(--bg);overflow:auto;border-radius:0}
+#watch.maxi{position:fixed;inset:0;z-index:60}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}
+@media(max-width:820px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+#wCanvas{aspect-ratio:16/10}
+#watch:fullscreen #wCanvas,#watch.maxi #wCanvas{aspect-ratio:auto;height:calc(100vh - 230px);min-height:280px}
+.stagebar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stagebar button{flex:1 1 110px;font-size:13px;padding:6px 8px}
+.stagebar button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.wlab{font-size:clamp(18px,2.6vw,28px);font-weight:800;color:var(--navy);letter-spacing:.04em;min-height:1.3em}
+.wlab small{display:block;font-size:14px;color:var(--mut);letter-spacing:.1em;font-weight:700}
+.side{display:flex;flex-direction:column;gap:10px}
+.pcount{display:grid;gap:8px}
+.pc{display:flex;align-items:center;gap:10px;background:#f7f5fd;border:2px solid var(--line);border-radius:12px;padding:8px 10px;transition:.3s}
+.pc .dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+.pc b{font-size:22px;margin-left:auto;font-variant-numeric:tabular-nums}
+.pc.off{opacity:.4}
+.pc.new{border-color:#facc15;background:#fffbe6;box-shadow:0 0 0 3px #facc1555}
+
+/* ---- Galeri & perbandingan ---- */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.gcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:.2s}
+.gcard:hover{transform:translateY(-3px);border-color:var(--tq);box-shadow:0 8px 20px #0b1f3a1f}
+.gcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.gcard h3{font-size:17px}
+.gcard p{margin:0;font-size:14px;color:var(--mut);font-weight:400}
+.modal{position:fixed;inset:0;background:#0b1f3a99;z-index:80;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex;animation:fade .25s}
+.mbox{background:var(--card);border-radius:20px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:18px;position:relative}
+.mbox .x{position:absolute;top:10px;right:10px;min-width:44px}
+.pgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px}
+@media(max-width:640px){.pgrid{grid-template-columns:minmax(0,1fr)}.pgrid .portrait{max-width:160px}}
+.cmp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.cmp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cbtn{padding:8px;display:flex;flex-direction:column;gap:6px;align-items:stretch;border-radius:16px}
+.cbtn canvas{aspect-ratio:1}
+.cbtn b{font-size:14px;text-align:center}
+.cbtn[aria-pressed=true]{border-color:var(--tq);background:var(--tqs)}
+.cdetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:760px){.cdetail{grid-template-columns:minmax(0,1fr)}}
+#cBig{aspect-ratio:4/3}
+dl.info{margin:0;display:grid;gap:8px}
+dl.info dt{font-weight:700;font-size:14px;color:var(--tqt);letter-spacing:.04em}
+dl.info dd{margin:0}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+tr.hl td{background:var(--tqs)}
+.tablewrap{overflow-x:auto;margin-top:14px}
+
+/* ---- Rumusan ---- */
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
+@media(max-width:900px){.sum{grid-template-columns:minmax(0,1fr)}}
+.snode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;opacity:0;transform:translateY(14px);transition:.5s}
+.snode.in{opacity:1;transform:none}
+.snode canvas{aspect-ratio:1;max-width:200px;margin:0 auto}
+@media(max-width:900px){.snode{display:grid;grid-template-columns:110px minmax(0,1fr);text-align:left;gap:12px;align-items:center}}
+.snode h3{font-size:16px;margin:6px 0 2px}
+.snode .y{font-size:13px;color:var(--mut)}
+.final{background:linear-gradient(135deg,#0b1f3a,#25306b);color:#fff;border-radius:18px;padding:22px;margin-top:16px;font-size:clamp(17px,2.2vw,22px);text-align:center;line-height:1.5}
+
+/* ---- ATOM QUEST ---- */
+#quest{background:linear-gradient(135deg,#fff6e0 0%,#e7f6ff 50%,#f4e9ff 100%);border-radius:22px;padding:16px;border:2px solid #f0e2c4;position:relative}
+.qhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.qtitle{font-weight:800;font-size:clamp(20px,3vw,30px);color:#5b21b6;letter-spacing:.02em;line-height:1.1}
+.qtitle small{display:block;font-size:14px;color:#c2410c;letter-spacing:.14em}
+.qstat{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{background:#fff;border-radius:30px;padding:6px 14px;font-weight:800;box-shadow:0 2px 0 #0b1f3a22;font-size:16px}
+.pill.star{color:#b45309}
+.prog{height:16px;background:#fff;border-radius:10px;overflow:hidden;margin:12px 0 6px;box-shadow:inset 0 1px 3px #0003}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);transition:width .6s;border-radius:10px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.badge{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 12px;font-size:13px;font-weight:700;border:2px dashed #d6cde8;color:#8a84a3}
+.badge .em{font-size:22px;filter:grayscale(1);opacity:.5}
+.badge.got{border:2px solid #f59e0b;color:#7c2d12;background:#fffbeb;animation:pop .5s}
+.badge.got .em{filter:none;opacity:1}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.levels{grid-template-columns:minmax(0,1fr)}}
+.lvl{border:0;border-radius:20px;padding:14px 10px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 #0002;transition:transform .15s;text-align:center}
+.lvl:hover{transform:translateY(-3px)}
+.lvl .ic{font-size:34px;line-height:1}
+.lvl b{font-size:15px;line-height:1.2}
+.lvl small{font-weight:600;opacity:.92}
+.lvl .stars{letter-spacing:2px;font-size:16px}
+.lvl.next{outline:4px solid #facc15;outline-offset:2px;animation:glow 1.6s infinite}
+@keyframes glow{50%{outline-color:#fde68a}}
+.mascot{display:flex;align-items:center;gap:10px;margin:12px 0}
+.mascot .face{font-size:40px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(8deg)}}
+.bubble{background:#fff;border-radius:16px;padding:10px 14px;font-weight:600;position:relative;flex:1;box-shadow:0 2px 0 #0b1f3a1a;min-height:46px}
+.bubble.ok{background:#dcfce7;color:#14532d}.bubble.bad{background:#ffe4e6;color:#881337}
+.garea{background:#ffffffcc;border-radius:18px;padding:14px;min-height:200px}
+.gh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.gh h3{font-size:20px;color:#5b21b6}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;background:#e5e0f0}.dots i.ok{background:#22c55e}.dots i.fix{background:#f59e0b}.dots i.cur{background:#8b5cf6;animation:pop .6s}
+[data-drag]{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.dcard{background:#fff;border:3px solid #c4b5fd;border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px;box-shadow:0 3px 0 #a78bfa66;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px}
+.dcard.sel{outline:4px solid #f59e0b;outline-offset:2px}
+.dcard.used{opacity:.25;pointer-events:none}
+.ghost{position:fixed;z-index:200;pointer-events:none;transform:rotate(-3deg) scale(1.05);box-shadow:0 12px 24px #0004;opacity:.95}
+.dzone{border:3px dashed #c4b5fd;border-radius:14px;padding:8px;min-height:60px;background:#faf7ff;transition:.15s}
+.dzone.over{border-color:#f59e0b;background:#fff7e0;transform:scale(1.02)}
+.dzone.ok{border-style:solid;border-color:#22c55e;background:#f0fdf4}
+.dzone.fix{border-style:solid;border-color:#f59e0b;background:#fffbeb}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.bank{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.g1{display:grid;gap:8px}
+.g1row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;align-items:stretch}
+@media(max-width:520px){.g1row{grid-template-columns:96px minmax(0,1fr)}}
+.who{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px;font-weight:700;font-size:14px;line-height:1.2}
+.who img{width:44px;height:54px;object-fit:cover;border-radius:10px}
+@media(max-width:520px){.who{flex-direction:column;text-align:center;font-size:12px}}
+.placed{background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px}
+.g2slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.g2slots{grid-template-columns:minmax(0,1fr)}}
+.g2slots .dzone{min-height:96px;display:flex;flex-direction:column;gap:4px}
+.g2slots .num{font-weight:800;color:#7c3aed;font-size:13px}
+.g3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.g3{grid-template-columns:minmax(0,1fr)}}
+#board{width:100%;max-width:440px;aspect-ratio:1;display:block;margin:0 auto;background:#fff;border-radius:50%;box-shadow:0 0 0 4px #e9d5ff}
+#board.over{box-shadow:0 0 0 6px #f59e0b}
+.pbank{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.pchip{width:76px;height:76px;border-radius:50%;color:#fff;font-weight:800;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset -6px -8px 0 #0002,0 4px 0 #0002;border:0;line-height:1}
+.pchip small{font-size:11px;font-weight:700;margin-top:3px}
+.need{display:grid;gap:6px;margin-top:8px}
+.need div{display:flex;justify-content:space-between;background:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.need div.done{background:#dcfce7}
+.g45{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:700px){.g45{grid-template-columns:minmax(0,1fr)}}
+.g45 canvas{aspect-ratio:4/3;border:3px solid #e9d5ff}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:6px;align-items:center}
+.pair .arr{font-size:30px;text-align:center;color:#7c3aed;font-weight:800}
+.pair figure{margin:0;text-align:center;font-weight:700;font-size:14px}
+.pair canvas{aspect-ratio:1;border:3px solid #e9d5ff}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}.pair .arr{transform:rotate(90deg)}}
+.ans{min-height:80px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#7c3aed;text-align:center}
+.result{text-align:center;padding:10px}
+.result .big{font-size:56px;line-height:1}
+.result .sc{font-size:34px;font-weight:800;color:#5b21b6}
+.result ul{text-align:left;max-width:620px;margin:10px auto;background:#fff;border-radius:12px;padding:10px 14px 10px 32px}
+.qbtn{border:0;border-radius:14px;padding:10px 18px;font-weight:800;color:#fff;background:#8b5cf6;box-shadow:0 4px 0 #6d28d9}
+.qbtn.alt{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.qbtn.grn{background:#16a34a;box-shadow:0 4px 0 #166534}
+.qbtn:active{transform:translateY(3px);box-shadow:none}
+.fx{position:fixed;z-index:300;pointer-events:none;font-size:26px;font-weight:800}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-250%);background:#fff;border:3px solid #f59e0b;border-radius:16px;padding:10px 18px;font-weight:800;z-index:400;transition:transform .4s;box-shadow:0 10px 30px #0003;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+/* Sijil */
+.cert{background:#fffdf6;border:10px double #b8860b;border-radius:16px;padding:26px 20px;text-align:center;position:relative}
+.cert h2{font-size:clamp(22px,4vw,34px);color:#7c2d12;letter-spacing:.08em}
+.cert .nm{font-size:clamp(24px,4.5vw,40px);font-weight:800;color:#0b1f3a;border-bottom:2px solid #b8860b;display:inline-block;padding:0 20px;margin:10px 0;min-width:60%}
+.cert .bd{font-size:46px}
+.cert .sig{display:flex;justify-content:space-between;gap:10px;margin-top:18px;font-size:14px;color:#4f5873;flex-wrap:wrap}
+.cform{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.cform input{flex:1 1 220px;font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);min-height:44px}
+.credits{font-size:13px;color:var(--mut);margin-top:16px}
+.credits a{color:var(--tqt)}
+@media print{
+ body *{visibility:hidden}
+ #certBox,#certBox *{visibility:visible}
+ #certBox{position:absolute;left:0;top:0;width:100%}
+ .modal{background:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}</style></head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div><div class="brand">KIMIA</div><div class="sub">INTERACTIVE LEARNING HUB · Pusat Pembelajaran Digital Kimia SPM</div></div>
+   <div class="clock"><b id="clkT">--:--:--</b><span id="clkD">&nbsp;</span></div></div>
+  <h1>ATOM <span class="k">EVOLUTION</span></h1>
+  <div class="h2">THE JOURNEY OF ATOMIC DISCOVERY</div>
+  <p class="tag">Dari Atom Tidak Terbahagi kepada Struktur Atom Moden.</p>
+  <p class="obj">Kimia Tingkatan 4 KSSM · Bab 2: Jirim dan Struktur Atom</p>
+  <nav role="tablist" aria-label="Menu aplikasi">
+   <a href="../simulasi.html" class="back">← Simulasi Kimia</a>
+   <button role="tab" data-view="timeline" aria-selected="true">Garis Masa</button>
+   <button role="tab" data-view="watch" aria-selected="false">Watch the Particles</button>
+   <button role="tab" data-view="gallery" aria-selected="false">Kenali Saintis</button>
+   <button role="tab" data-view="compare" aria-selected="false">Perbandingan Model</button>
+   <button role="tab" data-view="quest" aria-selected="false">ATOM QUEST</button>
+   <button role="tab" data-view="summary" aria-selected="false">Rumusan</button>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ BAHAGIAN 1 & 2: GARIS MASA + MODEL ============ -->
+<section class="view on" id="v-timeline" aria-labelledby="h-tl">
+ <details class="obj"><summary>🎯 Objektif Pembelajaran</summary>
+  <ol>
+   <li>Menghuraikan perkembangan model struktur atom berdasarkan penemuan ahli sains.</li>
+   <li>Mengenal pasti sumbangan setiap ahli sains.</li>
+   <li>Memahami bagaimana penemuan zarah subatom mengubah model struktur atom.</li>
+   <li>Mengenal pasti kedudukan proton, neutron dan elektron dalam atom.</li>
+   <li>Membandingkan model atom Dalton, Thomson, Rutherford, Bohr dan Chadwick.</li>
+  </ol>
+ </details>
+ <h2 class="sec-h" id="h-tl">Atom Discovery Timeline</h2>
+ <p class="lead">Tekan nama saintis. Tonton bagaimana penemuan baharu mengubah model atom.</p>
+ <div class="tl" id="tlBar" role="group" aria-label="Pilih saintis"></div>
+
+ <div class="stage">
+  <aside class="profile" id="tlProfile" aria-live="polite"></aside>
+  <div class="viewer" id="tlViewer">
+   <div class="mlabel"><h3 id="tlLabel">MODEL ATOM DALTON</h3>
+    <div class="tools">
+     <div class="speed" role="group" aria-label="Kelajuan animasi">Kelajuan:
+      <button data-speed="0.5" aria-pressed="false">0.5×</button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="1.5" aria-pressed="false">1.5×</button><button data-speed="2" aria-pressed="false">2×</button></div>
+     <label style="font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="tlLabels" checked style="width:20px;height:20px"> Label</label>
+     <button id="tlFS" title="Skrin penuh">⛶ Skrin Penuh</button>
+    </div>
+   </div>
+   <canvas id="tlCanvas" aria-label="Animasi model atom" role="img"></canvas>
+   <div class="steps" id="tlSteps" aria-label="Langkah animasi"></div>
+   <div class="cap"><span class="st" id="tlStepNo">1/4</span><span id="tlCap">…</span></div>
+   <div class="ctrl">
+    <button class="primary" id="tlPlay">⏸ Jeda</button>
+    <button id="tlReplay">↻ Ulang Animasi</button>
+    <button id="tlReset">⟲ Reset</button>
+    <button id="tlRand">🎲 Saintis Rawak</button>
+    <button class="navy" id="tlNext">NEXT DISCOVERY →</button>
+   </div>
+   <div class="legend" style="margin-top:10px">
+    <span><i style="background:var(--p)">p⁺</i>Proton</span><span><i style="background:var(--n)">n⁰</i>Neutron</span><span><i style="background:var(--e)">e⁻</i>Elektron</span>
+   </div>
+  </div>
+ </div>
+ <div class="expl">
+  <div class="card"><h4 id="exH">Penerangan</h4><ol id="exList"></ol></div>
+  <div class="card"><h4>Nota Penting</h4><div class="note" id="exNote"></div><div class="note small" id="exHist"></div>
+   <div class="note small">Model atom ialah representasi saintifik. Ia bukan gambaran sebenar berskala. Nukleus sebenar jauh lebih kecil berbanding atom.</div></div>
+ </div>
+</section>
+
+<!-- ============ BAHAGIAN 3: WATCH THE PARTICLES ============ -->
+<section class="view" id="v-watch" aria-labelledby="h-w">
+ <h2 class="sec-h" id="h-w">Atomic Discovery – Watch the Particles</h2>
+ <p class="lead">Lihat zarah subatom muncul satu demi satu apabila penemuan baharu berlaku.</p>
+ <div id="watch">
+  <div class="stagebar" id="wStages" role="group" aria-label="Pilih stage"></div>
+  <div class="wgrid">
+   <div>
+    <div class="mlabel"><div class="wlab" id="wLab"><small>STAGE 1</small>MODEL ATOM DALTON</div>
+     <div class="tools"><div class="speed" role="group" aria-label="Kelajuan animasi">Kelajuan:
+      <button data-speed="0.5" aria-pressed="false">0.5×</button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="1.5" aria-pressed="false">1.5×</button><button data-speed="2" aria-pressed="false">2×</button></div>
+      <button id="wFS">⛶ Skrin Penuh</button></div></div>
+    <canvas id="wCanvas" role="img" aria-label="Evolusi zarah subatom"></canvas>
+    <div class="ctrl">
+     <button class="primary" id="wPlay">▶ PLAY EVOLUTION</button>
+     <button id="wPause">⏸ PAUSE</button>
+     <button id="wPrev">← PREVIOUS DISCOVERY</button>
+     <button class="navy" id="wNext">NEXT DISCOVERY →</button>
+     <button id="wReset">⟲ RESET</button>
+    </div>
+   </div>
+   <div class="side">
+    <div class="card" style="padding:12px"><b style="font-size:14px;color:var(--mut)">ZARAH DALAM MODEL</b>
+     <div class="pcount" id="wCount" style="margin-top:8px"></div></div>
+    <div class="note" id="wNote"></div>
+    <div class="note small">Bilangan zarah ialah contoh. Model akhir menunjukkan atom karbon: 6 p⁺, 6 n⁰, 6 e⁻ (susunan elektron 2.4). Model bukan skala sebenar.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ BAHAGIAN 4: KENALI SAINTIS ============ -->
+<section class="view" id="v-gallery" aria-labelledby="h-g">
+ <h2 class="sec-h" id="h-g">Kenali Saintis</h2>
+ <p class="lead">Tekan kad untuk melihat profil saintis bersama model atomnya.</p>
+ <div class="gal" id="gal"></div>
+ <p class="credits" id="credits"></p>
+</section>
+
+<!-- ============ BAHAGIAN 5: PERBANDINGAN ============ -->
+<section class="view" id="v-compare" aria-labelledby="h-c">
+ <h2 class="sec-h" id="h-c">Perbandingan Model Atom</h2>
+ <p class="lead">Tekan mana-mana model untuk membesarkannya.</p>
+ <div class="cmp" id="cmp"></div>
+ <div class="cdetail">
+  <div class="card"><h3 id="cTitle" style="margin-bottom:8px">MODEL ATOM DALTON</h3><canvas id="cBig" role="img" aria-label="Model dibesarkan"></canvas>
+   <div class="legend" style="margin-top:8px"><span><i style="background:var(--p)">p⁺</i>Proton</span><span><i style="background:var(--n)">n⁰</i>Neutron</span><span><i style="background:var(--e)">e⁻</i>Elektron</span></div></div>
+  <div class="card"><dl class="info" id="cInfo"></dl></div>
+ </div>
+ <div class="tablewrap"><table id="cTable"><thead><tr><th>Bil.</th><th>Model</th><th>Ciri utama</th><th>Zarah subatom</th><th>Penemuan</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ============ BAHAGIAN 6: ATOM QUEST ============ -->
+<section class="view" id="v-quest" aria-labelledby="h-q">
+ <div id="quest">
+  <div class="qhead">
+   <div class="qtitle" id="h-q">⚛️ ATOM QUEST<small>THE SCIENCE ADVENTURE</small></div>
+   <div class="qstat"><span class="pill star" id="qScore">⭐ 0 mata</span><span class="pill" id="qDone">🏁 0/5 tahap</span>
+    <button class="pill" id="qSound" aria-pressed="true" style="border:0">🔊 Bunyi</button>
+    <button class="qbtn grn" id="qCertBtn" hidden>🎓 Sijil Saya</button></div>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="qProg"></i></div>
+  <div class="badges" id="qBadges"></div>
+  <div class="mascot"><div class="face" aria-hidden="true">🧑‍🔬</div><div class="bubble" id="qBubble" aria-live="polite">Hai saintis muda! Pilih satu tahap untuk mula. Seret kad ke tempat yang betul, atau tekan kad kemudian tekan ruang jawapan.</div></div>
+  <div class="levels" id="qLevels"></div>
+  <div class="garea" id="gArea" style="margin-top:14px" hidden></div>
+ </div>
+</section>
+
+<!-- ============ BAHAGIAN 7: RUMUSAN ============ -->
+<section class="view" id="v-summary" aria-labelledby="h-s">
+ <h2 class="sec-h" id="h-s">Rumusan Pembelajaran</h2>
+ <p class="lead">Garis masa lengkap perkembangan model atom.</p>
+ <div class="sum" id="sum"></div>
+ <div class="final">“Model atom berkembang apabila ahli sains memperoleh bukti dan penemuan baharu. Setiap penemuan membantu kita memahami struktur atom dengan lebih mendalam.”</div>
+ <div class="ctrl" style="justify-content:center"><button class="primary" style="flex:0 1 260px" data-go="timeline">↻ Tonton semula dari Dalton</button><button class="navy" style="flex:0 1 260px" data-go="quest">⚛️ Main ATOM QUEST</button></div>
+</section>
+</main>
+
+<div class="modal" id="mSci" role="dialog" aria-modal="true" aria-labelledby="mSciT"><div class="mbox" id="mSciBox"></div></div>
+<div class="modal" id="mCert" role="dialog" aria-modal="true" aria-labelledby="certT"><div class="mbox">
+ <button class="x" id="certX" aria-label="Tutup">✕</button>
+ <h3 id="certT" style="margin-bottom:6px">🎓 Sijil Digital ATOM QUEST</h3>
+ <div class="cform"><input id="certName" maxlength="40" placeholder="Tulis nama penuh anda" aria-label="Nama pelajar"><button class="qbtn" id="certPrint">🖨️ Cetak</button><button class="qbtn alt" id="certPng">⬇️ Muat Turun PNG</button></div>
+ <div class="cert" id="certBox"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const COL={p:'#e5383b',n:'#8d99ae',e:'#2f6fe0'};
+
+/* ================= DATA SAINTIS ================= */
+const SCI=[
+{id:'dalton',nama:'JOHN DALTON',pendek:'Dalton',hidup:'1766–1844',tahun:'1803',tahunT:'Teori atom: sekitar 1803',negara:'England',img:'atom-evolution/dalton.jpg',
+ sumbangan:'Memperkenalkan teori atom. Jirim terdiri daripada atom.',
+ model:'MODEL ATOM DALTON',ringkas:'Atom ialah sfera pejal.',
+ terang:['Jirim terdiri daripada zarah yang dipanggil atom.','Atom ialah jasad berbentuk sfera yang kecil dan tidak boleh dicipta, dimusnahkan atau dibahagi lagi.','Unsur yang sama mempunyai atom yang sama.'],
+ nota:'Tiada zarah subatom dipaparkan dalam model ini.',
+ sejarah:'Dalton tidak tahu tentang zarah subatom. Zarah subatom pertama (elektron) ditemui 94 tahun kemudian.',
+ zarah:'Tiada zarah subatom',kedudukan:'Atom ialah sfera pejal yang seragam.',ciri:'Atom berbentuk sfera pejal yang kecil dan tidak boleh dibahagi.',bawa:'Kajian tentang cara unsur bergabung membentuk sebatian.',
+ fakta:'Dalton buta warna. Buta warna pernah dipanggil "Daltonisme" sempena namanya.',
+ sumber:{fail:'John_Dalton_by_Thomas_Phillips,_1835.jpg',oleh:'Lukisan oleh Thomas Phillips, 1835',lesen:'Domain awam'}},
+{id:'thomson',nama:'J.J. THOMSON',pendek:'Thomson',hidup:'1856–1940',tahun:'1897',tahunT:'Elektron: 1897 · Model: 1904',negara:'England',img:'atom-evolution/thomson.jpg',
+ sumbangan:'Menemui elektron melalui eksperimen sinar katod.',
+ model:'MODEL ATOM THOMSON',ringkas:'Elektron ditemui.',
+ terang:['Menemui zarah bercas negatif yang dipanggil elektron.','Atom sebagai sfera yang bercas positif dengan beberapa elektron bercas negatif di dalamnya.'],
+ nota:'Penemuan elektron membuktikan bahawa atom boleh dibahagikan kepada zarah yang lebih kecil.',
+ sejarah:'Model ini juga dipanggil model "puding kismis". Elektron seperti kismis dalam puding bercas positif.',
+ zarah:'Elektron (e⁻)',kedudukan:'Elektron tersebar di dalam sfera bercas positif.',ciri:'Sfera bercas positif dengan elektron tersebar di dalamnya.',bawa:'Eksperimen sinar katod (1897) menunjukkan zarah bercas negatif wujud dalam atom.',
+ fakta:'Thomson menerima Hadiah Nobel Fizik pada tahun 1906.',
+ sumber:{fail:'J.J_Thomson.jpg',oleh:'Foto daripada buku The Great War (1915)',lesen:'Domain awam'}},
+{id:'rutherford',nama:'ERNEST RUTHERFORD',pendek:'Rutherford',hidup:'1871–1937',tahun:'1911',tahunT:'Nukleus: 1911 · Proton: sekitar 1919',negara:'New Zealand',img:'atom-evolution/rutherford.jpg',
+ sumbangan:'Menemui nukleus melalui eksperimen penyerakan zarah alfa.',
+ model:'MODEL ATOM RUTHERFORD',ringkas:'Nukleus dan proton dikenal pasti.',
+ terang:['Nukleus merupakan pusat atom.','Menemui zarah bercas positif yang dinamakan proton di dalam nukleus.','Hampir seluruh jisim atom tertumpu di dalam nukleus.','Elektron bergerak di luar nukleus.'],
+ nota:'Atom mempunyai ruang kosong yang luas.',
+ sejarah:'Nota sejarah: Rutherford mencadangkan nukleus pada 1911. Beliau mengenal pasti proton sekitar 1919. Neutron tidak ditunjukkan kerana belum ditemui.',
+ zarah:'Proton (p⁺) dan elektron (e⁻)',kedudukan:'Proton dalam nukleus. Elektron bergerak di luar nukleus.',ciri:'Nukleus kecil bercas positif di pusat. Elektron berada di luar nukleus.',bawa:'Eksperimen penyerakan zarah alfa pada kepingan emas (1909–1911).',
+ fakta:'Rutherford menerima Hadiah Nobel Kimia pada tahun 1908. Beliau pernah belajar di bawah Thomson.',
+ sumber:{fail:'Ernest_Rutherford_LOC.jpg',oleh:'Koleksi George Grantham Bain, Library of Congress',lesen:'Domain awam'}},
+{id:'bohr',nama:'NIELS BOHR',pendek:'Bohr',hidup:'1885–1962',tahun:'1913',tahunT:'Model petala: 1913',negara:'Denmark',img:'atom-evolution/bohr.jpg',
+ sumbangan:'Mencadangkan elektron bergerak dalam petala tertentu.',
+ model:'MODEL ATOM BOHR',ringkas:'Elektron berada dalam petala.',
+ terang:['Elektron di dalam atom bergerak di dalam petala yang mengelilingi nukleus.','Setiap petala mempunyai aras tenaga tertentu.'],
+ nota:'Petala menunjukkan aras tenaga elektron.',
+ sejarah:'Neutron tidak ditunjukkan kerana belum ditemui pada tahun 1913.',
+ zarah:'Proton (p⁺) dan elektron (e⁻)',kedudukan:'Proton dalam nukleus. Elektron bergerak dalam petala.',ciri:'Elektron bergerak dalam petala tertentu mengelilingi nukleus.',bawa:'Kajian spektrum cahaya atom hidrogen (1913).',
+ fakta:'Bohr menerima Hadiah Nobel Fizik pada tahun 1922. Beliau pernah bekerja dengan Rutherford.',
+ sumber:{fail:'Niels_Bohr.jpg',oleh:'Foto sekitar 1922',lesen:'Domain awam'}},
+{id:'chadwick',nama:'JAMES CHADWICK',pendek:'Chadwick',hidup:'1891–1974',tahun:'1932',tahunT:'Neutron: 1932',negara:'England',img:'atom-evolution/chadwick.jpg',
+ sumbangan:'Menemui neutron di dalam nukleus.',
+ model:'MODEL ATOM CHADWICK',ringkas:'Neutron ditemui.',
+ terang:['Menemui zarah neutral yang dikenali sebagai neutron.','Neutron wujud di dalam nukleus.','Neutron menyumbang hampir separuh daripada jisim sesuatu atom.'],
+ nota:'Nukleus mengandungi proton dan neutron.',
+ sejarah:'Contoh dalam animasi: atom karbon dengan 6 proton, 6 neutron dan 6 elektron (2.4).',
+ zarah:'Proton (p⁺), neutron (n⁰) dan elektron (e⁻)',kedudukan:'Proton dan neutron dalam nukleus. Elektron dalam petala.',ciri:'Nukleus mengandungi proton dan neutron. Elektron dalam petala.',bawa:'Eksperimen membedil berilium dengan zarah alfa (1932).',
+ fakta:'Chadwick menerima Hadiah Nobel Fizik pada tahun 1935. Beliau pelajar Rutherford.',
+ sumber:{fail:'Chadwick_Solvay1933_(cropped).jpg',oleh:'Foto Persidangan Solvay 1933',lesen:'Domain awam'}}
+];
+
+/* ================= STORAN SESI ================= */
+const KEY='atomEvolution.v1';let MEM=null;
+const store={load(){try{const v=JSON.parse(sessionStorage.getItem(KEY));if(v)return v}catch(e){}return MEM},save(v){MEM=JSON.parse(JSON.stringify(v));try{sessionStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({best:[null,null,null,null,null],seen:[],name:'',sound:true,certShown:false},store.load()||{});
+const saveS=()=>store.save(S);
+
+/* ================= KELAJUAN ================= */
+let SPEED=1;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-speed]');if(!b)return;SPEED=+b.dataset.speed;$$('[data-speed]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.speed===SPEED))});
+
+/* ================= KANVAS ================= */
+function fit(cv){const dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;
+ if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);return{ctx,w,h}}
+const live=new Set();
+function reg(cv,draw){const o={cv,draw};live.add(o);return o}
+
+/* ================= MODEL (parameter) ================= */
+// dal: sfera Dalton, pos: sfera positif, eN: bil. elektron, eMode: 0 terbenam,1 bebas,2 petala, spr: sebaran elektron
+// nuc: nukleus, nN: neutron, sh: petala
+const MODELS=[
+ {dal:1,pos:0,eN:0,eMode:0,spr:0,nuc:0,nN:0,sh:0},
+ {dal:0,pos:1,eN:6,eMode:0,spr:1,nuc:0,nN:0,sh:0},
+ {dal:0,pos:0,eN:6,eMode:1,spr:1,nuc:1,nN:0,sh:0},
+ {dal:0,pos:0,eN:6,eMode:2,spr:1,nuc:1,nN:0,sh:1},
+ {dal:0,pos:0,eN:6,eMode:2,spr:1,nuc:1,nN:1,sh:1}];
+const mix=(a,b,t)=>{const o={};for(const k in a)o[k]=lerp(a[k],b[k]??a[k],t);return o};
+const ext=(m,o)=>Object.assign({},m,o);
+
+const EMB=[[-0.28,-0.3],[0.25,-0.32],[0.42,0.08],[0.05,0.02],[-0.4,0.15],[0.1,0.4]];
+const PLUS=[[-0.55,-0.25],[0.05,-0.62],[0.62,-0.2],[-0.35,0.62],[0.6,0.5],[0.25,0.15],[-0.15,-0.05]];
+const RU={a:[0.55,0.62,0.7,0.78,0.86,0.94],rot:[0,1.05,2.1,0.5,1.6,2.6],w:[1.5,-1.25,1.05,-0.9,0.8,-0.7]};
+const P6=[[0,0],[1.85,0],[0.57,1.76],[-1.5,1.09],[-1.5,-1.09],[0.57,-1.76]];
+const C12=(()=>{const c=[[0,-1.16],[1.0,0.58],[-1.0,0.58]],r=[];for(let k=0;k<9;k++){const a=k*Math.PI*2/9-Math.PI/2;r.push([2.75*Math.cos(a),2.75*Math.sin(a)])}
+ return{p:[c[0],c[2],r[1],r[3],r[5],r[7]],n:[c[1],r[0],r[2],r[4],r[6],r[8]]}})();
+const SH=[0.45,0.8];
+
+function ePos(i,P,t,cx,cy,R){
+ const s=1+0.35*P.spr,j=0.015*R;
+ const e=[cx+EMB[i][0]*R*s+Math.sin(t*2.3+i)*j,cy+EMB[i][1]*R*s+Math.cos(t*1.9+i*2)*j];
+ const a=RU.a[i]*R,b=a*0.42,ph=t*RU.w[i]+i*1.3,ro=RU.rot[i];
+ const ru=[cx+a*Math.cos(ph)*Math.cos(ro)-b*Math.sin(ph)*Math.sin(ro),cy+a*Math.cos(ph)*Math.sin(ro)+b*Math.sin(ph)*Math.cos(ro)];
+ let bo;if(i<2){const ph1=t*1.2+i*Math.PI;bo=[cx+SH[0]*R*Math.cos(ph1),cy+SH[0]*R*Math.sin(ph1)]}
+ else{const ph2=t*0.7+(i-2)*Math.PI/2+0.4;bo=[cx+SH[1]*R*Math.cos(ph2),cy+SH[1]*R*Math.sin(ph2)]}
+ const m=P.eMode;
+ if(m<=1){const k=ease(m);return[lerp(e[0],ru[0],k),lerp(e[1],ru[1],k)]}
+ const k=ease(m-1);return[lerp(ru[0],bo[0],k),lerp(ru[1],bo[1],k)]}
+
+function ball(ctx,x,y,r,col,label,alpha=1){if(r<=0.3||alpha<=0.01)return;ctx.save();ctx.globalAlpha=clamp(alpha);
+ const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#ffffffcc');g.addColorStop(.25,col);g.addColorStop(1,shade(col,-.35));
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.lineWidth=Math.max(1,r*.08);ctx.strokeStyle=shade(col,-.45);ctx.stroke();
+ if(label&&r>=6.5){ctx.fillStyle='#fff';ctx.font=`700 ${Math.max(8,r*0.95)}px Inter,system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#0007';ctx.shadowBlur=2;ctx.fillText(label,x,y+r*.05)}
+ ctx.restore()}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return'#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+function glow(ctx,x,y,r,a){if(a<=0.01)return;ctx.save();const g=ctx.createRadialGradient(x,y,r*.6,x,y,r*2.1);g.addColorStop(0,`rgba(250,204,21,${0.75*a})`);g.addColorStop(1,'rgba(250,204,21,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*2.1,0,7);ctx.fill();ctx.restore()}
+
+const PAL={amber:['#fff3c4','#f0b54a','#8a4b0f'],teal:['#d5fbf6','#3cc7b8','#0d5d57'],violet:['#efe6ff','#a585e8','#4b2a8f']};
+function daltonBall(ctx,x,y,r,t,alpha=1,pal='amber',rot=true){if(alpha<=0.01||r<=0)return;const c=PAL[pal];ctx.save();ctx.globalAlpha=clamp(alpha);
+ const g=ctx.createRadialGradient(x-r*.38,y-r*.42,r*.08,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(.45,c[1]);g.addColorStop(1,c[2]);
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+ if(rot){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=Math.max(1,r*.025);
+  for(let k=0;k<4;k++){const ph=(t*0.6+k*Math.PI/4)%Math.PI;const rx=r*Math.cos(ph);ctx.beginPath();ctx.ellipse(x,y,Math.abs(rx),r,0,0,7);ctx.stroke()}
+  for(const f of[-.5,0,.5]){ctx.beginPath();ctx.ellipse(x,y+f*r,r*Math.sqrt(1-f*f),r*0.12*Math.sqrt(1-f*f),0,0,7);ctx.stroke()}ctx.restore()}
+ ctx.lineWidth=Math.max(1.5,r*.03);ctx.strokeStyle=c[2];ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.restore()}
+
+function hlA(hl,type,t){return hl&&hl.type===type?hl.a*(0.55+0.45*Math.sin(t*6)):0}
+
+function drawAtom(c,P,t,o={}){
+ const{ctx,w,h}=c,cx=o.cx??w/2,cy=o.cy??h/2,R=o.R??Math.min(w,h)*0.4,hl=o.hl;
+ // petala
+ if(P.sh>0.005){ctx.save();const sa=hlA(hl,'sh',t);
+  if(sa>0){ctx.strokeStyle=`rgba(250,204,21,${0.6*sa})`;ctx.lineWidth=Math.max(6,R*0.06);SH.forEach(f=>{ctx.beginPath();ctx.arc(cx,cy,R*f,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(P.sh));ctx.stroke()})}
+  ctx.strokeStyle='#6b7fa8';ctx.lineWidth=Math.max(1.5,R*0.014);ctx.globalAlpha=clamp(P.sh*2);
+  SH.forEach(f=>{ctx.beginPath();ctx.arc(cx,cy,R*f,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(P.sh));ctx.stroke()});ctx.restore()}
+ // sfera Dalton
+ if(P.dal>0.01)daltonBall(ctx,cx,cy,R*0.62*(o.dScale||1),t,P.dal);
+ // sfera positif Thomson
+ if(P.pos>0.01){const pr=R*lerp(0.82,0.12,clamp(P.nuc));ctx.save();ctx.globalAlpha=clamp(P.pos);
+  const g=ctx.createRadialGradient(cx-pr*.3,cy-pr*.35,pr*.1,cx,cy,pr);g.addColorStop(0,'#fff0f3');g.addColorStop(.6,'#fbb6c4');g.addColorStop(1,'#ee8aa0');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,pr,0,7);ctx.fill();ctx.strokeStyle='#d9667f';ctx.lineWidth=Math.max(1.5,R*.012);ctx.stroke();
+  ctx.fillStyle='#b4233f';ctx.font=`800 ${Math.max(10,pr*0.17)}px Inter,system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  PLUS.forEach(([px,py])=>ctx.fillText('+',cx+px*pr,cy+py*pr));ctx.restore()}
+ // nukleus
+ if(P.nuc>0.01){const ns=ease(P.nuc),r=R*0.058*ns,k=ease(P.nN);
+  ctx.save();ctx.globalAlpha=0.5*ns;const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*5.2);g.addColorStop(0,'rgba(229,56,59,.18)');g.addColorStop(1,'rgba(229,56,59,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*5.2,0,7);ctx.fill();ctx.restore();
+  const pts=[];
+  for(let i=0;i<6;i++){const a=P6[i],b=C12.n[i];if(P.nN>0.01){const pop=clamp(P.nN*6-i*0.9);pts.push({x:cx+b[0]*r,y:cy+b[1]*r,r:r*ease(pop),c:COL.n,l:'n⁰',ty:'n'})}}
+  for(let i=0;i<6;i++){const a=P6[i],b=C12.p[i];pts.push({x:cx+lerp(a[0],b[0],k)*r,y:cy+lerp(a[1],b[1],k)*r,r,c:COL.p,l:'p⁺',ty:'p'})}
+  pts.sort((u,v)=>u.y-v.y);
+  pts.forEach(q=>glow(ctx,q.x,q.y,q.r,hlA(hl,q.ty,t)));
+  pts.forEach(q=>ball(ctx,q.x,q.y,q.r,q.c,q.l,ns));
+  c.nucPts=pts}
+ // elektron
+ const re=R*0.05;c.ePts=[];
+ for(let i=0;i<6;i++){const a=clamp(P.eN-i);if(a<=0.01)continue;const[x,y]=ePos(i,P,t,cx,cy,R);c.ePts.push([x,y]);
+  glow(ctx,x,y,re,hlA(hl,'e',t));ball(ctx,x,y,re*(0.6+0.4*ease(a)),COL.e,'e⁻',a)}
+ if(o.labels)callouts(c,P,t,cx,cy,R);
+}
+
+function callout(c,txt,ax,ay,tx,ty){const{ctx,w,h}=c;const fs=clamp(Math.min(w,h)*0.042,11,16);ctx.save();ctx.font=`700 ${fs}px Inter,system-ui,sans-serif`;
+ const tw=ctx.measureText(txt).width+14,th=fs+10;let bx=clamp(tx-tw/2,4,w-tw-4),by=clamp(ty-th/2,4,h-th-4);
+ ctx.strokeStyle='#0b1f3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(clamp(ax,bx,bx+tw),clamp(ay,by,by+th));ctx.stroke();
+ ctx.fillStyle='#0b1f3a';ctx.beginPath();ctx.arc(ax,ay,3,0,7);ctx.fill();
+ ctx.fillStyle='#ffffffee';ctx.strokeStyle='#0b1f3a';ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,tw,th,7):ctx.rect(bx,by,tw,th);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#0b1f3a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,bx+tw/2,by+th/2+1);ctx.restore()}
+function callouts(c,P,t,cx,cy,R){
+ const m=P.nN>0.5?4:P.sh>0.5?3:P.nuc>0.5?2:P.pos>0.5?1:P.dal>0.5?0:-1;if(m<0)return;
+ const E=(c.ePts||[]).map(([x,y])=>({x,y})),N=c.nucPts||[];const wide=c.w>c.h*1.15,sx=wide?R*1.3:R*0.8;
+ const near=(arr,tx,ty)=>arr.reduce((b,q)=>!b||Math.hypot(q.x-tx,q.y-ty)<Math.hypot(b.x-tx,b.y-ty)?q:b,null);
+ const L=(txt,arr,tx,ty)=>{const q=near(arr,tx,ty);if(q)callout(c,txt,q.x,q.y,tx,ty)};
+ const ring=(f,tx,ty)=>{const a=Math.atan2(ty-cy,tx-cx);callout(c,'Petala',cx+R*f*Math.cos(a),cy+R*f*Math.sin(a),tx,ty)};
+ if(m===0){callout(c,'Sfera pejal',cx+R*.4,cy-R*.4,cx+sx,cy-R*.85);callout(c,'Tiada zarah subatom',cx-R*.3,cy+R*.45,cx-sx,cy+R*.88)}
+ if(m===1){callout(c,'Sfera bercas positif',cx-R*.55,cy-R*.55,cx-sx,cy-R*.9);L('Elektron (e⁻)',E,cx+sx,cy+R*.88)}
+ if(m===2){L('Nukleus (p⁺)',N.filter(q=>q.ty==='p'),cx+sx,cy-R*.9);L('Elektron (e⁻)',E,cx+sx,cy+R*.9);callout(c,'Ruang kosong',cx-R*.3,cy+R*.3,cx-sx,cy+R*.92)}
+ if(m===3){L('Nukleus (p⁺)',N.filter(q=>q.ty==='p'),cx-sx,cy-R*.92);ring(0.8,cx+sx,cy-R*.92);L('Elektron (e⁻)',E,cx+sx,cy+R*.92)}
+ if(m===4){L('Proton (p⁺)',N.filter(q=>q.ty==='p'),cx-sx,cy-R*.6);L('Neutron (n⁰)',N.filter(q=>q.ty==='n'),cx+sx,cy-R*.6);ring(0.8,cx-sx,cy+R*.92);L('Elektron (e⁻)',E,cx+sx,cy+R*.92)}
+}
+
+/* ---------- Adegan Dalton ---------- */
+function sceneMatter(c,p,t){const{ctx,w,h}=c,cx=w/2,cy=h/2,R=Math.min(w,h)*0.4;
+ const z=lerp(1,8.2,ease((p-0.45)/0.55)),r0=R*0.075,gap=r0*2.15,n=7;
+ if(p<0.5){ctx.save();ctx.globalAlpha=1-ease((p-0.3)/0.2);ctx.strokeStyle='#6b7fa8';ctx.setLineDash([6,5]);ctx.lineWidth=2;const s=gap*n/2+10;ctx.strokeRect(cx-s,cy-s,s*2,s*2);
+  ctx.setLineDash([]);ctx.fillStyle='#0b1f3a';ctx.font=`700 ${clamp(R*0.1,12,18)}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('Jirim (contoh: kepingan logam)',cx,cy-s-12);ctx.restore()}
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const dx=(i-3)*gap,dy=(j-3)*gap,cen=i===3&&j===3;
+  const x=cx+dx*z,y=cy+dy*z,rr=r0*z;if(x+rr<0||x-rr>w||y+rr<0||y-rr>h)continue;
+  const a=cen?1:1-ease((p-0.55)/0.35);const jig=Math.sin(t*3+i*7+j*3)*r0*0.06;daltonBall(ctx,x+jig,y,rr,t,a,'amber',cen&&z>3)}
+ if(p>0.75){ctx.save();ctx.globalAlpha=ease((p-0.75)/0.2);ctx.fillStyle='#0b1f3a';ctx.font=`800 ${clamp(R*0.11,13,20)}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('Satu atom',cx,cy+R*0.62*1.0+28>h?h-10:cy+R*0.78);ctx.restore()}}
+function sceneKnife(c,p,t){const{ctx,w,h}=c,cx=w/2,cy=h/2,R=Math.min(w,h)*0.4;const hit=0.45;
+ const shake=p>hit&&p<hit+0.12?Math.sin(p*260)*R*0.025:0;daltonBall(ctx,cx+shake,cy,R*0.62,t,1);
+ let k;if(p<hit)k=1-ease(p/hit);else k=ease((p-hit)/0.3)*0.9;
+ const kx=cx+R*0.62+8+k*R*0.9,ky=cy-R*0.15-k*R*0.25;ctx.save();ctx.translate(kx,ky);ctx.rotate(-0.25);
+ ctx.fillStyle='#cfd8e3';ctx.strokeStyle='#5b6676';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(R*0.55,-R*0.1);ctx.lineTo(R*0.55,R*0.07);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#7c4a1e';ctx.fillRect(R*0.55,-R*0.08,R*0.32,R*0.13);ctx.restore();
+ if(p>hit){const a=1-clamp((p-hit-0.25)/0.3);ctx.save();ctx.globalAlpha=Math.max(a,0);ctx.fillStyle='#b45309';ctx.font=`800 ${clamp(R*0.16,16,30)}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('TING!',cx+R*0.75,cy-R*0.55);ctx.restore()}
+ if(p>hit+0.1){ctx.save();ctx.globalAlpha=ease((p-hit-0.1)/0.2);ctx.fillStyle='#0b1f3a';ctx.font=`800 ${clamp(R*0.11,13,20)}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('Tidak boleh dibahagi!',cx,Math.min(h-10,cy+R*0.85));ctx.restore()}}
+function sceneElements(c,p,t){const{ctx,w,h}=c,cx=w/2,cy=h/2,R=Math.min(w,h)*0.4;const fs=clamp(R*0.1,12,18);
+ const a1=ease(p/0.3),a2=ease((p-0.4)/0.3);const lx=cx-Math.min(w*0.24,R*1.2),rx=cx+Math.min(w*0.24,R*1.2);
+ ctx.save();ctx.textAlign='center';ctx.font=`700 ${fs}px Inter,sans-serif`;ctx.fillStyle='#0b1f3a';
+ ctx.globalAlpha=a1;[-1,0,1].forEach((d,i)=>daltonBall(ctx,lx+d*R*0.34,cy+(i===1?-R*0.25:R*0.1),R*0.17,t+i,a1,'amber'));ctx.globalAlpha=a1;ctx.fillText('Unsur X',lx,cy+R*0.55);ctx.font=`500 ${fs*0.85}px Inter,sans-serif`;ctx.fillText('atom sama: saiz & jisim sama',lx,cy+R*0.55+fs*1.3);
+ ctx.globalAlpha=a2;ctx.font=`700 ${fs}px Inter,sans-serif`;[-1,0,1].forEach((d,i)=>daltonBall(ctx,rx+d*R*0.3,cy+(i===1?-R*0.22:R*0.1),R*0.12,t+i,a2,'teal'));ctx.globalAlpha=a2;ctx.fillText('Unsur Y',rx,cy+R*0.55);ctx.font=`500 ${fs*0.85}px Inter,sans-serif`;ctx.fillText('atom berbeza daripada X',rx,cy+R*0.55+fs*1.3);ctx.restore()}
+
+/* ---------- Eksperimen kepingan emas ---------- */
+const ALPHA=(()=>{const r=rng(7),a=[];for(let i=0;i<46;i++){let ty=r()<0.8?0:r()<0.75?1:2;if(i===9||i===27)ty=2;if(i===5||i===16||i===34)ty=1;
+ const sg=r()<0.5?-1:1;const ang=ty===0?(r()-0.5)*0.06:ty===1?sg*(0.25+r()*0.6):sg*(Math.PI-0.25-r()*0.8);a.push({t0:i/46*0.82,y:(r()-0.5)*0.5,ang,ty})}return a})();
+function sceneGold(c,p,t){const{ctx,w,h}=c;const fx=w*0.6,fy=h*0.5,Rd=Math.min(w*0.34,h*0.44),sx=Math.max(w*0.06,fx-Rd*1.55),fs=clamp(Math.min(w,h)*0.038,10,15);
+ ctx.save();
+ ctx.strokeStyle='#22a06b';ctx.lineWidth=Math.max(6,Rd*0.05);ctx.globalAlpha=0.35;ctx.beginPath();ctx.arc(fx,fy,Rd,0.2,Math.PI*2-0.2);ctx.stroke();ctx.globalAlpha=1;
+ ctx.fillStyle='#4b5563';ctx.fillRect(sx-24,fy-22,40,44);ctx.fillStyle='#f59e0b';ctx.fillRect(sx+10,fy-5,10,10);
+ const fg=ctx.createLinearGradient(fx-5,0,fx+5,0);fg.addColorStop(0,'#b7791f');fg.addColorStop(.5,'#fde68a');fg.addColorStop(1,'#b7791f');ctx.fillStyle=fg;ctx.fillRect(fx-4,fy-Rd*0.55,8,Rd*1.1);
+ ctx.fillStyle='#0b1f3a';ctx.font=`700 ${fs}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('Sumber zarah alfa',sx,fy+40);ctx.fillText('Kepingan emas',fx,fy-Rd*0.55-8);
+ ctx.fillStyle='#15803d';ctx.fillText('Skrin pengesan',fx+Rd*0.55,fy+Rd+fs*1.2>h?h-6:fy+Rd+fs*1.2);
+ let cnt=[0,0,0];const T=p*1.0;
+ ALPHA.forEach(a=>{const tau=(T-a.t0)/0.16;if(tau<0)return;const y0=fy+a.y*Rd*0.9;const d1=fx-(sx+20);
+  let x,y,done=false;if(tau<1){x=sx+20+d1*tau;y=y0}else{const s=(tau-1)*Rd*1.4/d1*d1;const L=Math.min(s,Rd*1.3);x=fx+Math.cos(a.ang)*L;y=y0+Math.sin(a.ang)*L;
+   if(Math.hypot(x-fx,y-fy)>=Rd){const k=Rd;const dx=x-fx,dy=y-fy,dd=Math.hypot(dx,dy);x=fx+dx/dd*k;y=fy+dy/dd*k;done=true}}
+  if(tau>=1)cnt[a.ty]+=done?1:0;
+  ctx.fillStyle=done?'rgba(34,160,107,.9)':'#f59e0b';ctx.beginPath();ctx.arc(x,y,done?3.2:4.2,0,7);ctx.fill();
+  if(!done){ctx.strokeStyle='rgba(245,158,11,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);const bx=tau<1?x-18:x-Math.cos(a.ang)*18,by=tau<1?y:y-Math.sin(a.ang)*18;ctx.lineTo(bx,by);ctx.stroke()}});
+ ctx.font=`600 ${fs}px Inter,sans-serif`;ctx.textAlign='left';ctx.fillStyle='#0b1f3a';const ly=Math.min(h-8,fy+Rd*0.62+fs*2.2);
+ const tx=6;ctx.fillText(`Menembusi: ${cnt[0]}`,tx,h-fs*3.2);ctx.fillStyle='#b45309';ctx.fillText(`Terpesong: ${cnt[1]}`,tx,h-fs*1.9);ctx.fillStyle='#b4233f';ctx.fillText(`Melantun balik: ${cnt[2]}`,tx,h-fs*0.6);
+ ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(10,12+fs/2,5,0,7);ctx.fill();ctx.fillStyle='#0b1f3a';ctx.fillText('Zarah alfa (bercas positif)',20,14+fs/2+2);
+ ctx.restore()}
+function alphaOverlay(c,t){const{ctx,w,h}=c,cx=w/2,cy=h/2,R=Math.min(w,h)*0.4;const lanes=[-0.7,-0.35,0.04,0.38,0.72];ctx.save();
+ lanes.forEach((ly,i)=>{const u=((t*0.22+i*0.37)%1.4)-0.2;let x=cx-R*1.6+u*R*3.2,y=cy+ly*R;
+  if(i===2&&x>cx-R*0.12){const s=x-(cx-R*0.12);x=cx-R*0.12-s*0.9;y=cy+ly*R-s*0.55}else if(Math.abs(ly)<0.4&&x>cx){y+=(x-cx)*0.18*Math.sign(ly)}
+  ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();ctx.fillStyle='#7c2d12';ctx.font='700 10px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('α',x,y-8)});ctx.restore()}
+
+/* ================= GARIS MASA ANIMASI ================= */
+const M=MODELS;
+const TL=[
+ [{d:3.2,scene:'matter',cap:'Jirim terdiri daripada zarah yang dipanggil atom.'},
+  {d:3.6,scene:'knife',cap:'Atom ialah sfera kecil. Atom tidak boleh dicipta, dimusnahkan atau dibahagi lagi.'},
+  {d:3.6,scene:'elements',cap:'Unsur yang sama mempunyai atom yang sama.'},
+  {d:2.5,a:M[0],b:M[0],lab:1,cap:'MODEL ATOM DALTON: sfera pejal. Tiada zarah subatom.'}],
+ [{d:2,a:M[0],b:M[0],cap:'Mula dengan model Dalton: sfera pejal.'},
+  {d:3.2,a:M[0],b:ext(M[0],{eN:6}),hl:'e',cap:'Thomson menemui zarah kecil bercas negatif: elektron (e⁻).'},
+  {d:2.8,a:ext(M[0],{eN:6}),b:M[1],cap:'Atom ialah sfera bercas positif (+).'},
+  {d:3,a:M[1],b:M[1],lab:1,cap:'Elektron tersebar di dalam sfera bercas positif. Atom boleh dibahagi!'}],
+ [{d:2,a:M[1],b:M[1],cap:'Mula dengan model Thomson.'},
+  {d:8,scene:'gold',caps:[[0,'Eksperimen: zarah alfa bercas positif ditembak ke arah kepingan emas yang nipis.'],[0.33,'Kebanyakan zarah alfa menembusi kepingan emas.'],[0.62,'Sebahagian kecil zarah alfa terpesong. Sangat sedikit melantun balik.']]},
+  {d:3.2,a:M[1],b:M[2],hl:'p',cap:'Kesimpulan: atom mempunyai nukleus yang kecil, padat dan bercas positif.'},
+  {d:4.5,a:M[2],b:M[2],ov:1,lab:1,cap:'Elektron bergerak di luar nukleus. Atom mempunyai ruang kosong yang luas.'}],
+ [{d:2,a:M[2],b:M[2],cap:'Mula dengan model Rutherford.'},
+  {d:2.6,a:M[2],b:ext(M[2],{sh:1}),hl:'sh',cap:'Petala muncul mengelilingi nukleus.'},
+  {d:3.2,a:ext(M[2],{sh:1}),b:M[3],hl:'e',cap:'Elektron bergerak pada petala tertentu.'},
+  {d:3.2,a:M[3],b:M[3],lab:1,cap:'Petala pertama: 2 elektron. Petala kedua: 4 elektron. Petala menunjukkan aras tenaga elektron.'}],
+ [{d:2,a:M[3],b:M[3],cap:'Mula dengan model Bohr.'},
+  {d:2.6,a:M[3],b:M[3],hl:'p',cap:'Nukleus mengandungi proton (p⁺) bercas positif.'},
+  {d:3.4,a:M[3],b:M[4],hl:'n',cap:'Chadwick menemui zarah neutral: neutron (n⁰) di dalam nukleus.'},
+  {d:3.2,a:M[4],b:M[4],lab:1,cap:'Nukleus mengandungi proton dan neutron. Elektron kekal pada petala di luar nukleus.'}]
+];
+function drawStep(c,st,p,t,labels){
+ if(st.scene==='matter')return sceneMatter(c,p,t);
+ if(st.scene==='knife')return sceneKnife(c,p,t);
+ if(st.scene==='elements')return sceneElements(c,p,t);
+ if(st.scene==='gold')return sceneGold(c,p,t);
+ const P=mix(st.a,st.b,ease(p));const hl=st.hl?{type:st.hl,a:Math.sin(Math.PI*clamp(p*1.15))}:null;
+ drawAtom(c,P,t,{hl,labels:labels&&st.lab&&p>0.2});if(st.ov)alphaOverlay(c,t)}
+function capAt(st,p){if(!st.caps)return st.cap;let s=st.caps[0][1];st.caps.forEach(([q,x])=>{if(p>=q)s=x});return s}
+
+const TV={sci:0,time:0,playing:true,lastCap:''};
+const tlCv=$('#tlCanvas');
+function tlTotal(){return TL[TV.sci].reduce((a,s)=>a+s.d,0)}
+function tlLocate(){const L=TL[TV.sci];let tt=TV.time;for(let i=0;i<L.length;i++){if(tt<L[i].d||i===L.length-1)return{i,p:clamp(tt/L[i].d)};tt-=L[i].d}}
+function renderTlBar(){$('#tlBar').innerHTML=SCI.map((s,i)=>`<button class="sci" data-sci="${i}" aria-pressed="${i===TV.sci}"><img src="${s.img}" alt="Potret ${s.nama}">${S.seen.includes(i)?'<span class="tick" aria-label="sudah dilihat">✔</span>':''}<b>${s.nama}</b><small>(${s.hidup})</small><span class="yr">${s.tahun}</span></button>`).join('')}
+function selectSci(i,play=true){TV.sci=i;TV.time=0;TV.playing=play;TV.lastCap='';if(!S.seen.includes(i)){S.seen.push(i);saveS()}
+ renderTlBar();const s=SCI[i];
+ $('#tlProfile').innerHTML=`<div class="portrait"><img src="${s.img}" alt="Potret ${s.nama}"><span>Foto sejarah</span></div>
+  <div class="pinfo"><h3>${s.nama}</h3><div class="meta">${s.hidup} · ${s.negara}</div>
+  <div style="margin:6px 0"><span class="chip gold">📅 ${s.tahunT}</span></div>
+  <b style="font-size:14px;color:var(--tqt)">SUMBANGAN UTAMA</b><p style="margin:2px 0 6px">${s.sumbangan}</p>
+  <b style="font-size:14px;color:var(--tqt)">MODEL</b><p style="margin:2px 0">${s.ringkas}</p></div>`;
+ $('#tlLabel').textContent=s.model;
+ $('#exH').textContent='Penerangan: '+s.model;$('#exList').innerHTML=s.terang.map(x=>`<li>${x}</li>`).join('');
+ $('#exNote').textContent=s.nota;$('#exHist').textContent=s.sejarah;
+ $('#tlSteps').innerHTML=TL[i].map((_,k)=>`<button data-step="${k}" aria-label="Langkah ${k+1}"><i></i></button>`).join('');
+ $('#tlNext').textContent=i===4?'LIHAT RUMUSAN →':'NEXT DISCOVERY →';updPlay()}
+function updPlay(){const done=TV.time>=tlTotal();$('#tlPlay').textContent=TV.playing&&!done?'⏸ Jeda':'▶ Mula'}
+$('#tlBar').addEventListener('click',e=>{const b=e.target.closest('[data-sci]');if(b)selectSci(+b.dataset.sci)});
+$('#tlSteps').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const k=+b.dataset.step;TV.time=TL[TV.sci].slice(0,k).reduce((a,s)=>a+s.d,0)+0.001;TV.playing=true;updPlay()});
+$('#tlPlay').onclick=()=>{if(TV.time>=tlTotal()){TV.time=0;TV.playing=true}else TV.playing=!TV.playing;updPlay()};
+$('#tlReplay').onclick=()=>{TV.time=0;TV.playing=true;updPlay()};
+$('#tlReset').onclick=()=>selectSci(0,false);
+$('#tlRand').onclick=()=>{let k;do{k=Math.floor(Math.random()*5)}while(k===TV.sci);selectSci(k)};
+$('#tlNext').onclick=()=>{if(TV.sci===4){show('summary');return}selectSci(TV.sci+1)};
+function drawTl(t,dt){const c=fit(tlCv);if(!c)return;if(TV.playing){TV.time=Math.min(tlTotal(),TV.time+dt*SPEED);if(TV.time>=tlTotal())updPlay()}
+ const{i,p}=tlLocate();const st=TL[TV.sci][i];drawStep(c,st,p,t*SPEED,$('#tlLabels').checked);
+ const cap=capAt(st,p);if(cap!==TV.lastCap){TV.lastCap=cap;$('#tlCap').textContent=cap}$('#tlStepNo').textContent=`LANGKAH ${i+1}/${TL[TV.sci].length}`;
+ $$('#tlSteps i').forEach((el,k)=>el.style.width=(k<i?100:k===i?p*100:0)+'%')}
+reg(tlCv,drawTl);
+
+/* ================= FULLSCREEN ================= */
+function toggleFS(el,btn){if(document.fullscreenElement){document.exitFullscreen();return}
+ if(el.classList.contains('maxi')){el.classList.remove('maxi');btn.textContent='⛶ Skrin Penuh';return}
+ const fb=()=>{el.classList.add('maxi');btn.textContent='✕ Keluar Skrin Penuh'};
+ if(el.requestFullscreen)el.requestFullscreen().catch(fb);else fb()}
+document.addEventListener('fullscreenchange',()=>{const f=document.fullscreenElement;$('#tlFS').textContent=f===$('#tlViewer')?'✕ Keluar Skrin Penuh':'⛶ Skrin Penuh';$('#wFS').textContent=f===$('#watch')?'✕ Keluar Skrin Penuh':'⛶ Skrin Penuh'});
+$('#tlFS').onclick=()=>toggleFS($('#tlViewer'),$('#tlFS'));
+$('#wFS').onclick=()=>toggleFS($('#watch'),$('#wFS'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.maxi').forEach(x=>x.classList.remove('maxi'));$('#tlFS').textContent=$('#wFS').textContent='⛶ Skrin Penuh';$$('.modal.on').forEach(m=>m.classList.remove('on'))}});
+
+/* ================= WATCH THE PARTICLES ================= */
+const WST=[{lab:'MODEL ATOM DALTON',st:'Bebola sfera Dalton. Tiada zarah subatom kelihatan.',hl:null},
+ {lab:'PENEMUAN ELEKTRON',st:'Elektron (e⁻) muncul dalam sfera bercas positif.',hl:'e'},
+ {lab:'PENEMUAN NUKLEUS DAN PROTON',st:'Nukleus kecil bercas positif terbentuk. Proton (p⁺) dalam nukleus. Elektron di luar nukleus.',hl:'p'},
+ {lab:'MODEL PETALA ELEKTRON',st:'Petala muncul. Elektron berada pada petala tertentu.',hl:'sh'},
+ {lab:'PENEMUAN NEUTRON',st:'Neutron (n⁰) muncul di dalam nukleus bersama proton.',hl:'n'}];
+const WV={cur:0,target:0,auto:false,hold:0,arr:-99};
+const wCv=$('#wCanvas');
+$('#wStages').innerHTML=WST.map((s,i)=>`<button data-ws="${i}" aria-pressed="${i===0}">STAGE ${i+1}<br><small>${SCI[i].pendek}</small></button>`).join('');
+$('#wStages').addEventListener('click',e=>{const b=e.target.closest('[data-ws]');if(b){WV.auto=false;WV.paused=false;goW(+b.dataset.ws)}});
+function goW(k){WV.target=clamp(k,0,4)}
+$('#wPlay').onclick=()=>{if(WV.cur>=3.999){WV.cur=0;WV.target=0;WV.arr=-99}WV.paused=false;WV.auto=true;WV.target=Math.ceil(WV.cur-0.001);WV.hold=1.2};
+$('#wPause').onclick=()=>{WV.auto=false;WV.paused=true};
+$('#wNext').onclick=()=>{WV.auto=false;WV.paused=false;goW(Math.floor(WV.cur+0.001)+1)};
+$('#wPrev').onclick=()=>{WV.auto=false;WV.paused=false;goW(Math.ceil(WV.cur-0.001)-1)};
+$('#wReset').onclick=()=>{WV.auto=false;WV.paused=false;WV.cur=0;WV.target=0;WV.arr=-99};
+let wShown=-1;
+function updWUI(st){if(st===wShown)return;wShown=st;const s=WST[st];
+ $('#wLab').innerHTML=`<small>STAGE ${st+1} · ${SCI[st].nama} (${SCI[st].tahun})</small>${s.lab}`;
+ $('#wNote').textContent=s.st;$$('#wStages button').forEach((b,i)=>b.setAttribute('aria-pressed',i===st));
+ const cnt=[['p',COL.p,'p⁺','Proton',st>=2?6:0],['n',COL.n,'n⁰','Neutron',st>=4?6:0],['e',COL.e,'e⁻','Elektron',st>=1?6:0]];
+ $('#wCount').innerHTML=cnt.map(([k,c,sym,nm,v])=>`<div class="pc ${v?'':'off'} ${s.hl===k?'new':''}"><span class="dot" style="background:${c}">${sym}</span><span>${nm}${s.hl===k?' <b style="font-size:12px;color:#b45309">BAHARU!</b>':''}</span><b>${v||'–'}</b></div>`).join('')+
+  `<div class="pc ${st>=3?'':'off'} ${s.hl==='sh'?'new':''}"><span class="dot" style="background:#6b7fa8">◎</span><span>Petala${s.hl==='sh'?' <b style="font-size:12px;color:#b45309">BAHARU!</b>':''}</span><b>${st>=3?2:'–'}</b></div>`}
+function drawW(t,dt){const c=fit(wCv);if(!c)return;const sp=0.42*SPEED;
+ if(WV.auto){if(Math.abs(WV.cur-WV.target)<0.001){WV.hold-=dt*SPEED;if(WV.hold<=0){if(WV.target<4){WV.target++;WV.hold=3.2}else WV.auto=false}}}
+ if(!WV.paused){const d=WV.target-WV.cur;if(Math.abs(d)>0.0005){const prev=WV.cur;WV.cur+=Math.sign(d)*Math.min(Math.abs(d),dt*sp);if(Math.floor(prev+0.0005)!==Math.floor(WV.cur+0.0005)||Math.abs(WV.cur-WV.target)<0.0005)WV.arr=t}}
+ const a=Math.floor(WV.cur+1e-6),b=Math.min(4,a+1),f=WV.cur-a;const P=f<1e-4?MODELS[a]:mix(MODELS[a],MODELS[b],ease(f));
+ const st=Math.round(WV.cur);const since=t-WV.arr;const hlT=WST[st].hl;const ha=f<1e-4&&since<4?Math.max(0,1-since/4):(f>0.3?ease(f):0);
+ const hk=f>1e-4?WST[b].hl:hlT;
+ drawAtom(c,P,t*SPEED,{hl:hk?{type:hk,a:ha}:null,labels:f<1e-4});
+ const{ctx,w,h}=c;ctx.save();ctx.fillStyle='#4f5873';ctx.font='600 12px Inter,sans-serif';ctx.textAlign='right';ctx.fillText('Representasi saintifik · bukan skala sebenar',w-8,h-8);ctx.restore();
+ updWUI(st)}
+reg(wCv,drawW);
+
+/* ================= GALERI ================= */
+$('#gal').innerHTML=SCI.map((s,i)=>`<button class="gcard" data-g="${i}"><img src="${s.img}" alt="Potret ${s.nama}"><h3>${s.nama}</h3><p>${s.hidup}</p><p><b style="color:var(--ink)">Penemuan:</b> ${s.sumbangan}</p><span class="chip">${s.model}</span></button>`).join('');
+$('#credits').innerHTML='<b>Sumber foto (semua domain awam, Wikimedia Commons):</b> '+SCI.map(s=>`${s.pendek}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.sumber.fail)}" target="_blank" rel="noopener">${s.sumber.oleh}</a> (${s.sumber.lesen})`).join(' · ');
+let mObj=null;
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)openSci(+b.dataset.g)});
+function openSci(i){const s=SCI[i];
+ $('#mSciBox').innerHTML=`<button class="x" data-close aria-label="Tutup">✕</button>
+ <div class="pgrid"><div><div class="portrait"><img src="${s.img}" alt="Potret ${s.nama}"><span>Foto sejarah</span></div></div>
+ <div><h3 id="mSciT" style="font-size:24px">${s.nama}</h3><div class="meta" style="color:var(--mut)">${s.hidup} · ${s.negara}</div>
+ <p><span class="chip gold">📅 ${s.tahunT}</span><span class="chip">${s.model}</span></p>
+ <dl class="info"><dt>PENEMUAN UTAMA</dt><dd>${s.sumbangan}</dd><dt>MODEL ATOM</dt><dd>${s.ciri}</dd><dt>TAHUKAH ANDA?</dt><dd>${s.fakta}</dd></dl></div></div>
+ <canvas id="mCv" style="aspect-ratio:16/9;margin-top:12px;border:1px solid var(--line)" role="img" aria-label="${s.model}"></canvas>
+ <div class="ctrl"><button class="primary" data-watch="${i}">▶ Tonton animasi penemuan</button><button data-close>Tutup</button></div>`;
+ $('#mSci').classList.add('on');if(mObj)live.delete(mObj);mObj=reg($('#mCv'),(t)=>{const c=fit($('#mCv'));if(c)drawAtom(c,MODELS[i],t*SPEED,{labels:true})});$('#mSciBox .x').focus()}
+$('#mSci').addEventListener('click',e=>{if(e.target===$('#mSci')||e.target.closest('[data-close]')){$('#mSci').classList.remove('on')}const w=e.target.closest('[data-watch]');if(w){$('#mSci').classList.remove('on');show('timeline');selectSci(+w.dataset.watch)}});
+
+/* ================= PERBANDINGAN ================= */
+let cSel=0;
+$('#cmp').innerHTML=SCI.map((s,i)=>`<button class="cbtn" data-c="${i}" aria-pressed="${i===0}"><canvas role="img" aria-label="${s.model}"></canvas><b>${s.pendek}</b></button>`).join('');
+$$('#cmp canvas').forEach((cv,i)=>reg(cv,t=>{const c=fit(cv);if(c)drawAtom(c,MODELS[i],t*SPEED,{R:Math.min(c.w,c.h)*0.44})}));
+$('#cmp').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)selC(+b.dataset.c)});
+function selC(i){cSel=i;cGrow=0;const s=SCI[i];$$('#cmp .cbtn').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#cTitle').textContent=s.model;
+ $('#cInfo').innerHTML=`<dt>ZARAH YANG HADIR</dt><dd>${s.zarah}</dd><dt>KEDUDUKAN ZARAH</dt><dd>${s.kedudukan}</dd><dt>CIRI UTAMA</dt><dd>${s.ciri}</dd><dt>PENEMUAN YANG MEMBAWA KEPADA MODEL INI</dt><dd>${s.bawa}</dd><dt>SAINTIS</dt><dd>${s.nama} (${s.hidup})</dd>`;
+ $$('#cTable tbody tr').forEach((r,k)=>r.classList.toggle('hl',k===i))}
+let cGrow=1;
+reg($('#cBig'),(t,dt)=>{const c=fit($('#cBig'));if(!c)return;cGrow=Math.min(1,cGrow+dt*2.2);drawAtom(c,MODELS[cSel],t*SPEED,{labels:true,R:Math.min(c.w,c.h)*0.4*(0.55+0.45*ease(cGrow))})});
+const CT=['Atom berbentuk sfera pejal.','Elektron tersebar dalam sfera bercas positif.','Nukleus kecil bercas positif dan elektron berada di luar nukleus.','Elektron bergerak dalam petala mengelilingi nukleus.','Nukleus mengandungi proton dan neutron.'];
+$('#cTable tbody').innerHTML=SCI.map((s,i)=>`<tr><td>${i+1}</td><td><b>${s.pendek}</b><br><small>${s.tahun}</small></td><td>${CT[i]}</td><td>${s.zarah}</td><td>${s.bawa}</td></tr>`).join('');
+
+/* ================= RUMUSAN ================= */
+const SUMT=['Atom ialah sfera pejal.','Elektron ditemui.','Nukleus dan proton dikenal pasti.','Elektron berada dalam petala.','Neutron ditemui.'];
+$('#sum').innerHTML=SCI.map((s,i)=>`<div class="snode"><canvas role="img" aria-label="${s.model}"></canvas><div><h3>${s.pendek.toUpperCase()}</h3><div class="y">${s.tahun}</div><p style="margin:4px 0 0;font-weight:600">${SUMT[i]}</p></div></div>`).join('');
+$$('#sum canvas').forEach((cv,i)=>reg(cv,t=>{const c=fit(cv);if(c)drawAtom(c,MODELS[i],t*SPEED,{R:Math.min(c.w,c.h)*0.45})}));
+function revealSum(){$$('.snode').forEach((n,i)=>{n.classList.remove('in');setTimeout(()=>n.classList.add('in'),150+i*350)})}
+
+/* ================= BUNYI (WebAudio, tiada muzik latar) ================= */
+let AC=null;
+function tone(f,d,type='sine',when=0,vol=0.12){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;const t0=AC.currentTime+when;g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(vol,t0+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+0.05)}catch(e){}}
+const sfx={ok(){tone(660,.14,'triangle');tone(880,.14,'triangle',.09);tone(1320,.24,'triangle',.18)},bad(){tone(240,.18,'sawtooth',0,.05);tone(170,.28,'sawtooth',.14,.05)},
+ pop(){tone(560,.07,'sine',0,.08)},win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.26,'triangle',i*.12,.12))},badge(){[784,988,1175,1568].forEach((f,i)=>tone(f,.3,'sine',i*.09,.12))}};
+
+/* ================= KESAN VISUAL ================= */
+function burst(x,y,n=9){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fx';s.textContent=['⭐','✨','🌟'][i%3];s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);
+ const a=Math.random()*Math.PI*2,d=50+Math.random()*70;const an=s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(1.15)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.7,.3,1)'});an.onfinish=()=>s.remove()}}
+function floatTxt(x,y,txt,col='#16a34a'){const s=document.createElement('span');s.className='fx';s.textContent=txt;s.style.cssText+=`left:${x}px;top:${y}px;color:${col};text-shadow:0 2px 0 #fff`;document.body.appendChild(s);
+ s.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:'translate(-50%,-160%)',opacity:0}],{duration:1100}).onfinish=()=>s.remove()}
+function confetti(){const cs=['#f59e0b','#ec4899','#8b5cf6','#22c55e','#0ea5e9','#e5383b'];for(let i=0;i<60;i++){const d=document.createElement('span');d.className='fx';d.style.cssText+=`left:${Math.random()*100}vw;top:-20px;width:10px;height:14px;background:${cs[i%6]};border-radius:3px`;document.body.appendChild(d);
+ d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${window.innerHeight+40}px) rotate(${Math.random()*720}deg)`,opacity:.8}],{duration:1600+Math.random()*1400,delay:Math.random()*400,easing:'ease-in'}).onfinish=()=>d.remove()}}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ================= SERET & LETAK (tetikus + sentuhan) ================= */
+const DD={src:null,ghost:null,sx:0,sy:0,moved:false,sel:null,over:null};
+function zoneAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest('[data-drop]')}
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-drag]');if(!el||el.classList.contains('used')||!G)return;e.preventDefault();DD.src=el;DD.sx=e.clientX;DD.sy=e.clientY;DD.moved=false});
+document.addEventListener('pointermove',e=>{if(!DD.src)return;if(!DD.moved&&Math.hypot(e.clientX-DD.sx,e.clientY-DD.sy)>6){DD.moved=true;sfx.pop();const g=DD.src.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');g.style.width=DD.src.offsetWidth+'px';document.body.appendChild(g);DD.ghost=g;clearSel()}
+ if(DD.moved){e.preventDefault();const g=DD.ghost;g.style.left=(e.clientX-g.offsetWidth/2)+'px';g.style.top=(e.clientY-g.offsetHeight/2)+'px';const z=zoneAt(e.clientX,e.clientY);if(z!==DD.over){DD.over&&DD.over.classList.remove('over');z&&z.classList.add('over');DD.over=z}}},{passive:false});
+function endDrag(e){if(!DD.src)return;const src=DD.src;DD.src=null;DD.over&&DD.over.classList.remove('over');DD.over=null;
+ if(DD.moved){DD.ghost&&DD.ghost.remove();DD.ghost=null;const z=e&&e.type!=='pointercancel'?zoneAt(e.clientX,e.clientY):null;if(z&&G)G.drop(src,z,{x:e.clientX,y:e.clientY})}
+ else{if(DD.sel===src){clearSel()}else{clearSel();DD.sel=src;src.classList.add('sel');sfx.pop()}}}
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+function clearSel(){DD.sel&&DD.sel.classList.remove('sel');DD.sel=null}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-drop]');if(!z||!DD.sel||!G)return;if(e.target.closest('[data-drag]'))return;const s=DD.sel;clearSel();G.drop(s,z,{x:e.clientX,y:e.clientY})});
+
+/* ================= ATOM QUEST ================= */
+const LV=[{n:'MATCH THE SCIENTIST',ic:'🧩',col:'#f97316',sh:'#c2410c'},{n:'ARRANGE THE DISCOVERY',ic:'📜',col:'#ec4899',sh:'#be185d'},{n:'BUILD YOUR ATOM',ic:'⚛️',col:'#8b5cf6',sh:'#6d28d9'},{n:'WHO AM I?',ic:'🕵️',col:'#0ea5e9',sh:'#0369a1'},{n:'FIND THE NEW PARTICLE',ic:'🔍',col:'#16a34a',sh:'#166534'}];
+const BADGES=[[50,'Atomic Explorer','🧭'],[100,'Junior Scientist','🔬'],[150,'Atom Master','🏅'],[200,'Atomic Genius','🧠']];
+const PRAISE=['Hebat!','Bagus sekali!','Tepat sekali!','Syabas, saintis muda!','Wah, pandainya!','Betul! Teruskan!'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const total=()=>S.best.reduce((a,b)=>a+(b||0),0);
+const allDone=()=>S.best.every(v=>v!=null);
+const badgeOf=t=>BADGES.filter(b=>t>=b[0]).pop();
+let G=null;const gA=$('#gArea');
+function renderQuest(){const tot=total(),dn=S.best.filter(v=>v!=null).length;$('#qScore').textContent=`⭐ ${tot} mata`;$('#qDone').textContent=`🏁 ${dn}/5 tahap`;$('#qProg').style.width=(tot/250*100)+'%';
+ $('#qBadges').innerHTML=BADGES.map(b=>`<div class="badge ${tot>=b[0]?'got':''}" title="${b[0]} mata"><span class="em">${b[2]}</span><span>${b[1]}<br><small>${b[0]} mata</small></span></div>`).join('');
+ const nx=S.best.findIndex(v=>v==null);
+ $('#qLevels').innerHTML=LV.map((l,i)=>{const b=S.best[i],st=b==null?'☆☆☆':b>=45?'★★★':b>=30?'★★☆':'★☆☆';return`<button class="lvl ${i===nx&&(!G)?'next':''}" data-qplay="${i}" style="background:${l.col};box-shadow:0 5px 0 ${l.sh}"><span class="ic">${l.ic}</span><small>LEVEL ${i+1}</small><b>${l.n}</b><span class="stars">${st}</span><small>${b==null?'Belum main':'Terbaik: '+b+'/50'}</small></button>`}).join('');
+ $('#qCertBtn').hidden=!allDone();$('#qSound').textContent=S.sound?'🔊 Bunyi':'🔇 Senyap';$('#qSound').setAttribute('aria-pressed',S.sound)}
+$('#qSound').onclick=()=>{S.sound=!S.sound;saveS();renderQuest()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qplay]');if(b)startGame(+b.dataset.qplay);if(e.target.closest('[data-qmap]')){G=null;gA.hidden=true;renderQuest();bubble('Pilih tahap seterusnya!');$('#quest').scrollIntoView({behavior:'smooth'})}});
+function bubble(t,c=''){const b=$('#qBubble');b.className='bubble '+c;b.textContent=t}
+function dotsH(){return`<div class="dots" aria-label="Kemajuan soalan">${G.items.map((it,k)=>`<i class="${it.res==='ok'?'ok':it.res==='fix'?'fix':k===G.idx?'cur':''}"></i>`).join('')}</div>`}
+function head(sub){return`<div class="gh"><h3>${LV[G.lv].ic} LEVEL ${G.lv+1}: ${LV[G.lv].n}</h3><div style="display:flex;gap:10px;align-items:center">${dotsH()}<span class="pill star">⭐ ${G.score}</span><button class="qbtn alt" data-qmap>🗺️ Peta</button></div></div><p style="margin:0 0 8px;font-weight:600">${sub}</p>`}
+function center(el){const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
+function judge(it,ok,pt,fix,hint){
+ if(ok){const pts=it.tries?5:10;G.score+=pts;it.res='ok';sfx.ok();burst(pt.x,pt.y);floatTxt(pt.x,pt.y-10,'+'+pts);bubble(pick(PRAISE)+` +${pts} mata`,'ok');return'ok'}
+ it.tries++;if(it.tries>=2){it.res='fix';G.log.push(fix);sfx.bad();bubble('Pembetulan: '+fix,'bad');return'fix'}
+ sfx.bad();bubble('Hampir! Cuba lagi. '+(hint||''),'bad');return'retry'}
+function startGame(lv){G={lv,score:0,log:[],items:[],idx:0,tries:0};gA.hidden=false;renderQuest();[g1,g2,g3,g4,g5][lv]();setTimeout(()=>gA.scrollIntoView({behavior:'smooth',block:'start'}),50)}
+
+/* ----- GAME 1: MATCH THE SCIENTIST ----- */
+const G1F=[['Model atom sfera pejal','Atom tidak boleh dibahagi'],['Penemuan elektron','Elektron tersebar dalam sfera bercas positif'],['Penemuan nukleus','Penyerakan zarah alfa pada kepingan emas'],['Elektron dalam petala','Petala ialah aras tenaga elektron'],['Penemuan neutron','Nukleus mengandungi proton dan neutron']];
+const G1H=['Saintis paling awal melihat atom sebagai bebola pejal.','Saintis ini menemui zarah bercas negatif.','Saintis ini menjalankan eksperimen kepingan emas.','Saintis ini mencadangkan petala.','Saintis ini menemui zarah neutral.'];
+function g1(){G.items=shuffle([0,1,2,3,4]).map(i=>({sci:i,txt:G1F[i][Math.random()<.5?0:1],tries:0,res:null}));G.slots=shuffle([0,1,2,3,4]);
+ G.drop=(src,z,pt)=>{if(!z.dataset.slot)return;const it=G.items[+src.dataset.card];if(it.res)return;const r=judge(it,it.sci===+z.dataset.slot,pt,`${SCI[it.sci].nama} ↔ ${it.txt}`,G1H[it.sci]);
+  if(r==='retry'){z.classList.add('shake');setTimeout(()=>z.classList.remove('shake'),400);return}G.idx=G.items.findIndex(x=>!x.res);r1();if(G.items.every(x=>x.res))setTimeout(finish,1100)};
+ bubble('Seret setiap kad ke saintis yang betul.');r1()}
+function r1(){gA.innerHTML=head('Padankan kad penemuan atau model dengan saintis yang betul.')+
+ `<div class="bank">${G.items.map((it,k)=>`<div class="dcard ${it.res?'used':''}" data-drag data-card="${k}" tabindex="0">${it.txt}</div>`).join('')}</div>
+ <div class="g1">${G.slots.map(s=>{const pl=G.items.filter(it=>it.res&&it.sci===s);return`<div class="g1row"><div class="who"><img src="${SCI[s].img}" alt="">${SCI[s].nama}</div><div class="dzone ${pl.length?(pl[0].res==='ok'?'ok':'fix'):''}" data-drop data-slot="${s}">${pl.map(it=>`<div class="placed">${it.res==='ok'?'✅':'🔁'} ${it.txt}</div>`).join('')||'<span style="color:#a39cc0;font-size:14px">Letak kad di sini</span>'}</div></div>`}).join('')}</div>`}
+
+/* ----- GAME 2: ARRANGE THE DISCOVERY ----- */
+const EV=[['1803','Dalton: atom ialah sfera pejal yang tidak boleh dibahagi'],['1897','Thomson menemui elektron'],['1911','Rutherford menemui nukleus melalui penyerakan zarah alfa'],['1913','Bohr: elektron bergerak dalam petala tertentu'],['1932','Chadwick menemui neutron dalam nukleus']];
+function g2(){G.items=shuffle([0,1,2,3,4]).map(o=>({ord:o,tries:0,res:null}));
+ G.drop=(src,z,pt)=>{if(z.dataset.ord==null)return;const it=G.items[+src.dataset.card];if(it.res)return;const slot=+z.dataset.ord;if(G.items.some(x=>x.res&&x.ord===slot)){bubble('Ruang ini sudah diisi. Pilih ruang lain.');return}
+  const r=judge(it,it.ord===slot,pt,`"${EV[it.ord][1]}" (${EV[it.ord][0]}) ialah peristiwa ke-${it.ord+1}.`,`Petunjuk: peristiwa ini berlaku pada tahun ${EV[it.ord][0]}.`);
+  if(r==='retry'){z.classList.add('shake');setTimeout(()=>z.classList.remove('shake'),400);return}r2();if(G.items.every(x=>x.res))setTimeout(finish,1100)};
+ bubble('Susun kad peristiwa mengikut urutan sejarah. Paling awal di kiri.');r2()}
+function r2(){gA.innerHTML=head('Seret kad ke kedudukan 1 (paling awal) hingga 5 (paling akhir).')+
+ `<div class="g2slots">${[0,1,2,3,4].map(o=>{const it=G.items.find(x=>x.res&&x.ord===o);return`<div class="dzone ${it?(it.res==='ok'?'ok':'fix'):''}" data-drop data-ord="${o}"><span class="num">PERISTIWA ${o+1} ${it?'· '+EV[o][0]:''}</span>${it?`<div class="placed">${it.res==='ok'?'✅':'🔁'} ${EV[o][1]}</div>`:'<span style="color:#a39cc0;font-size:14px">Letak kad di sini</span>'}</div>`}).join('')}</div>
+ <div class="bank">${G.items.map((it,k)=>`<div class="dcard ${it.res?'used':''}" data-drag data-card="${k}" tabindex="0">📜 ${EV[it.ord][1]}</div>`).join('')}</div>`}
+
+/* ----- GAME 3: BUILD YOUR ATOM ----- */
+const ATOMS=[{s:'He',n:'Helium',p:2,nn:2,e:[2]},{s:'Li',n:'Litium',p:3,nn:4,e:[2,1]},{s:'Be',n:'Berilium',p:4,nn:5,e:[2,2]},{s:'B',n:'Boron',p:5,nn:6,e:[2,3]},{s:'C',n:'Karbon',p:6,nn:6,e:[2,4]},{s:'N',n:'Nitrogen',p:7,nn:7,e:[2,5]},{s:'O',n:'Oksigen',p:8,nn:8,e:[2,6]}];
+const eTot=a=>a.e.reduce((x,y)=>x+y,0);
+function g3(){const a=pick(ATOMS);G.atom=a;G.nuc=[];G.sh=[0,0];G.mist=0;G.items=[{res:null},{res:null},{res:null}];
+ G.drop=(src,z,pt)=>{if(z.id!=='board'||!src.dataset.part)return;const ty=src.dataset.part,zn=boardZone(pt);const nm={p:'Proton',n:'Neutron',e:'Elektron'}[ty];
+  const bad=m=>{G.mist++;sfx.bad();bubble('Oops! '+m,'bad');const b=$('#board');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);r3()};
+  if(!zn){bubble('Letakkan zarah di dalam nukleus atau tepat pada garis petala.');return}
+  if(ty!=='e'){if(zn!=='nuc')return bad(`${nm} mesti berada di dalam nukleus.`);const have=G.nuc.filter(x=>x===ty).length,need=ty==='p'?a.p:a.nn;if(have>=need){bubble(`Sudah cukup ${nm.toLowerCase()}. ${a.n} ada ${need} ${nm.toLowerCase()}.`);return}G.nuc.push(ty)}
+  else{if(zn==='nuc')return bad('Elektron tidak berada dalam nukleus. Elektron berada pada petala di luar nukleus.');const si=zn==='s1'?0:1;
+   if(G.sh[0]+G.sh[1]>=eTot(a)){bubble(`Sudah cukup elektron. ${a.n} ada ${eTot(a)} elektron.`);return}
+   if(si===0&&G.sh[0]>=2)return bad('Petala pertama sudah penuh. Ia memuatkan 2 elektron sahaja.');
+   if(si===1&&G.sh[0]<2)return bad('Isi petala pertama dahulu (2 elektron).');G.sh[si]++}
+  sfx.pop();burst(pt.x,pt.y,3);
+  const pd=G.nuc.filter(x=>x==='p').length===a.p,nd=G.nuc.filter(x=>x==='n').length===a.nn,ed=G.sh[0]+G.sh[1]===eTot(a);G.items[0].res=pd?'ok':null;G.items[1].res=nd?'ok':null;G.items[2].res=ed?'ok':null;
+  if(pd&&nd&&ed){G.score=Math.max(20,50-5*G.mist);sfx.ok();burst(pt.x,pt.y,14);bubble(`Hebat! Atom ${a.n} siap dibina! Kesilapan: ${G.mist}.`,'ok');if(G.mist)G.log.push(`Proton dan neutron di dalam nukleus. Elektron pada petala (${a.e.join('.')}). Kesilapan: ${G.mist} × −5 mata.`);r3();setTimeout(finish,1500);return}
+  bubble(pick(['Bagus!','Betul!','Teruskan!'])+' Zarah diletakkan.','ok');r3()};
+ bubble(`Bina atom ${a.n}. Seret zarah dari bank ke tempat yang betul.`);r3()}
+function boardZone(pt){const b=$('#board').getBoundingClientRect();const x=(pt.x-b.left-b.width/2)/(b.width/2)*100,y=(pt.y-b.top-b.height/2)/(b.height/2)*100,r=Math.hypot(x,y);
+ if(r<33)return'nuc';if(r>=40&&r<=66)return's1';if(r>=72&&r<=99)return's2';return null}
+function r3(){const a=G.atom,np=G.nuc.filter(x=>x==='p').length,nn=G.nuc.filter(x=>x==='n').length;
+ let svg=`<svg id="board" data-drop viewBox="-100 -100 200 200" role="img" aria-label="Ruang membina atom"><circle r="85" fill="none" stroke="#6b7fa8" stroke-width="2.5"/><circle r="52" fill="none" stroke="#6b7fa8" stroke-width="2.5"/>
+ <circle r="27" fill="#fff1f1" stroke="#e5383b" stroke-dasharray="4 3" stroke-width="1.5"/><text y="-30" text-anchor="middle" font-size="7" fill="#b4233f" font-weight="700">NUKLEUS</text>
+ <text x="0" y="-55" text-anchor="middle" font-size="6.5" fill="#4f5873" font-weight="700">PETALA 1</text><text x="0" y="-88" text-anchor="middle" font-size="6.5" fill="#4f5873" font-weight="700">PETALA 2</text>`;
+ G.nuc.forEach((ty,k)=>{const an=k*2.4,rd=k?6.1*Math.sqrt(k):0,x=rd*Math.cos(an),y=rd*Math.sin(an),c=ty==='p'?COL.p:COL.n;svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${c}" stroke="#0003"/><text x="${x.toFixed(1)}" y="${(y+2.2).toFixed(1)}" text-anchor="middle" font-size="5.6" fill="#fff" font-weight="800">${ty==='p'?'p⁺':'n⁰'}</text>`});
+ [0,1].forEach(si=>{const n=G.sh[si],R=si?85:52;for(let k=0;k<n;k++){const an=-Math.PI/2+k*2*Math.PI/(si?8:2)+(si?0.2:Math.PI/2);const x=R*Math.cos(an),y=R*Math.sin(an);svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${COL.e}" stroke="#0003"/><text x="${x.toFixed(1)}" y="${(y+2).toFixed(1)}" text-anchor="middle" font-size="5.2" fill="#fff" font-weight="800">e⁻</text>`}});
+ svg+='</svg>';
+ gA.innerHTML=head(`Bina model atom Chadwick untuk <b>${a.n} (${a.s})</b>: ${a.p} proton, ${a.nn} neutron, ${eTot(a)} elektron. Susunan elektron: <b>${a.e.join('.')}</b>.`)+
+ `<div class="g3"><div>${svg}</div><div><b>BANK ZARAH</b> <small style="color:var(--mut)">(seret, atau tekan zarah kemudian tekan atom)</small>
+ <div class="pbank"><div class="pchip" data-drag data-part="p" style="background:${COL.p}" tabindex="0">p⁺<small>Proton</small></div><div class="pchip" data-drag data-part="n" style="background:${COL.n}" tabindex="0">n⁰<small>Neutron</small></div><div class="pchip" data-drag data-part="e" style="background:${COL.e}" tabindex="0">e⁻<small>Elektron</small></div></div>
+ <div class="need"><div class="${np===a.p?'done':''}"><span>Proton (dalam nukleus)</span><span>${np} / ${a.p}</span></div><div class="${nn===a.nn?'done':''}"><span>Neutron (dalam nukleus)</span><span>${nn} / ${a.nn}</span></div><div class="${G.sh[0]+G.sh[1]===eTot(a)?'done':''}"><span>Elektron (pada petala)</span><span>${G.sh[0]+G.sh[1]} / ${eTot(a)}</span></div><div><span>Kesilapan</span><span>${G.mist}</span></div></div>
+ <button class="qbtn alt" style="margin-top:10px" id="g3clr">🔄 Kosongkan atom</button></div></div>`;
+ $('#g3clr').onclick=()=>{G.nuc=[];G.sh=[0,0];G.items.forEach(i=>i.res=null);r3()}}
+
+/* ----- GAME 4: WHO AM I? ----- */
+const G4H=['Lihat: tiada zarah subatom langsung.','Lihat: elektron berada di dalam sfera positif.','Lihat: ada nukleus tetapi tiada petala.','Lihat: elektron pada petala, tetapi tiada neutron.','Lihat: ada neutron (kelabu) dalam nukleus.'];
+let gCv=[];
+function g4(){G.items=shuffle([0,1,2,3,4]).map(m=>({m,tries:0,res:null}));G.idx=0;G.names=shuffle([0,1,2,3,4]);
+ G.drop=(src,z,pt)=>{if(!z.classList.contains('ans')||src.dataset.name==null)return;const it=G.items[G.idx];if(!it||it.res)return;const r=judge(it,+src.dataset.name===it.m,pt,`Model ini ialah ${SCI[it.m].model} oleh ${SCI[it.m].nama}.`,G4H[it.m]);
+  if(r==='retry'){z.classList.add('shake');setTimeout(()=>z.classList.remove('shake'),400);return}z.innerHTML=`${r==='ok'?'✅':'🔁'} ${SCI[it.m].nama}`;z.classList.add(r==='ok'?'ok':'fix');
+  setTimeout(()=>{G.idx++;if(G.idx>=G.items.length)finish();else r4()},1300)};
+ bubble('Siapakah saintis yang memperkenalkan model ini?');r4()}
+function r4(){const it=G.items[G.idx];gA.innerHTML=head(`Soalan ${G.idx+1}/5: Seret kad nama saintis ke ruang jawapan.`)+
+ `<div class="g45"><canvas id="g4cv" role="img" aria-label="Model atom misteri"></canvas><div><div class="dzone ans" data-drop>❓ Siapakah saya?</div>
+ <div class="bank">${G.names.map(n=>`<div class="dcard" data-drag data-name="${n}" tabindex="0"><img src="${SCI[n].img}" alt="" style="width:30px;height:36px;object-fit:cover;border-radius:6px">${SCI[n].nama}</div>`).join('')}</div></div></div>`;
+ gCv.forEach(o=>live.delete(o));const cv=$('#g4cv');gCv=[reg(cv,t=>{const c=fit(cv);if(c)drawAtom(c,MODELS[it.m],t*SPEED,{})})]}
+
+/* ----- GAME 5: FIND THE NEW PARTICLE ----- */
+const G5=[[0,1,'Elektron'],[1,2,'Nukleus'],[2,3,'Petala elektron'],[3,4,'Neutron']];
+function g5(){G.items=shuffle(G5).map(q=>({q,tries:0,res:null}));G.idx=0;
+ G.drop=(src,z,pt)=>{if(!z.classList.contains('ans')||src.dataset.chip==null)return;const it=G.items[G.idx];if(!it||it.res)return;const[a,b,ans]=it.q;
+  const r=judge(it,src.dataset.chip===ans,pt,`${SCI[a].pendek} → ${SCI[b].pendek}: struktur baharu ialah ${ans.toLowerCase()}.`,'Bandingkan kedua-dua model. Apa yang tiada dalam model kiri?');
+  if(r==='retry'){z.classList.add('shake');setTimeout(()=>z.classList.remove('shake'),400);return}z.innerHTML=`${r==='ok'?'✅':'🔁'} ${ans}`;z.classList.add(r==='ok'?'ok':'fix');
+  setTimeout(()=>{G.idx++;if(G.idx>=G.items.length){G.score+=10;floatTxt(innerWidth/2,innerHeight/2,'BONUS +10','#7c3aed');finish()}else r5()},1300)};
+ bubble('Bandingkan dua model. Cari zarah atau struktur baharu!');r5()}
+function r5(){const it=G.items[G.idx],[a,b]=it.q;gA.innerHTML=head(`Pasangan ${G.idx+1}/4: Apakah zarah atau struktur baharu dalam model kanan? (Bonus +10 di akhir)`)+
+ `<div class="pair"><figure><canvas id="g5a" role="img" aria-label="${SCI[a].model}"></canvas><figcaption>${SCI[a].model}</figcaption></figure><div class="arr">→</div><figure><canvas id="g5b" role="img" aria-label="${SCI[b].model}"></canvas><figcaption>${SCI[b].model}</figcaption></figure></div>
+ <div class="dzone ans" data-drop style="margin-top:10px">🔍 Letak jawapan di sini</div>
+ <div class="bank">${shuffle(['Elektron','Nukleus','Petala elektron','Neutron','Sfera pejal']).map(c=>`<div class="dcard" data-drag data-chip="${c}" tabindex="0">${c}</div>`).join('')}</div>`;
+ gCv.forEach(o=>live.delete(o));gCv=[['#g5a',a],['#g5b',b]].map(([id,m])=>{const cv=$(id);return reg(cv,t=>{const c=fit(cv);if(c)drawAtom(c,MODELS[m],t*SPEED,{R:Math.min(c.w,c.h)*0.44})})})}
+
+/* ----- TAMAT PERMAINAN ----- */
+function finish(){if(!G)return;const lv=G.lv,sc=Math.min(50,G.score),prev=total();if(S.best[lv]==null||sc>S.best[lv])S.best[lv]=sc;saveS();
+ const nb=BADGES.filter(b=>prev<b[0]&&total()>=b[0]);sfx.win();confetti();const st=sc>=45?3:sc>=30?2:1;
+ gA.innerHTML=`<div class="result"><div class="big">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><h3 style="font-size:24px;color:#5b21b6;margin:8px 0">LEVEL ${lv+1} SELESAI!</h3><div class="sc">${sc} / 50 mata</div>
+ <p>Markah terbaik tahap ini: <b>${S.best[lv]}</b> · Jumlah keseluruhan: <b>${total()}</b> mata</p>
+ ${G.log.length?`<b>Pembetulan untuk diingat:</b><ul>${G.log.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p style="font-weight:700;color:#16a34a">Sempurna! Semua jawapan betul pada cubaan pertama.</p>'}
+ <div class="ctrl" style="justify-content:center"><button class="qbtn alt" data-qplay="${lv}">🔄 Main semula</button>${lv<4?`<button class="qbtn" data-qplay="${lv+1}">Level ${lv+2} →</button>`:''}<button class="qbtn grn" data-qmap>🗺️ Peta tahap</button></div></div>`;
+ G.drop=()=>{};const g=G;G=null;renderQuest();G=null;bubble(st===3?'Luar biasa! Anda bintang sains!':'Bagus! Cuba lagi untuk dapat 3 bintang.','ok');
+ nb.forEach((b,i)=>setTimeout(()=>{toast(`${b[2]} Lencana baharu: ${b[1]}!`);sfx.badge()},900+i*1600));
+ if(allDone()&&!S.certShown){S.certShown=true;saveS();setTimeout(openCert,900+nb.length*1600)}}
+
+/* ----- SIJIL ----- */
+const HARI=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'],BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
+function klParts(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);p.wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);return p}
+const dateStr=()=>{const p=klParts();return`${p.day.padStart(2,'0')} ${BLN[+p.month-1]} ${p.year}`};
+function certHTML(){const nm=esc($('#certName').value.trim()||'Nama Pelajar'),tot=total(),b=badgeOf(tot);
+ return`<div style="font-size:13px;letter-spacing:.2em;color:#8a5300;font-weight:700">KIMIA TINGKATAN 4 · BAB 2: JIRIM DAN STRUKTUR ATOM</div><h2 style="margin:8px 0">SIJIL PENGHARGAAN</h2><div>Dengan bangganya diberikan kepada</div><div class="nm">${nm}</div><div>kerana berjaya menamatkan kesemua 5 tahap</div>
+ <div style="font-weight:800;font-size:clamp(16px,2.6vw,22px);color:#5b21b6;margin:6px 0">⚛️ ATOM QUEST: THE SCIENCE ADVENTURE</div><div class="bd">${b?b[2]:'⭐'}</div><div style="font-weight:800;font-size:18px">${b?b[1].toUpperCase():'PESERTA ATOM QUEST'} · ${tot} / 250 MATA</div>
+ <div class="sig"><span>Tarikh: ${dateStr()}</span><span style="font-weight:700">MISS HANI 🌸 MRSM GERIK</span></div>`}
+function openCert(){$('#certName').value=S.name||'';$('#certBox').innerHTML=certHTML();$('#mCert').classList.add('on');setTimeout(()=>$('#certName').focus(),100)}
+$('#qCertBtn').onclick=openCert;$('#certX').onclick=()=>$('#mCert').classList.remove('on');
+$('#mCert').addEventListener('click',e=>{if(e.target===$('#mCert'))$('#mCert').classList.remove('on')});
+$('#certName').addEventListener('input',()=>{S.name=$('#certName').value.trim();saveS();$('#certBox').innerHTML=certHTML()});
+$('#certPrint').onclick=()=>window.print();
+$('#certPng').onclick=()=>{const W=1400,H=990,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');const tot=total(),b=badgeOf(tot),nm=$('#certName').value.trim()||'Nama Pelajar';
+ x.fillStyle='#fffdf6';x.fillRect(0,0,W,H);x.strokeStyle='#b8860b';x.lineWidth=14;x.strokeRect(30,30,W-60,H-60);x.lineWidth=4;x.strokeRect(58,58,W-116,H-116);x.textAlign='center';
+ const T=(s,y,f,c='#0b1f3a')=>{x.font=f;x.fillStyle=c;x.fillText(s,W/2,y)};
+ T('KIMIA TINGKATAN 4 · BAB 2: JIRIM DAN STRUKTUR ATOM',150,'700 24px Inter,sans-serif','#8a5300');T('SIJIL PENGHARGAAN',235,'800 66px Inter,sans-serif','#7c2d12');T('Dengan bangganya diberikan kepada',305,'500 30px Inter,sans-serif');
+ T(nm,395,'800 62px Inter,sans-serif');x.strokeStyle='#b8860b';x.lineWidth=3;x.beginPath();x.moveTo(330,420);x.lineTo(W-330,420);x.stroke();
+ T('kerana berjaya menamatkan kesemua 5 tahap',475,'500 30px Inter,sans-serif');T('ATOM QUEST: THE SCIENCE ADVENTURE',540,'800 40px Inter,sans-serif','#5b21b6');
+ T(b?b[2]:'⭐',650,'90px sans-serif');T(`${b?b[1].toUpperCase():'PESERTA ATOM QUEST'} · ${tot} / 250 MATA`,730,'800 34px Inter,sans-serif');
+ x.font='500 26px Inter,sans-serif';x.fillStyle='#4f5873';x.textAlign='left';x.fillText('Tarikh: '+dateStr(),110,880);x.textAlign='right';x.font='700 28px Inter,sans-serif';x.fillText('MISS HANI 🌸 MRSM GERIK',W-110,880);
+ try{const a=document.createElement('a');a.download='sijil-atom-quest.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('Sijil dimuat turun.')}catch(e){toast('Muat turun disekat. Guna butang Cetak.')}};
+
+/* ================= NAVIGASI ================= */
+const VIEWS=['timeline','watch','gallery','compare','quest','summary'];
+function show(v){if(!VIEWS.includes(v))v='timeline';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav [data-view]').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));
+ try{history.replaceState(null,'','#'+v)}catch(e){}if(v==='quest')renderQuest();if(v==='summary')revealSum();if(v==='compare'&&cGrow>=1)cGrow=0}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)show(b.dataset.view)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;show(b.dataset.go);if(b.dataset.go==='timeline')selectSci(0);window.scrollTo({top:0,behavior:'smooth'})});
+
+/* ================= JAM MASA NYATA ================= */
+function tick(){const p=klParts();$('#clkT').textContent=`${p.hour}:${p.minute}:${p.second}`;$('#clkD').textContent=`${HARI[p.wd]}, ${p.day.padStart(2,'0')} ${BLN[+p.month-1]} ${p.year}`}
+tick();setInterval(tick,1000);
+
+/* ================= GELUNG ANIMASI ================= */
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000;
+ live.forEach(o=>{if(!o.cv.isConnected){live.delete(o);return}if(o.cv.offsetParent===null)return;try{o.draw(t,dt)}catch(err){console.error(err)}});requestAnimationFrame(loop)}
+
+/* ================= MULA ================= */
+selectSci(0,true);selC(0);renderQuest();
+const h0=(location.hash||'').slice(1);show(h0==='kuiz'?'quest':h0||'timeline');
+window.__AE={TV,WV,S,get G(){return G},startGame,show,finish,total};
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

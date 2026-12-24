@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lengkung Pemanasan dan Penyejukan Naftalena – KIMIA Interactive Learning Hub</title>
 <meta name="claude:search" content="Simulasi makmal kimia maya Tingkatan 4 KSSM Bab 2 Jirim dan Struktur Atom. Lengkung pemanasan dan penyejukan naftalena C10H8 dengan takat lebur sekitar 80 darjah Celsius. Animasi zarah pepejal biru dan cecair jingga, termometer digital, graf suhu melawan masa secara langsung dengan titik A hingga H, penerangan konsep peleburan dan pembekuan, nota kukus air dan kukus minyak, serta kuiz lima soalan.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f4fd,#120d22);--card:light-dark(#ffffff,#1c1533);--ink:light-dark(#0b1f3a,#ece8f7);--mut:light-dark(#4f5873,#b4abd0);
@@ -15,7 +13,7 @@
 --warn:light-dark(#b4441a,#ff9a66);--warns:light-dark(#fdeee6,#3b2418);--ok:light-dark(#137a3a,#5fd98c);--oks:light-dark(#e3f6ea,#123a24)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
 h1,h2,h3{line-height:1.15;margin:0}
 button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px;font-weight:600}
 button:hover:not(:disabled){border-color:var(--tq)}
@@ -141,7 +139,7 @@ th{background:var(--tqs);color:var(--ink)}
 .score{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:18px}
 @media(prefers-reduced-motion:reduce){.toast,.meter .fl{transition:none}}
 </style>
-</head>
+<style>@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}</style></head>
 <body>
 <header>
  <div class="wrap">
@@ -197,7 +195,7 @@ th{background:var(--tqs);color:var(--ink)}
      <rect x="33" y="10" width="24" height="230" rx="12" fill="#f4f1fb" stroke="#9aa3bd" stroke-width="2"/>
      <circle cx="45" cy="260" r="26" fill="#e0412b" stroke="#9aa3bd" stroke-width="2"/>
      <rect id="tFill" x="39" y="100" width="12" height="160" rx="6" fill="#e0412b"/>
-     <g id="ticks" font-size="10" fill="#4f5873" font-family="Lexend,system-ui"></g>
+     <g id="ticks" font-size="10" fill="#4f5873" font-family="Inter,system-ui"></g>
     </svg>
     <div class="tm">Masa<b id="dTime">0.0 min</b></div>
    </div>
@@ -233,12 +231,12 @@ th{background:var(--tqs);color:var(--ink)}
     <path d="M92 100 h156 v80 q0 10-10 10 h-136 q-10 0-10-10z" fill="#bfe3f7"/>
     <path d="M150 30 v130 a20 20 0 0 0 40 0 v-130" fill="#fff8" stroke="#556" stroke-width="2.5"/>
     <path d="M152 120 h36 v40 a18 18 0 0 1-36 0z" fill="#f4f1e6"/><rect x="166" y="8" width="8" height="158" rx="4" fill="#fff" stroke="#556" stroke-width="1.5"/><rect x="168" y="80" width="4" height="84" fill="#e0412b"/><circle cx="170" cy="164" r="5" fill="#e0412b"/>
-    <text x="40" y="150" font-size="12" fill="#0b1f3a" font-family="Lexend,system-ui">Air</text><line x1="62" y1="146" x2="100" y2="146" stroke="#0b1f3a"/>
-    <text x="232" y="34" font-size="12" fill="#0b1f3a" font-family="Lexend,system-ui">Termometer</text><line x1="230" y1="30" x2="176" y2="40" stroke="#0b1f3a"/>
-    <text x="262" y="140" font-size="12" fill="#0b1f3a" font-family="Lexend,system-ui">Asid laurik</text><line x1="260" y1="136" x2="186" y2="150" stroke="#0b1f3a"/>
+    <text x="40" y="150" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Air</text><line x1="62" y1="146" x2="100" y2="146" stroke="#0b1f3a"/>
+    <text x="232" y="34" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Termometer</text><line x1="230" y1="30" x2="176" y2="40" stroke="#0b1f3a"/>
+    <text x="262" y="140" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Asid laurik</text><line x1="260" y1="136" x2="186" y2="150" stroke="#0b1f3a"/>
     <path d="M80 194 h200" stroke="#556" stroke-width="4"/><path d="M100 194 l-14 34 M260 194 l14 34 M180 194 v34" stroke="#556" stroke-width="3"/>
     <path d="M170 228 q-8-14 10-30 q18 16 10 30z" fill="#ffb347"/><path d="M175 228 q-3-8 5-17 q8 9 5 17z" fill="#2f6fe0"/>
-    <text x="210" y="222" font-size="12" fill="#0b1f3a" font-family="Lexend,system-ui">Panaskan</text>
+    <text x="210" y="222" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Panaskan</text>
    </svg>
    <ul>
     <li>Digunakan untuk bahan dengan takat lebur kurang daripada 100 °C.</li>
@@ -257,11 +255,11 @@ th{background:var(--tqs);color:var(--ink)}
     <path d="M92 100 h156 v80 q0 10-10 10 h-136 q-10 0-10-10z" fill="#f3c654"/>
     <path d="M150 30 v130 a20 20 0 0 0 40 0 v-130" fill="#fff8" stroke="#556" stroke-width="2.5"/>
     <path d="M152 120 h36 v40 a18 18 0 0 1-36 0z" fill="#f7f2e8"/><rect x="166" y="8" width="8" height="158" rx="4" fill="#fff" stroke="#556" stroke-width="1.5"/><rect x="168" y="45" width="4" height="119" fill="#e0412b"/><circle cx="170" cy="164" r="5" fill="#e0412b"/>
-    <text x="30" y="150" font-size="12" fill="#0b1f3a" font-family="Lexend,system-ui">Minyak</text><line x1="72" y1="146" x2="100" y2="146" stroke="#0b1f3a"/>
-    <text x="232" y="34" font-size="12" fill="#0b1f3a" font-family="Lexend,system-ui">Termometer</text><line x1="230" y1="30" x2="176" y2="40" stroke="#0b1f3a"/>
-    <text x="258" y="130" font-size="12" fill="#0b1f3a" font-family="Lexend,system-ui">Asid benzoik</text><text x="258" y="145" font-size="12" fill="#0b1f3a" font-family="Lexend,system-ui">atau sulfur</text><line x1="256" y1="132" x2="186" y2="150" stroke="#0b1f3a"/>
+    <text x="30" y="150" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Minyak</text><line x1="72" y1="146" x2="100" y2="146" stroke="#0b1f3a"/>
+    <text x="232" y="34" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Termometer</text><line x1="230" y1="30" x2="176" y2="40" stroke="#0b1f3a"/>
+    <text x="258" y="130" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">Asid benzoik</text><text x="258" y="145" font-size="12" fill="#0b1f3a" font-family="Inter,system-ui">atau sulfur</text><line x1="256" y1="132" x2="186" y2="150" stroke="#0b1f3a"/>
     <rect x="70" y="194" width="220" height="26" rx="6" fill="#4b3f72"/><circle cx="270" cy="207" r="7" fill="#e0412b"/>
-    <text x="96" y="212" font-size="12" fill="#fff" font-family="Lexend,system-ui">Plat pemanas elektrik</text>
+    <text x="96" y="212" font-size="12" fill="#fff" font-family="Inter,system-ui">Plat pemanas elektrik</text>
    </svg>
    <ul>
     <li>Digunakan untuk bahan dengan takat lebur melebihi 100 °C.</li>
@@ -362,7 +360,7 @@ class Box{
  draw(){const c=this.ctx,s=this.cv.width/this.W;c.setTransform(s,0,0,s,0,0);c.clearRect(0,0,this.W,this.H);
   const {x0,x1,y0,y1,r}=this;
   if(this.bath){c.fillStyle=this.mode==='heat'?'#e4f3fb':'#f3f6fa';c.fillRect(20,90,440,280);
-   c.fillStyle='#4f5873';c.font='600 12px Lexend,system-ui';c.textAlign='left';c.fillText(this.mode==='heat'?'Kukus air':'Udara',26,108)}
+   c.fillStyle='#4f5873';c.font='600 12px Inter,system-ui';c.textAlign='left';c.fillText(this.mode==='heat'?'Kukus air':'Udara',26,108)}
   // tabung didih
   c.fillStyle='#ffffffcc';c.strokeStyle='#7a84a0';c.lineWidth=3;
   c.beginPath();c.moveTo(x0-4,y0-20);c.lineTo(x0-4,y1+4);c.lineTo(x1+4,y1+4);c.lineTo(x1+4,y0-20);c.fill();c.stroke();
@@ -373,7 +371,7 @@ class Box{
     const a=inw?far-m:near+m,b=inw?near-m*0.2:far+m;
     c.beginPath();c.moveTo(a,y);c.lineTo(b,y);c.stroke();
     const dir=Math.sign(b-a);c.beginPath();c.moveTo(b,y);c.lineTo(b-dir*10,y-6);c.lineTo(b-dir*10,y+6);c.fill()}
-   c.font='700 13px Lexend,system-ui';c.textAlign='right';c.fillText(inw?'Haba diserap':'Haba dibebaskan',this.W-6,y0+60);c.textAlign='left'}
+   c.font='700 13px Inter,system-ui';c.textAlign='right';c.fillText(inw?'Haba diserap':'Haba dibebaskan',this.W-6,y0+60);c.textAlign='left'}
   const amp=0.6+(this.T-35)*0.1;
   for(const p of this.P){let x=p.x,y=p.y;if(!p.liq){x+=amp*Math.sin(p.p1);y+=amp*Math.cos(p.p2)}
    const col=mix(SOL,LIQ,p.c),dk=col.map(v=>Math.round(v*.7));
@@ -490,17 +488,17 @@ function drawGraph(){
  const c=gx,pl=58,pr=18,pt=18,pb=46,w=GW-pl-pr,h=GH-pt-pb;
  const tmax=S.pts.length?S.pts[S.pts.length-1].t:0,xm=Math.max(20,Math.ceil((tmax+1)/2)*2);
  const X=t=>pl+t/xm*w,Y=T=>pt+(100-T)/70*h;
- c.clearRect(0,0,GW,GH);c.font='12px Lexend,system-ui';c.textBaseline='middle';
+ c.clearRect(0,0,GW,GH);c.font='12px Inter,system-ui';c.textBaseline='middle';
  c.strokeStyle='#ece6f7';c.lineWidth=1;c.fillStyle='#4f5873';
  for(let T=30;T<=100;T+=10){c.beginPath();c.moveTo(pl,Y(T));c.lineTo(pl+w,Y(T));c.stroke();c.textAlign='right';c.fillText(T,pl-8,Y(T))}
  const step=xm<=24?2:xm<=50?5:10;
  for(let t=0;t<=xm;t+=step){c.beginPath();c.moveTo(X(t),pt);c.lineTo(X(t),pt+h);c.stroke();c.textAlign='center';c.fillText(t,X(t),pt+h+14)}
  c.strokeStyle='#0b1f3a';c.lineWidth=2;c.beginPath();c.moveTo(pl,pt);c.lineTo(pl,pt+h);c.lineTo(pl+w,pt+h);c.stroke();
- c.fillStyle='#0b1f3a';c.font='600 13px Lexend,system-ui';c.textAlign='center';c.fillText('Masa (minit)',pl+w/2,pt+h+34);
+ c.fillStyle='#0b1f3a';c.font='600 13px Inter,system-ui';c.textAlign='center';c.fillText('Masa (minit)',pl+w/2,pt+h+34);
  c.save();c.translate(16,pt+h/2);c.rotate(-Math.PI/2);c.fillText('Suhu (°C)',0,0);c.restore();
  // garis takat lebur
  c.setLineDash([6,5]);c.strokeStyle='#e0412b';c.lineWidth=1.5;c.beginPath();c.moveTo(pl,Y(MP));c.lineTo(pl+w,Y(MP));c.stroke();c.setLineDash([]);
- c.fillStyle='#e0412b';c.font='600 12px Lexend,system-ui';c.textAlign='right';c.fillText(S.mode==='heat'?'Takat lebur ≈ 80 °C':'Takat beku ≈ 80 °C',pl+w-4,Y(MP)-10);
+ c.fillStyle='#e0412b';c.font='600 12px Inter,system-ui';c.textAlign='right';c.fillText(S.mode==='heat'?'Takat lebur ≈ 80 °C':'Takat beku ≈ 80 °C',pl+w-4,Y(MP)-10);
  // lengkung
  const P=S.pts;c.lineCap='round';c.lineJoin='round';
  for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],ph=(a.ph===1||b.ph===1)&&a.T===MP&&b.T===MP?1:b.ph;
@@ -513,12 +511,12 @@ function drawGraph(){
  for(const [k,v] of Object.entries(S.lab)){const x=X(v.t),y=Y(v.T);
   c.fillStyle='#fff';c.strokeStyle='#0b1f3a';c.lineWidth=2;c.beginPath();c.arc(x,y,5,0,6.3);c.fill();c.stroke();
   const up=(S.mode==='heat'&&(k==='B'||k==='D'))||(S.mode==='cool'&&(k==='E'||k==='F'));const ly=up?y-20:y+20,lx=k==='A'||k==='E'?x+14:x;
-  c.fillStyle='#0b1f3a';c.beginPath();c.roundRect(lx-11,ly-11,22,22,6);c.fill();c.fillStyle='#7fe6df';c.font='700 13px Lexend,system-ui';c.textAlign='center';c.fillText(k,lx,ly+1)}
+  c.fillStyle='#0b1f3a';c.beginPath();c.roundRect(lx-11,ly-11,22,22,6);c.fill();c.fillStyle='#7fe6df';c.font='700 13px Inter,system-ui';c.textAlign='center';c.fillText(k,lx,ly+1)}
  // penanda semasa
  if(P.length){const l=P[P.length-1],x=X(l.t),y=Y(l.T),pz=4+3*Math.abs(Math.sin(performance.now()/300));
   c.setLineDash([3,4]);c.strokeStyle='#9aa3bd';c.lineWidth=1;c.beginPath();c.moveTo(pl,y);c.lineTo(x,y);c.lineTo(x,pt+h);c.stroke();c.setLineDash([]);
   c.fillStyle='#14b8b0';c.beginPath();c.arc(x,y,6,0,6.3);c.fill();c.strokeStyle='#14b8b055';c.lineWidth=pz;c.beginPath();c.arc(x,y,9,0,6.3);c.stroke();
-  c.fillStyle='#0b1f3a';c.font='700 12px Lexend,system-ui';c.textAlign=x>pl+w-90?'right':'left';c.fillText(`${l.T.toFixed(1)} °C`,x+(x>pl+w-90?-14:14),y-14)}
+  c.fillStyle='#0b1f3a';c.font='700 12px Inter,system-ui';c.textAlign=x>pl+w-90?'right':'left';c.fillText(`${l.T.toFixed(1)} °C`,x+(x>pl+w-90?-14:14),y-14)}
 }
 
 /* ---------- Gelung animasi ---------- */

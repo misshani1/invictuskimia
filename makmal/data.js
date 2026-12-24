@@ -25,6 +25,9 @@ const BAB=[
 /* A. SIMULASI KIMIA (animasi dan model zarah)
    Tambah: letak fail dalam sims/, kemudian salin satu baris. */
 const SIMULASI=[
+ {bab:'T4B3',tajuk:'Konsep Mol Asas: Dozen kepada Mol',sub:'3.1 Konsep Mol, 3.2 Bilangan Zarah dan Jisim Molar',
+  ringkas:'Bandingkan dozen dengan mol. Tambah mol dan lihat bilangan atom, unit formula dan molekul bagi 18 bahan. Kira jisim molar, tukar mol dan jisim dengan penimbang maya, dan jawab kuiz berperingkat.',
+  fail:'sims/konsep-mol.html',warna:'#0b6b63',simbol:'6.02 × 10²³',kuiz:'sims/konsep-mol.html#kuiz'},
  {bab:'T5B1',tajuk:'Tindak Balas Penyesaran Logam',sub:'1.1 Pengoksidaan dan Penurunan',
   ringkas:'Pilih logam dan larutan garam. Lihat pemindahan elektron, perubahan warna dan persamaan kimia.',
   fail:'sims/penyesaran-logam.html',warna:'#1c6ce6',simbol:'Zn + Cu²⁺',kuiz:'sims/penyesaran-logam.html#cabaran'},
@@ -33,7 +36,13 @@ const SIMULASI=[
   fail:'sims/lengkung-naftalena.html',warna:'#c2410c',simbol:'C₁₀H₈',kuiz:'sims/lengkung-naftalena.html#kuiz'},
  {bab:'T5B1',tajuk:'Redox Electron Transfer Lab: Pemindahan Elektron pada Suatu Jarak',sub:'1.1 Pengoksidaan dan Penurunan',
   ringkas:'Pilih agen pengoksidaan dan agen penurunan. Lihat elektron bergerak melalui dawai dan ion bergerak dalam tiub-U.',
-  fail:'sims/redoks-jarak.html',warna:'#6d4fc2',simbol:'I⁻ → MnO₄⁻',kuiz:'sims/redoks-jarak.html#kuiz'}
+  fail:'sims/redoks-jarak.html',warna:'#6d4fc2',simbol:'I⁻ → MnO₄⁻',kuiz:'sims/redoks-jarak.html#kuiz'},
+ {bab:'T4B2',tajuk:'Atom Evolution: The Journey of Atomic Discovery',sub:'2.2 Perkembangan Model Atom',
+  ringkas:'Tonton model atom berubah dari Dalton hingga Chadwick. Lihat zarah subatom muncul, kenali saintis dan main ATOM QUEST.',
+  fail:'sims/atom-evolution.html',warna:'#0b1f3a',simbol:'p⁺ n⁰ e⁻',kuiz:'sims/atom-evolution.html#kuiz'},
+ {bab:'T4B2',tajuk:'Isotope Mission: Bagaimana Isotop Mengubah Kehidupan Kita?',sub:'2.4 Isotop dan Penggunaannya',
+  ringkas:'Selesaikan 8 misi dunia sebenar, kenali 8 isotop, padankan isotop dengan aplikasi, tonton animasi dan jawab cabaran berpemasa.',
+  fail:'sims/isotope-mission.html',warna:'#0b1f3a',simbol:'⁶⁰₂₇Co ¹³¹₅₃I',kuiz:'sims/isotope-mission.html#cabaran'}
 ];
 
 /* B. EKSPERIMEN MAYA (radas, bahan, prosedur, pemerhatian)

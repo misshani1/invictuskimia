@@ -1,8 +1,7 @@
-:root{color-scheme:light dark;--bg:light-dark(#f7f4fd,#120d22);--card:light-dark(#fff,#1c1533);--ink:light-dark(#0b1f3a,#ece8f7);--mut:light-dark(#4f5873,#b4abd0);
---line:light-dark(#e3daf4,#342a57);--navy:#0b1f3a;--tq:#14b8b0;--tqt:light-dark(#0a7f7a,#4fdcd4);--pu:light-dark(#6d4fc2,#b9a4f5)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#f3f8fc;--card:#fff;--ink:#1d2f5c;--mut:#4a5a7a;--line:#cfe0ec;--navy:#f3f8fc;--tq:#0b6b63;--tqt:#0b6b63;--pu:#6d4fc2;--mint:#d6f3ee;--teal:#0b6b63;--head:#1f3a82}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+body{margin:0;background:var(--bg) radial-gradient(#d3e1ee 1.1px,transparent 1.2px) 0 0/22px 22px;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px;width:100%}
 header{background:var(--navy);color:#fff;padding:22px 0 26px}
 .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -28,7 +27,7 @@ main.wrap{flex:1;padding:24px 16px 40px}
 .lead{color:var(--mut);margin:0 0 16px}
 .pick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .pick label{font-weight:600}
-select{font:16px Lexend,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;flex:1 1 280px;max-width:520px}
+select{font:17px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;flex:1 1 280px;max-width:520px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none}
 a.card{transition:transform .15s,border-color .15s}
@@ -68,3 +67,23 @@ footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;fon
 main>h2{margin:0 0 6px;line-height:1.1}
 .chap .pdf{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:999px;background:var(--tq);color:#04231f;font-weight:700;font-size:14px;text-decoration:none;min-height:36px}
 .chap .nopdf{display:inline-block;margin-top:6px;font-size:13px;color:var(--mut)}
+
+/* Gaya kemas: latar putih kebiruan bertitik, kad bulat, teal gelap */
+header{background:#fff;color:var(--head);border-bottom:2px solid var(--line)}
+h1,.view h2,main>h2{color:var(--head)}
+.hub{color:var(--teal)}.sub{color:var(--mut)}
+.clock{background:var(--mint);border:2px solid #9fd8cf;color:var(--teal)}
+.clock span{color:var(--teal)}.clock b{color:var(--head)}
+.crumb{color:var(--teal);font-weight:700}
+.menu button,.menu .mbtn,.card,.big a,.chap div,.feat div,.empty,select{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:0 4px 0 #dfeaf3}
+.menu .mbtn,.menu button{align-items:flex-start}
+.menu b,.card b,.big b{color:var(--head);font-weight:700}
+.menu button:hover,.menu .mbtn:hover,a.card:hover,.big a:hover{border-color:var(--teal)}
+.menu button[aria-pressed=true],.menu .mbtn[aria-pressed=true]{background:var(--mint);border-color:var(--teal);box-shadow:0 4px 0 #9fd8cf}
+:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
+.card small,.big small,.chap small,.go{color:var(--teal)}
+.topics span{border-radius:999px;border:2px solid var(--line)}
+.topics span.on{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+.chap .pdf{background:var(--teal);color:#fff;box-shadow:0 3px 0 #064a44}
+footer{color:var(--mut);border-top:2px solid var(--line);background:#fff}
+select{border-radius:16px}

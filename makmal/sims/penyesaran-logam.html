@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Penyesaran Logam – KIMIA Interactive Learning Hub</title>
 <meta name="claude:search" content="Dashboard simulasi makmal kimia maya untuk kelas Tingkatan 4. Misi pertama ialah tindak balas penyesaran logam. Pelajar pilih satu logam dan satu larutan garam, masukkan jalur logam ke dalam bikar dan lihat animasi zarah, pemindahan elektron, perubahan warna dan persamaan kimia. Ada siri kereaktifan, jadual pemerhatian, rekod eksperimen, kuiz cabaran SPM dan nota konsep. Tema biru navy, putih dan turquoise.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f4fd,#120d22);--card:light-dark(#ffffff,#1c1533);--ink:light-dark(#0b1f3a,#e6f0f8);--mut:light-dark(#4a5d75,#a6bdd3);
@@ -15,7 +13,7 @@
 --bench:light-dark(#4b3f72,#4b3f72);--glass:light-dark(#ffffff,#f4f1fb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
@@ -125,7 +123,7 @@ td.k{font-weight:600;width:36%}
 .fb{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:15px;display:none}
 .fb.on{display:block}
 .fb.yes{background:var(--oks)}.fb.no{background:var(--warns)}
-textarea,input[type=text]{width:100%;font:16px Lexend,system-ui,sans-serif;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea,input[type=text]{width:100%;font:16px Inter,system-ui,sans-serif;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 textarea{min-height:90px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chips button{min-width:56px;font-weight:700}
@@ -139,7 +137,7 @@ ul.pr{padding-left:20px;margin:0}ul.pr li{margin-bottom:6px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.series div{font-size:14px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
+<style>@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}</style></head>
 <body>
 <header>
  <div class="wrap">
@@ -200,12 +198,12 @@ ul.pr{padding-left:20px;margin:0}ul.pr li{margin-bottom:6px}
        <rect x="164" y="72" width="8" height="18" rx="2" fill="#3d4f66"/><rect x="208" y="72" width="8" height="18" rx="2" fill="#3d4f66"/>
       </g>
       <path d="M84 116 L92 120 L92 282 Q92 296 106 296 L274 296 Q288 296 288 282 L288 120 L296 116" fill="url(#gl)" stroke="#2f5578" stroke-width="3.5" stroke-linejoin="round"/>
-      <g fill="#7fa4c0" font-size="9" font-family="Lexend,sans-serif"><path d="M268 160 h14 M272 190 h10 M268 220 h14 M272 250 h10" stroke="#2f5578" stroke-width="2"/></g>
+      <g fill="#7fa4c0" font-size="9" font-family="Inter,sans-serif"><path d="M268 160 h14 M272 190 h10 M268 220 h14 M272 250 h10" stroke="#2f5578" stroke-width="2"/></g>
       <g id="lens" opacity="0">
        <circle cx="215" cy="240" r="22" fill="none" stroke="#0a9e97" stroke-width="3"/>
        <path d="M231 256 L250 276" stroke="#0a9e97" stroke-width="5" stroke-linecap="round"/>
       </g>
-      <text id="liqLbl" x="190" y="318" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600" font-family="Lexend,sans-serif"></text>
+      <text id="liqLbl" x="190" y="318" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600" font-family="Inter,sans-serif"></text>
      </svg>
     </div>
     <div class="panel">
@@ -215,8 +213,8 @@ ul.pr{padding-left:20px;margin:0}ul.pr li{margin-bottom:6px}
       <rect id="pvSol" x="84" y="0" width="336" height="300" fill="rgba(0,0,0,0)" style="transition:fill 3.5s"/>
       <rect id="pvMetal" x="0" y="0" width="80" height="300" fill="#9aa5b1" opacity=".35"/>
       <g id="pvLayer"></g>
-      <text id="pvMsg" x="250" y="150" text-anchor="middle" font-size="15" font-weight="600" fill="#4a5d75" font-family="Lexend,sans-serif">Mulakan eksperimen untuk melihat zarah</text>
-      <text id="pvTag" x="250" y="292" text-anchor="middle" font-size="12" fill="#0a7f7a" font-family="Lexend,sans-serif"></text>
+      <text id="pvMsg" x="250" y="150" text-anchor="middle" font-size="15" font-weight="600" fill="#4a5d75" font-family="Inter,sans-serif">Mulakan eksperimen untuk melihat zarah</text>
+      <text id="pvTag" x="250" y="292" text-anchor="middle" font-size="12" fill="#0a7f7a" font-family="Inter,sans-serif"></text>
      </svg>
      <div class="key" id="key"></div>
     </div>
@@ -446,7 +444,7 @@ function lum(h){const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*
 function mk(kind,el,x,y,mode){
  const g=document.createElementNS(NS,'g');
  const c=document.createElementNS(NS,'circle');const t=document.createElementNS(NS,'text');
- t.setAttribute('text-anchor','middle');t.setAttribute('dy','.35em');t.setAttribute('font-family','Lexend,sans-serif');t.setAttribute('font-weight','600');
+ t.setAttribute('text-anchor','middle');t.setAttribute('dy','.35em');t.setAttribute('font-family','Inter,sans-serif');t.setAttribute('font-weight','600');
  g.append(c,t);layer.append(g);
  const p={kind,el,x,y,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,mode:mode||'fix',g,c,t,tw:null};
  style(p);place(p);parts.push(p);return p;
