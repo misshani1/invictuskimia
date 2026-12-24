@@ -169,8 +169,9 @@ table.mx td button.y{color:var(--ok)}table.mx td button.n{color:var(--bad)}
 footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.eqs.on,.eqs .dots i,.slot .d.bad{animation:none}}
 </style>
-<style>@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}</style></head>
-<body>
+<style>@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}</style><link rel="stylesheet" href="../tema-mosti.css">
+</head>
+<body><div class="mosti-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <header>
  <div class="wrap">
   <div class="top"><div><div class="brand">KIMIA</div><div class="sub">INTERACTIVE LEARNING HUB · Pusat Pembelajaran Digital Kimia SPM</div></div>
@@ -986,5 +987,6 @@ tick();setInterval(tick,1000);
 buildScene();drawMatrix();pairChanged();mmStart();wsRender();requestAnimationFrame(loop);
 if(location.hash==='#kuiz')$('#kuiz').scrollIntoView();
 </script>
+<script src="../tema-sidebar.js"></script>
 </body>
 </html>

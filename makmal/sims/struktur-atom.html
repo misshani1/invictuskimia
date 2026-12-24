@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html class="mosti-hdr-terang" lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struktur Atom 20 Unsur Pertama – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Simulasi interaktif Kimia Tingkatan 4 KSSM Bab 2 Aktiviti 2.6: perwakilan piawai atom, susunan elektron dan rajah struktur atom bagi 20 unsur pertama. Pelajar melukis rajah sendiri dengan proton, neutron dan elektron pada petala 2, 8, 8, 2, kemudian semak jawapan. Ada mod rujukan dan papan kenyataan 20 unsur.">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#1d2f5c;--mut:#4a5a7a;--line:#cdd8ee;--bl:#1b4fb8;--bls:#e4ecfb;--or:#c2570c;--ors:#9a3f08;--orb:#fdeee0;--nu:#3d4f7a;--ok:#137a3a;--oks:#e3f6ea;--bad:#a8420f;--bads:#fdeee6;--navy:#0b1f3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;
+ background:radial-gradient(circle at 0 0,rgba(27,79,184,.16) 1.4px,transparent 1.6px) 0 0/16px 16px,linear-gradient(135deg,#efe9fb 0%,#e6eefc 52%,#fbe9f1 100%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 92% 8%,rgba(255,255,255,.7),transparent 30%),radial-gradient(circle at 6% 92%,rgba(255,255,255,.6),transparent 28%);z-index:-1}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px;width:100%}
+a{color:var(--bl)}
+.crumb{color:var(--bl);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover:not(:disabled){border-color:var(--bl)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--bl);border-color:var(--bl);color:#fff}
+button.org{background:var(--or);border-color:var(--or);color:#fff}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--bl);border-color:var(--bl);color:#fff}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+input{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:44px;width:100%;max-width:110px;text-align:center;font-weight:700;font-size:20px}
+label{font-weight:600}
+fieldset{border:0;margin:0;padding:0}
+fieldset:disabled{opacity:.5}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;color:var(--bl);letter-spacing:.5px}
+h2{font-size:clamp(20px,3.2vw,25px);margin:0 0 6px;color:var(--bl)}
+h3{font-size:18px;margin:0 0 6px;color:var(--bl)}
+.hero{background:rgba(255,255,255,.92);border:2px solid var(--line);border-left:8px solid var(--or);border-radius:16px;padding:14px 18px;margin:4px 0 12px}
+.hero .misi{font-weight:700;color:var(--ors);letter-spacing:1px;margin-top:2px}
+.hero .tag{color:var(--mut);margin:4px 0 0;font-style:italic}
+.prog{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+.bar{flex:1 1 200px;height:14px;border-radius:99px;background:#dfe6f5;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--or);transition:width .6s ease}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
+#tabs button{flex:0 0 auto;white-space:nowrap}
+main.wrap{flex:1;padding-bottom:30px}
+section.sec{display:none}section.sec.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--bls);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.chips button{padding:6px 8px;line-height:1.2;position:relative}
+.chips button.dn::after{content:"✓";position:absolute;top:2px;right:6px;color:var(--ok);font-weight:700}
+.chips button[aria-pressed=true].dn::after{color:#fff}
+.chips small{display:block;font-weight:400;opacity:.85}
+.fig{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px;text-align:center}
+.fig svg{width:100%;height:auto;max-width:440px;display:block;margin:0 auto}
+.fig .hint{padding:60px 14px;color:var(--mut)}
+.std{display:inline-flex;align-items:center;gap:4px;color:var(--ink)}
+.std .nums{display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:24px;line-height:1.15;text-align:right}
+.std .sym{font-weight:700;font-size:54px;line-height:1;color:var(--bl)}
+.std.sm .nums{font-size:17px}.std.sm .sym{font-size:36px}
+.step{display:flex;align-items:center;gap:10px}
+.step output{min-width:44px;text-align:center;font-weight:700;font-size:24px}
+.step button{width:44px;padding:0;font-size:22px}
+.lab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.lab>span{flex:1 1 150px}
+.p{color:var(--ors);font-weight:700}.n{color:var(--nu);font-weight:700}.e{color:var(--bl);font-weight:700}
+.cfg{font-size:26px;font-weight:700;color:var(--bl);letter-spacing:1px}
+.fb{margin:10px 0 0;padding:0;list-style:none}
+.fb li{border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:600}
+.fb li.ok{background:var(--oks);color:var(--ok)}
+.fb li.no{background:var(--bads);color:var(--bad)}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:#f4f7fd;width:55%}
+.grid20{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.grid20 .card{margin:0;text-align:center;padding:10px}
+.grid20 .nm{font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--mut);margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,40px);opacity:0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;transition:.4s;z-index:9;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+footer{text-align:center;padding:10px;color:var(--mut);font-size:14px}
+@media print{body{background:#fff}body::before,header,#tabs,footer,.noprint,.toast{display:none!important}section.sec{display:none!important}#sec-semua{display:block!important}.grid20{grid-template-columns:repeat(4,1fr)}.card{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../tema-mosti.css">
+</head>
+<body>
+<header class="wrap">
+ <div><a class="crumb" href="#">← Makmal Maya</a><a class="crumb" href="#">Kembali ke Dashboard</a></div>
+ <div class="hero">
+  <h1>STRUKTUR ATOM</h1>
+  <div class="misi">MISI MELUKIS 20 ATOM PERTAMA</div>
+  <p class="tag">“Nukleus di tengah, elektron mengelilingi pada petala.”</p>
+  <small style="color:var(--mut)">Kimia Tingkatan 4 · Bab 2 · 2.3 Struktur Atom · Aktiviti 2.6</small>
+  <div class="prog"><div class="bar" role="progressbar" aria-label="Kemajuan unsur siap" aria-valuemin="0" aria-valuemax="20" id="pbar"><i id="pfill"></i></div><b id="ptxt">0 / 20 unsur siap</b><button id="resetAll" data-act="resetAll">Reset kemajuan</button></div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="row noprint" style="margin:0 0 6px"><button id="btnSym" data-act="sym" aria-pressed="false" title="Tukar nukleus: bilangan proton dan neutron, atau simbol unsur">⚛ Susunan elektron</button><span id="symTxt" style="color:var(--mut)">Tekan untuk tunjuk nukleus dengan simbol unsur sahaja.</span></div>
+ <div id="tabs" role="tablist" aria-label="Mod simulasi">
+  <button role="tab" id="tab-lukis" data-act="tab" data-t="lukis" aria-selected="true">✏️ Lukis rajah</button>
+  <button role="tab" id="tab-rujuk" data-act="tab" data-t="rujuk" aria-selected="false">📖 Rujukan unsur</button>
+  <button role="tab" id="tab-semua" data-act="tab" data-t="semua" aria-selected="false">🖼️ Semua 20 unsur</button>
+ </div>
+
+ <!-- ===== LUKIS ===== -->
+ <section class="sec on" id="sec-lukis" role="tabpanel" aria-labelledby="tab-lukis">
+  <div class="card">
+   <h2>1. Pilih satu unsur</h2>
+   <p style="margin:0 0 10px;color:var(--mut)">Cari nombor proton dan nombor nukleon dalam Jadual Berkala Unsur. Kemudian lukis atom itu.</p>
+   <div class="chips" id="chipsL"></div>
+   <div class="row">
+    <button class="pri" id="btnMula" data-act="mula" disabled>▶ Mula</button>
+    <button id="btnUlang" data-act="ulang">🔁 Ulang (unsur lain)</button>
+    <span id="pilihTxt" style="color:var(--mut)">Pilih unsur, kemudian tekan Mula.</span>
+   </div>
+  </div>
+  <div class="two">
+   <div>
+    <div class="card">
+     <h2 id="lukTitle">Rajah struktur atom</h2>
+     <div class="fig" id="dgm"><div class="hint">Pilih unsur, kemudian tekan Mula.</div></div>
+     <div class="legend" aria-hidden="true"><span><b class="p">●</b> proton (p)</span><span><b class="n">●</b> neutron (n)</span><span><b class="e">●</b> elektron (−)</span></div>
+     <div class="note">Klik gelang petala untuk tambah elektron. Klik elektron untuk buang.</div>
+    </div>
+   </div>
+   <div>
+    <fieldset id="ctl" disabled>
+     <div class="card">
+      <h3>Langkah 1. Perwakilan piawai</h3>
+      <div class="row">
+       <label>Nombor nukleon<br><input type="number" id="inA" min="0" max="99" inputmode="numeric" aria-label="Nombor nukleon"></label>
+       <label>Nombor proton<br><input type="number" id="inZ" min="0" max="99" inputmode="numeric" aria-label="Nombor proton"></label>
+       <label>Simbol<br><input type="text" id="inS" maxlength="2" autocomplete="off" aria-label="Simbol unsur"></label>
+      </div>
+      <div class="row"><span id="stdLive"></span></div>
+     </div>
+     <div class="card">
+      <h3>Langkah 2. Nukleus</h3>
+      <div class="lab"><span><b class="p">Proton</b></span><div class="step"><button data-act="adj" data-k="p" data-d="-1" aria-label="Kurang proton">−</button><output id="oP">0</output><button data-act="adj" data-k="p" data-d="1" aria-label="Tambah proton">+</button></div></div>
+      <div class="lab"><span><b class="n">Neutron</b></span><div class="step"><button data-act="adj" data-k="n" data-d="-1" aria-label="Kurang neutron">−</button><output id="oN">0</output><button data-act="adj" data-k="n" data-d="1" aria-label="Tambah neutron">+</button></div></div>
+      <div class="note">Bilangan neutron = nombor nukleon − nombor proton.</div>
+     </div>
+     <div class="card">
+      <h3>Langkah 3. Elektron pada petala</h3>
+      <div id="shellCtl"></div>
+      <div class="row">Susunan elektron anda: <span class="cfg" id="cfgLive">–</span></div>
+      <div class="note">Isi petala paling dalam dahulu. Ia seperti baris kerusi dalam panggung: baris depan penuh sebelum baris belakang.</div>
+     </div>
+    </fieldset>
+    <div class="card">
+     <div class="row" style="margin-top:0">
+      <button class="pri" id="btnSemak" data-act="semak" disabled>✔ Semak jawapan</button>
+      <button id="btnReset" data-act="reset" disabled>↺ Reset lukisan</button>
+      <button id="btnTunjuk" data-act="tunjuk" disabled>👁 Tunjuk jawapan</button>
+     </div>
+     <ul class="fb" id="fb" role="status" aria-live="polite"></ul>
+    </div>
+   </div>
+  </div>
+  <div class="card" id="ansCard" hidden></div>
+ </section>
+
+ <!-- ===== RUJUKAN ===== -->
+ <section class="sec" id="sec-rujuk" role="tabpanel" aria-labelledby="tab-rujuk">
+  <div class="card">
+   <h2>Pilih unsur untuk lihat data</h2>
+   <div class="chips" id="chipsR"></div>
+  </div>
+  <div class="card" id="rujukCard"></div>
+ </section>
+
+ <!-- ===== SEMUA ===== -->
+ <section class="sec" id="sec-semua" role="tabpanel" aria-labelledby="tab-semua">
+  <div class="card">
+   <h2>Papan kenyataan: 20 unsur pertama</h2>
+   <p style="margin:0 0 8px;color:var(--mut)">Gunakan paparan ini untuk semak kerja pelajar atau pamerkan di papan kenyataan.</p>
+   <button class="pri noprint" data-act="cetak">🖨 Cetak</button>
+  </div>
+  <div class="grid20" id="grid20"></div>
+ </section>
+</main>
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* ============ DATA: 20 unsur pertama (nombor proton, simbol, nama, nombor nukleon) ============ */
+const CAP=[2,8,8,2]; /* muatan petala 1 hingga 4 untuk 20 unsur pertama */
+const EL=[
+ [1,'H','Hidrogen',1],[2,'He','Helium',4],[3,'Li','Litium',7],[4,'Be','Berilium',9],[5,'B','Boron',11],
+ [6,'C','Karbon',12],[7,'N','Nitrogen',14],[8,'O','Oksigen',16],[9,'F','Fluorin',19],[10,'Ne','Neon',20],
+ [11,'Na','Natrium',23],[12,'Mg','Magnesium',24],[13,'Al','Aluminium',27],[14,'Si','Silikon',28],[15,'P','Fosforus',31],
+ [16,'S','Sulfur',32],[17,'Cl','Klorin',35],[18,'Ar','Argon',40],[19,'K','Kalium',39],[20,'Ca','Kalsium',40]
+].map(([z,s,nm,a])=>{
+ let r=z;const e=CAP.map(c=>{const t=Math.min(c,r);r-=t;return t});
+ return{z,s,nm,a,n:a-z,e,cfg:e.filter(x=>x>0).join('.'),val:e[e.reduce((l,x,i)=>x>0?i:l,0)]};
+});
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cfgStr=e=>e.some(x=>x>0)?e.join('.').replace(/(\.0)+$/,''):'–';
+const blank=()=>({A:'',Z:'',s:'',p:0,n:0,e:[0,0,0,0]});
+let done;try{done=new Set(JSON.parse(sessionStorage.getItem('sa_done')||'[]'))}catch(e){done=new Set()}
+const S={sym:false,tab:'lukis',sel:null,rsel:0,started:false,u:blank(),res:null,shown:false};
+const save=()=>{try{sessionStorage.setItem('sa_done',JSON.stringify([...done]))}catch(e){}};
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* ============ PAPARAN: perwakilan piawai dan rajah ============ */
+function std(a,z,s,sm){return `<span class="std${sm?' sm':''}" aria-label="Perwakilan piawai: nombor nukleon ${esc(a)}, nombor proton ${esc(z)}, simbol ${esc(s)}"><span class="nums" aria-hidden="true"><span>${esc(a)}</span><span>${esc(z)}</span></span><span class="sym" aria-hidden="true">${esc(s)}</span></span>`}
+function atomSVG(d,o){
+ o=o||{};const R=[64,102,140,178],OFF=[0,16,30,8];
+ let s=`<svg viewBox="0 0 400 400" role="img" aria-label="${esc(o.label||'Rajah struktur atom')}: ${d.p} proton, ${d.n} neutron, susunan elektron ${cfgStr(d.e)}">`;
+ R.forEach((r,i)=>{const u=d.e[i]>0;
+  s+=`<circle cx="200" cy="200" r="${r}" fill="none" stroke="${u?'#1b4fb8':'#c4cfe5'}" stroke-width="${u?2.5:1.5}"${u?'':' stroke-dasharray="5 6"'}/>`;
+ });
+ if(o.interactive){
+  R.forEach((r,i)=>{
+   const a=Math.PI/4,x=200+Math.cos(a)*r,y=200+Math.sin(a)*r;
+   s+=`<circle class="hit" data-shell="${i}" cx="200" cy="200" r="${r}" fill="none" stroke="transparent" stroke-width="32" pointer-events="stroke" style="cursor:pointer"/>`;
+   s+=`<text x="${x+6}" y="${y+16}" font-size="13" font-weight="700" fill="#4a5a7a" paint-order="stroke" stroke="#fff" stroke-width="4" pointer-events="none">petala ${i+1}</text>`;
+  });
+ }
+ s+=`<circle cx="200" cy="200" r="44" fill="#fff4e8" stroke="#c2570c" stroke-width="3"/>`;
+ if(S.sym){s+=`<text x="200" y="213" text-anchor="middle" font-size="36" font-weight="700" fill="#1b4fb8">${esc(d.sym||'?')}</text>`}
+ else{
+ s+=`<text x="200" y="198" text-anchor="middle" font-size="21" font-weight="700" fill="#9a3f08">${d.p}p</text>`;
+ s+=`<text x="200" y="224" text-anchor="middle" font-size="21" font-weight="700" fill="#3d4f7a">${d.n}n</text>`;}
+ d.e.forEach((c,i)=>{for(let k=0;k<c;k++){
+  const a=(-90+OFF[i]+360*k/c)*Math.PI/180,x=200+Math.cos(a)*R[i],y=200+Math.sin(a)*R[i];
+  s+=`<g class="elx" data-shell="${i}"${o.interactive?' style="cursor:pointer"':''}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="#1b4fb8" stroke="#fff" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" pointer-events="none">−</text></g>`;
+ }});
+ return s+'</svg>';
+}
+const ans=el=>({p:el.z,n:el.n,e:el.e,sym:el.s});
+
+/* ============ PEMILIH UNSUR ============ */
+function chips(){
+ $('chipsL').innerHTML=EL.map((o,i)=>`<button data-act="pick" data-i="${i}" class="${done.has(i)?'dn':''}" aria-pressed="${S.sel===i}">${o.nm}</button>`).join('');
+ $('chipsR').innerHTML=EL.map((o,i)=>`<button data-act="rpick" data-i="${i}" aria-pressed="${S.rsel===i}"><b>${o.s}</b><small>${o.z} · ${o.nm}</small></button>`).join('');
+}
+function progress(){const n=done.size;$('ptxt').textContent=n+' / 20 unsur siap';$('pfill').style.width=(n/20*100)+'%';$('pbar').setAttribute('aria-valuenow',n)}
+
+/* ============ MOD LUKIS ============ */
+function updLukis(){
+ const has=S.sel!==null,el=has?EL[S.sel]:null;
+ $('ctl').disabled=!S.started;
+ $('btnMula').disabled=!has;$('btnSemak').disabled=!S.started;$('btnReset').disabled=!S.started;$('btnTunjuk').disabled=!S.started;
+ $('pilihTxt').textContent=has?(S.started?'Sedang melukis: '+el.nm:'Unsur dipilih: '+el.nm+'. Tekan Mula.'):'Pilih unsur, kemudian tekan Mula.';
+ $('lukTitle').textContent=S.started?'Lukisan anda: '+el.nm:'Rajah struktur atom';
+ $('dgm').innerHTML=S.started?atomSVG({p:S.u.p,n:S.u.n,e:S.u.e,sym:S.u.s},{interactive:true,label:'Lukisan anda'}):'<div class="hint">Pilih unsur, kemudian tekan Mula.</div>';
+ $('oP').textContent=S.u.p;$('oN').textContent=S.u.n;
+ $('cfgLive').textContent=cfgStr(S.u.e);
+ $('stdLive').innerHTML=std(S.u.A===''?'?':S.u.A,S.u.Z===''?'?':S.u.Z,S.u.s===''?'?':S.u.s);
+ $('shellCtl').innerHTML=CAP.map((c,i)=>`<div class="lab"><span><b class="e">Petala ${i+1}</b> <small style="color:var(--mut)">(muat ${c})</small></span><div class="step"><button data-act="adj" data-k="e" data-i="${i}" data-d="-1" aria-label="Kurang elektron petala ${i+1}">−</button><output>${S.u.e[i]}</output><button data-act="adj" data-k="e" data-i="${i}" data-d="1" aria-label="Tambah elektron petala ${i+1}">+</button></div></div>`).join('');
+ $('fb').innerHTML=S.res?S.res.map(r=>`<li class="${r.ok?'ok':'no'}">${r.ok?'✔':'✖'} ${r.msg}</li>`).join(''):'';
+ const ac=$('ansCard');
+ if(S.shown&&has){ac.hidden=false;ac.innerHTML=`<h2>Jawapan betul: ${el.nm}</h2><div class="two"><div class="fig">${atomSVG(ans(el),{label:'Jawapan betul'})}</div><div>${rujukTable(el)}</div></div>`}
+ else{ac.hidden=true;ac.innerHTML=''}
+}
+function adj(k,d,i){
+ const u=S.u;
+ if(k==='e'){
+  const v=u.e[i]+d;
+  if(v<0)return;
+  if(v>CAP[i]){toast('Petala '+(i+1)+' hanya muat '+CAP[i]+' elektron.');return}
+  u.e[i]=v;
+ }else{u[k]=Math.max(0,Math.min(30,u[k]+d))}
+ S.res=null;updLukis();
+}
+function semak(){
+ const el=EL[S.sel],u=S.u,r=[];
+ const A=u.A===''?NaN:+u.A,Z=u.Z===''?NaN:+u.Z;
+ /* langkah 1 */
+ const bad=[];
+ if(A!==el.a)bad.push('nombor nukleon');
+ if(Z!==el.z)bad.push('nombor proton');
+ if(u.s!==el.s)bad.push('simbol');
+ let m1='Perwakilan piawai betul.';
+ if(bad.length){
+  m1='Semak semula: '+bad.join(', ')+'.';
+  if(u.s&&u.s!==el.s&&u.s.toLowerCase()===el.s.toLowerCase())m1+=' Huruf pertama simbol huruf besar. Huruf kedua huruf kecil.';
+  if(!isNaN(A)&&!isNaN(Z)&&A<Z)m1+=' Nombor nukleon mesti lebih besar atau sama dengan nombor proton.';
+ }
+ r.push({ok:!bad.length,msg:'<b>Langkah 1.</b> '+m1});
+ /* langkah 2 */
+ const okP=u.p===el.z,okN=u.n===el.n;
+ let m2='Proton dan neutron betul.';
+ if(!okP||!okN){
+  const w=[];if(!okP)w.push('bilangan proton sama dengan nombor proton');if(!okN)w.push('bilangan neutron = nombor nukleon − nombor proton');
+  m2='Semak semula. Ingat: '+w.join('; ')+'.';
+ }
+ r.push({ok:okP&&okN,msg:'<b>Langkah 2.</b> '+m2});
+ /* langkah 3 */
+ const tot=u.e.reduce((a,b)=>a+b,0),okE=u.e.every((x,i)=>x===el.e[i]);
+ let m3='Susunan elektron betul: '+el.cfg+'.';
+ if(!okE){
+  m3=tot!==el.z?'Jumlah elektron mesti sama dengan nombor proton. Atom adalah neutral.':'Bilangan elektron betul, tetapi petala salah. Isi petala dalam dahulu: petala 1 muat 2, petala 2 muat 8, petala 3 muat 8.';
+ }
+ r.push({ok:okE,msg:'<b>Langkah 3.</b> '+m3});
+ S.res=r;
+ if(r.every(x=>x.ok)){
+  if(!S.shown&&!done.has(S.sel)){done.add(S.sel);save();progress();chips();toast('Tahniah! '+el.nm+' siap.')}
+  else toast('Semua betul!');
+ }
+ updLukis();
+}
+function mula(){
+ if(S.sel===null){toast('Pilih unsur dahulu.');return}
+ S.started=true;S.u=blank();S.res=null;S.shown=false;
+ $('inA').value='';$('inZ').value='';$('inS').value='';
+ updLukis();
+}
+function reset(){S.u=blank();S.res=null;$('inA').value='';$('inZ').value='';$('inS').value='';updLukis()}
+function ulang(){
+ const rest=EL.map((_,i)=>i).filter(i=>i!==S.sel);
+ const pool=rest.filter(i=>!done.has(i));
+ const src=pool.length?pool:rest;
+ S.sel=src[Math.floor(Math.random()*src.length)];
+ chips();mula();
+}
+
+/* ============ MOD RUJUKAN dan PAPAN KENYATAAN ============ */
+function rujukTable(el){
+ return `<table><tbody>
+ <tr><th>Nama dan simbol</th><td>${el.nm} (${el.s})</td></tr>
+ <tr><th>Nombor proton</th><td>${el.z}</td></tr>
+ <tr><th>Nombor nukleon (${el.z} + ${el.n})</th><td>${el.a}</td></tr>
+ <tr><th>Bilangan proton</th><td>${el.z}</td></tr>
+ <tr><th>Bilangan neutron (${el.a} − ${el.z})</th><td>${el.n}</td></tr>
+ <tr><th>Bilangan elektron</th><td>${el.z}</td></tr>
+ <tr><th>Susunan elektron</th><td><b class="cfg" style="font-size:20px">${el.cfg}</b></td></tr>
+ <tr><th>Elektron valens</th><td>${el.val}</td></tr>
+ </tbody></table>`;
+}
+function rujuk(){
+ const el=EL[S.rsel];
+ $('rujukCard').innerHTML=`<h2>${el.nm}</h2><div class="two"><div class="fig">${atomSVG(ans(el),{label:'Rajah '+el.nm})}</div><div><div class="row" style="margin-top:0">${std(el.a,el.z,el.s)}<span style="color:var(--mut)">Perwakilan piawai</span></div>${rujukTable(el)}${el.s==='Cl'?'<div class="note">Klorin-35 ialah isotop yang paling banyak. Jisim atom relatif Cl ialah 35.5 kerana ada isotop Cl-37.</div>':''}<div class="note">Elektron valens = bilangan elektron pada petala terluar.</div></div></div>`;
+}
+function semua(){
+ $('grid20').innerHTML=EL.map(el=>`<div class="card"><div class="nm">${el.z}. ${el.nm}</div><div>${std(el.a,el.z,el.s,true)}</div><div class="fig" style="border:0;padding:0">${atomSVG(ans(el),{label:'Rajah '+el.nm})}</div><div>Susunan elektron: <b class="e">${el.cfg}</b></div></div>`).join('');
+}
+
+/* ============ PERISTIWA ============ */
+function setTab(t){
+ S.tab=t;
+ ['lukis','rujuk','semua'].forEach(x=>{$('sec-'+x).classList.toggle('on',x===t);$('tab-'+x).setAttribute('aria-selected',x===t)});
+}
+document.addEventListener('click',ev=>{
+ const sh=ev.target.closest('.hit,.elx');
+ if(sh&&S.started&&$('dgm').contains(sh)){
+  const i=+sh.dataset.shell;
+  if(sh.classList.contains('elx')){adj('e',-1,i)}else{adj('e',1,i)}
+  return;
+ }
+ const b=ev.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act;
+ if(a==='tab')setTab(b.dataset.t);
+ else if(a==='pick'){S.sel=+b.dataset.i;S.started=false;S.u=blank();S.res=null;S.shown=false;chips();updLukis()}
+ else if(a==='rpick'){S.rsel=+b.dataset.i;chips();rujuk()}
+ else if(a==='sym'){S.sym=!S.sym;b.setAttribute('aria-pressed',S.sym);$('symTxt').textContent=S.sym?'Nukleus kini tunjuk simbol unsur sahaja. Tekan semula untuk kembali.':'Tekan untuk tunjuk nukleus dengan simbol unsur sahaja.';updLukis();rujuk();semua()}
+ else if(a==='mula')mula();
+ else if(a==='ulang')ulang();
+ else if(a==='adj')adj(b.dataset.k,+b.dataset.d,+b.dataset.i);
+ else if(a==='semak')semak();
+ else if(a==='reset')reset();
+ else if(a==='tunjuk'){S.shown=true;updLukis();$('ansCard').scrollIntoView({behavior:'smooth',block:'nearest'})}
+ else if(a==='resetAll'){done.clear();save();progress();chips();toast('Kemajuan di-reset.')}
+ else if(a==='cetak'){try{window.print()}catch(e){toast('Cetak tidak tersedia dalam pratonton ini.')}}
+});
+$('inA').addEventListener('input',e=>{S.u.A=e.target.value;S.res=null;$('stdLive').innerHTML=std(S.u.A||'?',S.u.Z||'?',S.u.s||'?');$('fb').innerHTML=''});
+$('inZ').addEventListener('input',e=>{S.u.Z=e.target.value;S.res=null;$('stdLive').innerHTML=std(S.u.A||'?',S.u.Z||'?',S.u.s||'?');$('fb').innerHTML=''});
+$('inS').addEventListener('input',e=>{S.u.s=e.target.value.trim();S.res=null;$('stdLive').innerHTML=std(S.u.A||'?',S.u.Z||'?',S.u.s||'?');$('fb').innerHTML=''});
+chips();progress();updLukis();rujuk();semua();
+</script>
+<script src="../tema-sidebar.js"></script>
+</body>
+</html>

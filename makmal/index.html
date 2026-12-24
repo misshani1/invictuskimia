@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" class="mosti-hdr-terang">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KIMIA – Interactive Learning Hub</title>
 <meta name="claude:search" content="Dashboard pembelajaran kimia SPM dengan empat menu: Buku Teks Kimia, Makmal Maya, Video Pembelajaran dan Praktis SPM. Ada jam dan tarikh masa nyata. Latar ungu-putih lembut dengan header biru navy dan aksen turquoise.">
 <link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="tema-mosti.css">
 </head>
-<body>
+<body><div class="mosti-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <header><div class="wrap"><div class="top">
  <div>
   <h1>KIMIA</h1>
@@ -59,5 +60,6 @@ const h=location.hash.slice(1);show(VIEWS.includes(h)?h:'buku');
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h))show(h)});
 }
 </script>
+<script src="tema-sidebar.js"></script>
 </body>
 </html>

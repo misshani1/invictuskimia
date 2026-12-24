@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" class="mosti-hdr-terang">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makmal Maya – KIMIA Interactive Learning Hub</title>
 <meta name="claude:search" content="Halaman Makmal Maya dengan dua bahagian: Simulasi Kimia untuk animasi peringkat zarah, dan Eksperimen Maya untuk amali makmal maya. Dua kad besar dengan ilustrasi kimia.">
 <link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="tema-mosti.css">
 </head>
-<body>
+<body><div class="mosti-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <header><div class="wrap"><a class="crumb" href="index.html">← Dashboard</a><div class="top">
  <div>
   <h1>KIMIA</h1>
@@ -57,5 +58,6 @@
 $('#nSim').textContent=`Buka Simulasi Kimia (${SIMULASI.length}) →`;$('#nEks').textContent=`Buka Eksperimen Maya (${EKSPERIMEN.length}) →`;
 }
 </script>
+<script src="tema-sidebar.js"></script>
 </body>
 </html>

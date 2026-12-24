@@ -1,0 +1,34 @@
+/* Tema heksagon: latar krim berpola heksagon halus, garis hitam kemas, aksen pastel (lavender, biru, pudina, kuning).
+   Dimuat selepas gaya setiap halaman. Cuma warna dan latar. */
+:root:not(.mosti-gelap),:root[data-theme]:not(.mosti-gelap){color-scheme:light!important}
+:root{--hex-bg:#fbf8ef;--hex-ink:#17171c;--hex-lav:#e9e5ff;--hex-biru:#cfe0ff;--hex-pudina:#c8f0dc;--hex-kuning:#fde08a;
+ --mosti-blue:#2f5fd0;--mosti-pur:#5b3aa8;--mosti-ora:#c2570c;
+ --hex-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='171'%3E%3Cg fill='none' stroke='%2317171c' stroke-opacity='.13' stroke-width='1.5'%3E%3Cpath d='M48 114L0 86L0 29L48 0L96 29L96 86L48 114L48 171'/%3E%3Cpath d='M48 0L48 57L0 86L0 143L48 171L96 143L96 86L48 57'/%3E%3C/g%3E%3C/svg%3E")}
+html:not(.mosti-gelap){background:var(--hex-bg)}
+html:not(.mosti-gelap) body{background:var(--hex-tile) 0 0/96px 171px,var(--hex-bg)!important;background-attachment:fixed!important}
+body::before,body::after,.mosti-orbs{display:none!important}
+/* bar atas gelap, teks putih asal kekal jelas */
+header{background:var(--hex-ink)!important;color:#fff;border-bottom:2px solid var(--hex-ink)}
+/* kad jam kuning pastel, garis hitam */
+.clock{background:var(--hex-kuning)!important;border:2px solid var(--hex-ink)!important;border-radius:12px!important;padding:3px 12px!important;text-align:right;box-shadow:2px 2px 0 var(--hex-ink);margin-left:auto}
+.clock b{color:var(--hex-ink)!important;font-size:19px!important;line-height:1.2!important}
+.clock span{color:#3b3b45!important;font-size:12px!important;font-weight:600!important}
+footer{background:var(--hex-lav)!important;color:var(--hex-ink)!important;border-top:2px solid var(--hex-ink)!important}
+.mosti-gelap body::before,.mosti-gelap body::after,.mosti-gelap .mosti-orbs{display:none}
+html.mosti-hdr-terang header{background:transparent!important;color:inherit;border-bottom:0}
+
+/* Sidebar kaca (ditambah oleh tema-sidebar.js) */
+body.hx-ada{padding-left:96px!important}
+.hx-menu{display:none!important}
+.hx-side{position:fixed;left:8px;top:10px;bottom:10px;width:82px;z-index:50;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 5px;overflow-y:auto;scrollbar-width:none;
+ border-radius:30px;border:1.5px solid rgba(255,255,255,.85);
+ background:linear-gradient(180deg,rgba(252,205,226,.78) 0%,rgba(253,236,186,.72) 45%,rgba(200,240,228,.78) 100%);
+ -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+ box-shadow:0 10px 30px rgba(90,70,140,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+.hx-side::-webkit-scrollbar{display:none}
+.hx-logo{width:54px;height:54px;border-radius:50%;flex:none;margin:2px 0 8px;display:grid;place-items:center;background:linear-gradient(135deg,#e9e5ff,#fbd3e6);border:2px solid #fff;box-shadow:0 3px 10px rgba(90,70,140,.25)}
+.hx-side a{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;padding:6px 2px 5px;border-radius:18px;text-decoration:none;color:var(--hex-ink);font:700 12px/1.15 Inter,Lexend,system-ui,sans-serif;text-align:center;transition:background .15s,transform .15s}
+.hx-side a svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 2px rgba(60,40,100,.18))}
+.hx-side a:hover{background:rgba(255,255,255,.5);transform:translateY(-1px)}
+.hx-side a[aria-current=page]{background:rgba(255,255,255,.88);box-shadow:0 4px 12px rgba(90,70,140,.18)}
+@media (min-width:900px){body.hx-ada{padding-left:112px!important}.hx-side{width:92px}.hx-side a{font-size:13px}}

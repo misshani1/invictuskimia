@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ms" class="mosti-hdr-terang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equation Builder – KIMIA Interactive Learning Hub</title>
+<meta name="claude:search" content="Equation Builder (CHEM-FORMULA LAB mod 3): simulasi Kimia Tingkatan 4 KSSM untuk mengenal pasti reaktan dan produk, membina persamaan perkataan dan persamaan kimia dengan formula yang betul, mengesan kesilapan dan mengenal pasti jenis tindak balas.">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#f3f8fc;--card:#fff;--ink:#1d2f5c;--mut:#4a5a7a;--line:#cfe0ec;--tq:#0b6b63;--tqb:#19b5a5;--mint:#d6f3ee;--head:#1f3a82;--navy:#0b1f3a;--blue:#1b4fb8;--warn:#a8420f;--warns:#fdeee6;--ok:#137a3a;--oks:#e3f6ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px;width:100%}
+a{color:var(--tq)}
+.crumb{color:var(--tq);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 14px}
+button:hover:not(:disabled){border-color:var(--tq)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--tq);border-color:var(--tq);color:#fff}
+button[aria-selected=true],button.on{background:var(--tq);border-color:var(--tq);color:#fff}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+select,input[type=text]{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:44px;width:100%;max-width:340px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;color:var(--head);letter-spacing:.5px}
+h2{font-size:clamp(21px,3.4vw,27px);margin:0 0 4px;color:var(--head)}
+h3{font-size:19px;margin:14px 0 6px;color:var(--head)}
+.lead{margin:0 0 12px;color:var(--mut)}
+sub,sup{line-height:0}
+.hero{background:#fff;border:2px solid var(--line);border-left:8px solid var(--tqb);border-radius:16px;padding:14px 18px;margin:4px 0 12px}
+.hero .misi{font-weight:700;color:var(--tq);letter-spacing:1px;margin-top:2px}
+.hero .tag{color:var(--mut);margin:4px 0 0;font-style:italic}
+.labnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.labnav a,.labnav span{border:2px solid var(--line);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.labnav span{background:var(--tq);border-color:var(--tq);color:#fff}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.badge{border:2px dashed var(--line);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;color:var(--mut);background:#f7fafc}
+.badge.on{border:2px solid var(--tq);background:var(--mint);color:var(--tq)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,40px);opacity:0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;transition:.4s;z-index:90;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px}
+#tabs button{flex:0 0 auto;white-space:nowrap}
+main.wrap{flex:1;padding-bottom:30px}
+section.sec{display:none}section.sec.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:.35}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.9)}100%{transform:scale(1)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--mint);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.warnbox{background:var(--warns);color:var(--warn);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.okbox{background:var(--oks);color:var(--ok);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.hint{background:#fff;border:2px solid var(--tqb);border-radius:12px;padding:6px 12px;margin:8px 0 0}
+.big{font-size:clamp(24px,4.5vw,38px);font-weight:700;color:var(--head);margin:6px 0;overflow-wrap:anywhere}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{padding:6px 12px}
+.fm{font-weight:700;color:var(--head);white-space:nowrap}
+button.on .fm,button[aria-selected=true] .fm{color:#fff}
+small.m{color:var(--mut)}
+/* atom */
+.ab{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;font-weight:700;font-size:18px;color:var(--t,#fff);background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--c) 45%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 78%,#000));border:2px solid color-mix(in srgb,var(--c) 70%,#000);flex:0 0 auto;animation:pop .35s ease both;user-select:none;-webkit-user-select:none}
+.ab.s{width:30px;height:30px;font-size:13px}
+.ab.l{width:60px;height:60px;font-size:24px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.acard{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border:2px solid var(--line);border-radius:14px;background:#fff;min-height:112px;text-align:center;font-weight:400;touch-action:none;user-select:none;-webkit-user-select:none}
+.acard b{font-size:15px;color:var(--head)}
+.acard small{color:var(--mut);font-size:12px;line-height:1.2}
+.acard.off{opacity:.4}
+.ghost{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:80;opacity:.92;box-shadow:0 10px 24px #0b1f3a44;border-radius:50%}
+.area{min-height:200px;border:2px dashed #a8dcd5;border-radius:14px;background:#fbfeff;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:flex-start}
+.area.svgbox{display:block;padding:4px}
+.area svg,.mv svg{width:100%;height:auto;display:block;max-height:420px}
+.steps{display:flex;gap:6px;margin:4px 0 10px}
+.steps i{flex:1;height:8px;border-radius:99px;background:#e1ecf4}
+.steps i.on{background:var(--tqb)}
+.stlab{font-size:13px;color:var(--mut);margin:-4px 0 8px;font-weight:600}
+.stp{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:6px 8px;background:#fff}
+.stp b{min-width:26px;text-align:center;font-size:22px}
+.stp button{min-width:44px;padding:4px 10px;font-size:22px;line-height:1}
+.stp .nm{font-size:13px;line-height:1.2;color:var(--mut)}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.tbl{border-collapse:collapse;width:100%}.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+.fv svg{width:100%;height:auto;display:block;touch-action:none;background:#fbfeff;border:2px solid var(--line);border-radius:14px}
+.atm{cursor:grab}
+.atm text{pointer-events:none;font-weight:700}
+.atm.sel>circle.main{stroke:#0b6b63;stroke-width:4}
+.pulse{fill:none;stroke:#f2a900;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:pulse 1.1s ease-in-out infinite}
+.atm{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.bnd{transition:opacity .6s}
+.mv{background:#fbfeff;border:2px solid var(--line);border-radius:14px;padding:4px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.tok{font-size:34px;font-weight:700;color:var(--head);padding:2px 12px;min-height:56px;background:#fff}
+.tok sub{font-size:.6em;display:inline-block}
+.tok.on sub{animation:bump .8s ease}
+.tok.on{color:#fff}
+.bar{height:12px;border-radius:99px;background:#e1ecf4;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--tqb);transition:width .4s}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;font-size:19px}
+.opt.right{background:var(--oks);border-color:var(--ok);color:var(--ok)}.opt.wrong{background:var(--warns);border-color:var(--warn);color:var(--warn)}
+.opt svg{width:100%;max-width:300px;height:auto;display:block}
+.pcard{border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff;text-align:center}
+.pcard svg{width:100%;height:auto;max-height:150px}
+footer{text-align:center;padding:22px 0;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--rb:#1b4fb8;--rbs:#e9f0fc;--pp:#5b3aa8;--pps:#f1ecfb}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin:10px 0}
+.sym{font-size:clamp(28px,5vw,40px);font-weight:700;color:var(--head);line-height:1}
+.slot{--c:var(--rb);--cs:var(--rbs);min-width:104px;min-height:64px;padding:6px 12px;border:2px dashed var(--c);border-radius:14px;background:var(--cs);color:var(--c);font-size:20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;text-align:center}
+.slot.P{--c:var(--pp);--cs:var(--pps)}
+.slot.full{border-style:solid;background:#fff;font-size:clamp(24px,4.4vw,34px);cursor:grab}
+.slot.full.pop{animation:pop .35s ease both}
+.slot.act{box-shadow:0 0 0 4px #f2a90077}
+.slot.over,.zone.over{box-shadow:0 0 0 4px #19b5a577}
+.slot.ok{border-color:var(--ok);background:var(--oks);color:var(--ok)}
+.slot.bad{border-color:var(--warn);background:var(--warns);color:var(--warn)}
+.slot.empty small{font-weight:600;font-size:13px;color:inherit}
+.eq.win{animation:glow 1s ease 1}
+.eq.shake{animation:shake .45s ease 1}
+@keyframes glow{0%,100%{filter:none}50%{filter:drop-shadow(0 0 12px #19b5a5)}}
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.fc,.sc{border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--head);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;min-height:48px;padding:4px 12px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.fc{font-size:20px;min-width:58px}
+.sc{font-size:16px;text-align:center}
+.sc small{font-weight:400;font-size:12px;color:var(--mut)}
+.fc.sel,.sc.sel{border-color:#f2a900;box-shadow:0 0 0 3px #f2a90066}
+.fc.used,.sc.used{opacity:.35;cursor:default}
+.fc.ok,.sc.ok{border-color:var(--ok);background:var(--oks);color:var(--ok)}
+.fc.bad,.sc.bad{border-color:var(--warn);background:var(--warns);color:var(--warn)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:14px;background:#fbfeff;min-height:70px}
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0}
+@media(max-width:600px){.zones{grid-template-columns:minmax(0,1fr)}}
+.zone{--c:var(--rb);--cs:var(--rbs);min-height:128px;border:2px dashed var(--c);border-radius:14px;background:var(--cs);padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.zone.P{--c:var(--pp);--cs:var(--pps)}
+.zone.hot{box-shadow:0 0 0 3px #f2a90066}
+.zt{width:100%;font-weight:700;color:var(--c)}.zt small{font-weight:400}
+.lg{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0;font-size:14px;font-weight:600}
+.lg span{border-radius:99px;padding:2px 12px;border:2px solid var(--c)}
+.lg .R{--c:var(--rb);background:var(--rbs);color:var(--rb)}.lg .P{--c:var(--pp);background:var(--pps);color:var(--pp)}
+.wd{font-size:clamp(18px,3vw,24px);font-weight:700;color:var(--head);margin:6px 0}
+.wd small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.lab{display:inline-block;border-radius:99px;padding:3px 14px;font-weight:700;font-size:14px;margin:2px 6px 2px 0}
+.lab.g{background:var(--oks);color:var(--ok);border:2px solid var(--ok)}
+.lab.a{background:#fff4d6;color:#7a4f00;border:2px solid #d99a00}
+.lab.r{background:var(--warns);color:var(--warn);border:2px solid var(--warn)}
+.lab.b{background:var(--rbs);color:var(--rb);border:2px solid var(--rb)}
+.det{margin:8px 0 0;padding-left:20px}
+.qn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.stat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.stat div{border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:#fff}
+.stat b{display:block;font-size:26px;color:var(--head)}
+.mission{border:3px solid var(--tqb);background:#fff;border-radius:18px;padding:16px;text-align:center;margin:12px 0}
+.mission h2{font-size:clamp(26px,5vw,38px);color:var(--tq)}
+.rtb{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:10px 0}
+.rtb button{text-align:left}.rtb small{display:block;font-weight:400;color:var(--mut)}
+.rtb button.right{background:var(--oks);border-color:var(--ok);color:var(--ok)}.rtb button.wrong{background:var(--warns);border-color:var(--warn);color:var(--warn)}
+.cnt{font-size:14px;color:var(--mut);margin-top:6px}
+.cnt b{color:var(--head)}
+</style>
+<link rel="stylesheet" href="../tema-mosti.css">
+</head>
+<body><div class="mosti-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="wrap">
+ <div><a class="crumb" href="../simulasi.html">← Makmal Maya</a><a class="crumb" href="../index.html">Kembali ke Dashboard</a></div>
+ <div class="hero">
+  <nav class="labnav" aria-label="CHEM-FORMULA LAB"><a id="lnkFB" href="formula-builder.html">MOD 1 · Formula Builder</a><a id="lnkMB" href="molecule-builder.html">MOD 2 · Molecule Builder</a><span aria-current="page">MOD 3 · Equation Builder</span><span class="soon" style="background:#fff;color:var(--mut);border-style:dashed" title="Belum tersedia">MOD 4 · Equation Balancer (akan datang)</span></nav>
+  <h1>EQUATION BUILDER</h1>
+  <div class="misi">CHEM-FORMULA LAB · MOD 3</div>
+  <p class="tag">“From Reactants to Products!”</p>
+  <p style="margin:6px 0 0">Kenal pasti reaktan dan produk. Bina persamaan perkataan dan persamaan kimia.</p>
+  <small style="color:var(--mut)">Kimia Tingkatan 4 · Bab 3 · 3.4 Persamaan Kimia</small>
+  <div class="badges" id="score"></div>
+  <div class="bar" style="margin-top:8px" aria-hidden="true"><i id="gbar" style="width:0"></i></div>
+  <div class="row"><button id="resetAll">Reset sesi</button></div>
+ </div>
+</header>
+<main class="wrap">
+ <nav id="tabs" role="tablist" aria-label="Aktiviti"></nav>
+ <section class="sec" id="s0"></section>
+ <section class="sec" id="s1"></section>
+ <section class="sec" id="s2"></section>
+ <section class="sec" id="s3"></section>
+ <section class="sec" id="s4"></section>
+ <section class="sec" id="s5"></section>
+</main>
+<footer>MISS HANI 🌸 MRSM GERIK</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const F=s=>String(s).replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>');
+const I=(l,c)=>{const a=Math.abs(c);return F(l)+'<sup>'+(a>1?a:'')+(c>0?'+':'−')+'</sup>'};
+/* ===== DATA (disahkan) : id = formula ===== */
+const SUB={
+ 'Mg':['Magnesium','magnesium'],'O2':['Oxygen','oksigen'],'MgO':['Magnesium oxide','magnesium oksida'],
+ 'H2':['Hydrogen','hidrogen'],'H2O':['Water','air'],'Zn':['Zinc','zink'],'HCl':['Hydrochloric acid','asid hidroklorik'],
+ 'ZnCl2':['Zinc chloride','zink klorida'],'NaOH':['Sodium hydroxide','natrium hidroksida'],'NaCl':['Sodium chloride','natrium klorida'],
+ 'AgNO3':['Silver nitrate','argentum nitrat'],'AgCl':['Silver chloride','argentum klorida'],'NaNO3':['Sodium nitrate','natrium nitrat'],
+ 'CaCO3':['Calcium carbonate','kalsium karbonat'],'CaO':['Calcium oxide','kalsium oksida'],'CO2':['Carbon dioxide','karbon dioksida'],
+ 'Fe':['Iron','ferum'],'CuSO4':['Copper(II) sulfate','kuprum(II) sulfat'],'FeSO4':['Iron(II) sulfate','ferum(II) sulfat'],'Cu':['Copper','kuprum'],
+ 'N2':['Nitrogen','nitrogen'],'NH3':['Ammonia','ammonia'],'MgCl2':['Magnesium chloride','magnesium klorida'],'CaCl2':['Calcium chloride','kalsium klorida'],
+ 'ZnSO4':['Zinc sulfate','zink sulfat'],'H2O2':['Hydrogen peroxide','hidrogen peroksida'],'Ca(OH)2':['Calcium hydroxide','kalsium hidroksida']
+};
+const IONS={'MgO':[['Mg',2,1],['O',-2,1]],'CaO':[['Ca',2,1],['O',-2,1]],'ZnCl2':[['Zn',2,1],['Cl',-1,2]],'NaOH':[['Na',1,1],['OH',-1,1]],
+ 'NaCl':[['Na',1,1],['Cl',-1,1]],'AgNO3':[['Ag',1,1],['NO3',-1,1]],'AgCl':[['Ag',1,1],['Cl',-1,1]],'NaNO3':[['Na',1,1],['NO3',-1,1]],
+ 'CaCO3':[['Ca',2,1],['CO3',-2,1]],'FeSO4':[['Fe',2,1],['SO4',-2,1]],'CuSO4':[['Cu',2,1],['SO4',-2,1]],'ZnSO4':[['Zn',2,1],['SO4',-2,1]],
+ 'MgCl2':[['Mg',2,1],['Cl',-1,2]],'CaCl2':[['Ca',2,1],['Cl',-1,2]],'Ca(OH)2':[['Ca',2,1],['OH',-1,2]]};
+const BANK=['Mg','O2','MgO','H2','H2O','Zn','HCl','ZnCl2','NaOH','NaCl','AgNO3','AgCl','NaNO3','CaCO3','CaO','CO2','Fe','CuSO4','FeSO4','N2','NH3','MgCl2','CaCl2','Cu','MgO2','H2O2','ZnCl','MgCl','CaCl','O','H','N','Ca(OH)2'];
+const en=id=>SUB[id]?SUB[id][0]:id, ms=id=>SUB[id]?SUB[id][1]:id;
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function parse(f){let i=0;const num=()=>{const m=/^\d+/.exec(f.slice(i));if(m){i+=m[0].length;return +m[0]}return 1};
+ const grp=()=>{const c={};while(i<f.length){const ch=f[i];if(ch==='('){i++;const g=grp(),n=num();for(const k in g)c[k]=(c[k]||0)+g[k]*n}else if(ch===')'){i++;return c}else{const m=/^[A-Z][a-z]?/.exec(f.slice(i));if(!m)throw new Error('formula '+f);i+=m[0].length;const n=num();c[m[0]]=(c[m[0]]||0)+n}}return c};
+ return grp()}
+const A1=[
+ {s:'Magnesium bertindak balas dengan oksigen menghasilkan magnesium oksida.',o:['Mg','O2','MgO','H2'],r:['Mg','O2'],p:['MgO'],e:'Magnesium dan oksigen bertindak balas, jadi keduanya reaktan. Magnesium oksida terbentuk, jadi ia produk. Hidrogen tidak terlibat.'},
+ {s:'Zink bertindak balas dengan asid hidroklorik menghasilkan zink klorida dan gas hidrogen.',o:['Zn','HCl','ZnCl2','H2','O2'],r:['Zn','HCl'],p:['ZnCl2','H2'],e:'Zink dan asid hidroklorik ialah reaktan. Zink klorida dan gas hidrogen ialah produk. Satu tindak balas boleh ada dua produk.'},
+ {s:'Kalsium karbonat dipanaskan. Ia terurai menjadi kalsium oksida dan karbon dioksida.',o:['CaCO3','CaO','CO2','H2O'],r:['CaCO3'],p:['CaO','CO2'],e:'Hanya satu reaktan: kalsium karbonat. Haba ialah syarat, bukan bahan. Air tidak terlibat.'},
+ {s:'Asid hidroklorik bertindak balas dengan natrium hidroksida menghasilkan natrium klorida dan air.',o:['HCl','NaOH','NaCl','H2O','CO2'],r:['HCl','NaOH'],p:['NaCl','H2O'],e:'Asid dan alkali ialah reaktan. Garam (natrium klorida) dan air ialah produk.'},
+ {s:'Larutan argentum nitrat dicampur dengan larutan natrium klorida. Mendakan putih argentum klorida dan larutan natrium nitrat terbentuk.',o:['AgNO3','NaCl','AgCl','NaNO3','CuSO4'],r:['AgNO3','NaCl'],p:['AgCl','NaNO3'],e:'Dua larutan yang dicampur ialah reaktan. Mendakan putih dan larutan baharu ialah produk.'},
+ {s:'Kalsium karbonat bertindak balas dengan asid hidroklorik menghasilkan kalsium klorida, karbon dioksida dan air.',o:['CaCO3','HCl','CaCl2','CO2','H2O','NaCl'],r:['CaCO3','HCl'],p:['CaCl2','CO2','H2O'],e:'Dua reaktan dan tiga produk. Natrium klorida tidak terlibat.'}
+];
+const A2=[
+ {r:['H2','O2'],p:['H2O'],x:'H2O2',h2:'Dua gas bergabung membentuk satu sebatian. Satu bahan baharu terbentuk.'},
+ {r:['Mg','O2'],p:['MgO'],x:'CO2',h2:'Logam terbakar dalam oksigen. Hasilnya ialah oksida logam itu.'},
+ {r:['Zn','HCl'],p:['ZnCl2','H2'],x:'H2O',h2:'Logam bertindak balas dengan asid. Hasilnya ialah garam dan gas hidrogen.'},
+ {r:['HCl','NaOH'],p:['NaCl','H2O'],x:'H2',h2:'Asid bertindak balas dengan alkali. Hasilnya ialah garam dan air.'},
+ {r:['CaCO3'],p:['CaO','CO2'],x:'CaCl2',h2:'Satu bahan dipanaskan lalu terurai. Ada satu reaktan dan dua produk.'},
+ {r:['Fe','CuSO4'],p:['FeSO4','Cu'],x:'Zn',h2:'Logam yang lebih reaktif menyesarkan logam yang kurang reaktif daripada larutan garamnya. Ferum lebih reaktif daripada kuprum.'},
+ {r:['AgNO3','NaCl'],p:['AgCl','NaNO3'],x:'Cu',h2:'Dua larutan garam bertukar ion. Salah satu hasil ialah mendakan putih.'},
+ {r:['CaCO3','HCl'],p:['CaCl2','CO2','H2O'],x:'H2',h2:'Asid bertindak balas dengan karbonat. Hasilnya ialah garam, gas karbon dioksida dan air.'}
+];
+const A3=[
+ {r:['Mg','O2'],p:['MgO'],h2:`Oksigen ialah gas diatom. Magnesium membentuk ${I('Mg',2)}. Oksida ialah ${I('O',-2)}. Jumlah cas mesti sifar.`,e:`${F('MgO')}: ${I('Mg',2)} dan ${I('O',-2)} berpadu dalam nisbah 1 : 1. Oksigen ialah gas diatom ${F('O2')}.`},
+ {r:['H2','O2'],p:['H2O'],h2:'Hidrogen dan oksigen ialah gas diatom. Satu molekul air ada hidrogen dan oksigen.',e:`Hidrogen ${F('H2')} dan oksigen ${F('O2')} ialah gas diatom. Air ialah ${F('H2O')}, bukan ${F('H2O2')}.`},
+ {r:['N2','H2'],p:['NH3'],h2:'Nitrogen dan hidrogen ialah gas diatom. Ammonia ialah sebatian nitrogen dan hidrogen.',e:`${F('N2')} dan ${F('H2')} ialah gas diatom. Ammonia ialah ${F('NH3')}.`},
+ {r:['Zn','HCl'],p:['ZnCl2','H2'],h2:`Zink membentuk ${I('Zn',2)}. Klorida ialah ${I('Cl',-1)}. Hidrogen ialah gas diatom.`,e:`${F('ZnCl2')}: satu ${I('Zn',2)} perlukan dua ${I('Cl',-1)}. Hidrogen ialah gas ${F('H2')}.`},
+ {r:['HCl','NaOH'],p:['NaCl','H2O'],h2:`Asid hidroklorik ialah HCl. Natrium hidroksida mengandungi ${I('Na',1)} dan ${I('OH',-1)}. Garam: ${I('Na',1)} dan ${I('Cl',-1)}.`,e:`Garam ${F('NaCl')} (${I('Na',1)} dan ${I('Cl',-1)}, nisbah 1 : 1) dan air ${F('H2O')}.`},
+ {r:['CaCO3'],p:['CaO','CO2'],h2:`Ion karbonat ialah ${I('CO3',-2)}. Ion kalsium ialah ${I('Ca',2)}. Oksida ialah ${I('O',-2)}.`,e:`${F('CaCO3')} terurai kepada ${F('CaO')} dan ${F('CO2')}.`},
+ {r:['Fe','CuSO4'],p:['FeSO4','Cu'],h2:`Ion sulfat ialah ${I('SO4',-2)}. Ferum(II) ialah ${I('Fe',2)}. Kuprum(II) ialah ${I('Cu',2)}.`,e:`${F('CuSO4')} dan ${F('FeSO4')} mengandungi ${I('SO4',-2)}. Ferum menyesarkan kuprum.`},
+ {r:['AgNO3','NaCl'],p:['AgCl','NaNO3'],h2:`Ion argentum ialah ${I('Ag',1)}. Ion nitrat ialah ${I('NO3',-1)}. Ion klorida ialah ${I('Cl',-1)}.`,e:`${F('AgCl')} ialah mendakan putih. ${F('NaNO3')} kekal sebagai larutan.`},
+ {r:['CaCO3','HCl'],p:['CaCl2','CO2','H2O'],h2:`Kalsium klorida: ${I('Ca',2)} dan ${I('Cl',-1)}. Karbon dioksida ada satu atom C dan dua atom O.`,e:`${F('CaCl2')}: satu ${I('Ca',2)} perlukan dua ${I('Cl',-1)}. Gas ${F('CO2')} dan air ${F('H2O')} juga terbentuk.`},
+ {r:['Mg','HCl'],p:['MgCl2','H2'],h2:`Magnesium membentuk ${I('Mg',2)}. Klorida ialah ${I('Cl',-1)}. Hidrogen ialah gas diatom.`,e:`${F('MgCl2')}: satu ${I('Mg',2)} perlukan dua ${I('Cl',-1)}. Hidrogen ialah gas ${F('H2')}.`}
+];
+const CATS=[['Combination','Penggabungan'],['Decomposition','Penguraian'],['Displacement','Penyesaran'],['Neutralisation','Peneutralan'],['Precipitation','Pemendakan']];
+const RT=[
+ {r:['Mg','O2'],p:['MgO'],t:0,w:'Dua bahan bergabung menjadi satu produk.'},
+ {r:['CaCO3'],p:['CaO','CO2'],t:1,w:'Satu bahan terurai menjadi dua produk apabila dipanaskan.'},
+ {r:['Zn','CuSO4'],p:['ZnSO4','Cu'],t:2,w:'Zink lebih reaktif daripada kuprum, jadi zink menyesarkan kuprum daripada larutan garamnya.'},
+ {r:['HCl','NaOH'],p:['NaCl','H2O'],t:3,w:'Asid bertindak balas dengan alkali menghasilkan garam dan air.'},
+ {r:['AgNO3','NaCl'],p:['AgCl','NaNO3'],t:4,w:'Dua larutan bertindak balas dan membentuk mendakan putih argentum klorida.'},
+ {r:['H2','O2'],p:['H2O'],t:0,w:'Dua gas bergabung menjadi satu produk, iaitu air.'},
+ {r:['Fe','CuSO4'],p:['FeSO4','Cu'],t:2,w:'Ferum lebih reaktif daripada kuprum, jadi ferum menyesarkan kuprum.'},
+ {r:['Zn','HCl'],p:['ZnCl2','H2'],t:2,w:'Zink lebih reaktif daripada hidrogen, jadi zink menyesarkan hidrogen daripada asid.'},
+ {r:['N2','H2'],p:['NH3'],t:0,w:'Dua unsur bergabung menjadi satu sebatian.'},
+ {r:['Mg','HCl'],p:['MgCl2','H2'],t:2,w:'Magnesium lebih reaktif daripada hidrogen, jadi magnesium menyesarkan hidrogen daripada asid.'}
+];
+/* ===== STATE ===== */
+const pts=h=>[10,8,6,4][h];
+const mkq=q=>({slots:Array(q.r.length+q.p.length).fill(null),hints:0,tries:0,done:false,ok:false,score:0,fb:'',res:null});
+function fresh(){return{a1:A1.map(()=>({R:[],P:[],tries:0,done:false,ok:false,score:0,fb:'',chk:false})),a2:A2.map(mkq),a3:A3.map(mkq),
+ rt:RT.map(()=>({pick:null,done:false,ok:false,score:0})),cur:{a1:0,a2:0,a3:0,rt:0},tags:{}}}
+let S;try{S=JSON.parse(sessionStorage.getItem('eb1'));if(!S||S.a1.length!==A1.length||S.a2.length!==A2.length||S.a3.length!==A3.length||S.rt.length!==RT.length)S=fresh()}catch(e){S=fresh()}
+const save=()=>{try{sessionStorage.setItem('eb1',JSON.stringify(S))}catch(e){}};
+const UI={act:null,sel:null,pop:null,shake:false,win:false};
+const ACT={a1:{n:'Reaction Identifier',L:A1,i:1},a2:{n:'Word Equation Builder',L:A2,i:2},a3:{n:'Chemical Equation Builder',L:A3,i:3},rt:{n:'Reaction Type Challenge',L:RT,i:4}};
+const total=k=>S[k].filter(q=>q.done).length;
+const allDone=()=>Object.keys(ACT).every(k=>total(k)===ACT[k].L.length);
+const tag=t=>{S.tags[t]=(S.tags[t]||0)+1};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+const same=(a,b)=>a.length===b.length&&[...a].sort().join('|')===[...b].sort().join('|');
+const SH=(arr,seed)=>{const a=[...arr];let s=(seed*2654435761)>>>0||1;const rnd=()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ===== PERSAMAAN ===== */
+const fEq=(r,p)=>r.map(F).join(' + ')+' → '+p.map(F).join(' + ');
+const wEq=(r,p,lang)=>{const f=lang==='en'?en:x=>cap(ms(x));return r.map(f).join(' + ')+' → '+p.map(f).join(' + ')};
+const wBlock=(r,p,lang)=>lang==='en'?`<div class="wd">${wEq(r,p,'en')}<small>${wEq(r,p,'ms')}</small></div>`:`<div class="wd">${wEq(r,p,'ms')}<small>${wEq(r,p,'en')}</small></div>`;
+function counts(ids){const c={};ids.forEach(id=>{const g=parse(id);for(const k in g)c[k]=(c[k]||0)+g[k]});return c}
+const cStr=c=>Object.keys(c).sort().map(k=>`${k} ${c[k]}`).join(', ');
+const balanced=(r,p)=>{const a=counts(r),b=counts(p),k=new Set([...Object.keys(a),...Object.keys(b)]);return[...k].every(x=>a[x]===b[x])};
+/* ===== ASAS UI ===== */
+const pbar=(k)=>{const n=ACT[k].L.length,c=S.cur[k];return`<div class="steps" aria-hidden="true">${ACT[k].L.map((_,i)=>`<i class="${S[k][i].done?'on':''}" style="${i===c?'outline:2px solid var(--head);outline-offset:1px':''}"></i>`).join('')}</div><div class="stlab">Soalan ${c+1} daripada ${n} · ${total(k)} dijawab</div>`};
+function nav(k,canNext){const c=S.cur[k],n=ACT[k].L.length,last=c===n-1,nx=ACT[k].i+1;
+ return`<div class="row"><button data-act="back" data-k="${k}" ${c===0?'disabled':''}>← BACK</button>`+
+ (last?`<button class="pri" data-act="goTab" data-i="${nx}" ${total(k)===n?'':'disabled'}>${k==='rt'?'LIHAT KEPUTUSAN →':'AKTIVITI SETERUSNYA →'}</button>`:`<button class="pri" data-act="next" data-k="${k}" ${canNext?'':'disabled'}>NEXT QUESTION →</button>`)+`</div>`}
+const lgd='<div class="lg"><span class="R">Reactants · bahan tindak balas</span><span class="P">Products · hasil tindak balas</span></div>';
+function hintsHtml(q,st,k){if(!st.hints)return'';const lv=[`Kiri anak panah (→) ada ${q.r.length} bahan. Kanan ada ${q.p.length} bahan. ${k==='a2'?'Susun kad mengikut kedudukan.':'Tulis formula setiap bahan.'}`,q.h2,
+ `Bahan pertama di kiri ialah ${k==='a2'?en(q.r[0]):F(q.r[0])}. Bahan pertama di kanan ialah ${k==='a2'?en(q.p[0]):F(q.p[0])}.`];
+ return lv.slice(0,st.hints).map((t,i)=>`<div class="hint"><b>HINT ${i+1}:</b> ${t}</div>`).join('')}
+/* ===== MULA ===== */
+function rIntro(){$('#s0').innerHTML=`<div class="card"><h2>Mula di sini</h2>
+ <p class="lead">Satu tindak balas kimia seperti resipi kek. Telur dan tepung ialah bahan. Kek ialah hasil.</p>
+ <div class="eq"><span class="slot R full">Reactants<br><small>bahan (telur + tepung)</small></span><span class="sym">→</span><span class="slot P full">Products<br><small>hasil (kek)</small></span></div>${lgd}
+ <h3>Dua simbol penting</h3><div class="row"><button data-act="sym" data-v="plus"><b>+</b> Apakah maksud +?</button><button data-act="sym" data-v="arrow"><b>→</b> Apakah maksud →?</button></div>
+ <div id="symfb" class="note">Tekan satu simbol.</div>
+ <h3>Empat aktiviti</h3><ol><li>Reaction Identifier: asingkan reactants dan products.</li><li>Word Equation Builder: susun persamaan perkataan.</li><li>Chemical Equation Builder: pilih formula yang betul.</li><li>Reaction Type Challenge: kenal pasti jenis tindak balas.</li></ol>
+ <div class="note">Cara main: seret kad ke ruang yang betul, atau tekan kad kemudian tekan ruang. Tekan kad dalam ruang untuk mengeluarkannya.</div>
+ <div class="row"><button class="pri" data-act="goTab" data-i="1">MULA</button></div></div>`}
+/* ===== AKTIVITI 1 ===== */
+function rA1(){const k='a1',qi=S.cur.a1,q=A1[qi],st=S.a1[qi],placed=[...st.R,...st.P],bank=SH(q.o,qi+3).filter(x=>!placed.includes(x));
+ const chip=(id,from)=>{const c=st.chk?((from==='R'?q.r:q.p).includes(id)?'ok':'bad'):'';return`<button class="sc ${c} ${UI.sel===id?'sel':''}" ${st.done?'disabled':`data-drag="chip" data-a="a1" data-val="${id}" data-from="${from}"`}><span>${cap(ms(id))}</span><small>${en(id)}</small></button>`};
+ $('#s1').innerHTML=`<div class="card">${pbar(k)}<div class="qn"><h2>Aktiviti 1 · Reaction Identifier</h2></div>
+ <p class="lead">Baca situasi. Asingkan bahan kepada reactants dan products. Satu bahan mungkin tidak terlibat.</p>
+ <div class="note"><b>Situasi ${qi+1}:</b> ${q.s}</div>${lgd}
+ <div class="zones"><div class="zone R ${UI.sel?'hot':''}" data-drop="zone" data-z="R" data-act="zone" tabindex="-1"><div class="zt">REACTANTS <small>bahan tindak balas</small></div>${st.R.map(x=>chip(x,'R')).join('')}</div>
+ <div class="zone P ${UI.sel?'hot':''}" data-drop="zone" data-z="P" data-act="zone"><div class="zt">PRODUCTS <small>hasil tindak balas</small></div>${st.P.map(x=>chip(x,'P')).join('')}</div></div>
+ <div class="stlab">Bank bahan (bahan yang tidak terlibat kekal di sini)</div>
+ <div class="bank" data-drop="bank" data-a="a1">${bank.map(x=>chip(x,'bank')).join('')||'<small class="m">Semua bahan telah diletakkan.</small>'}</div>
+ ${st.fb}
+ <div class="row"><button class="pri" data-act="chk1" ${st.done?'disabled':''}>CHECK ANSWER</button><button data-act="try1" ${st.done||!st.tries?'disabled':''}>TRY AGAIN</button></div>${nav(k,st.done)}</div>`}
+function chk1(){const q=A1[S.cur.a1],st=S.a1[S.cur.a1];if(st.done)return;
+ if(!st.R.length&&!st.P.length){toast('Letakkan bahan dahulu');return}
+ const ok=same(st.R,q.r)&&same(st.P,q.p);st.tries++;st.chk=true;
+ if(ok){st.done=st.ok=true;st.score=10;tag('_');S.tags._=0;st.fb=`<div class="okbox"><b>BETUL! +10 markah.</b><br>${q.e}</div>${wBlock(q.r,q.p,'ms')}`;UI.win=true}
+ else{const m=[];
+  st.R.forEach(x=>{if(q.p.includes(x))m.push(`${cap(ms(x))} ialah <b>produk</b>, bukan reaktan.`);else if(!q.r.includes(x))m.push(`${cap(ms(x))} tidak terlibat dalam tindak balas ini.`)});
+  st.P.forEach(x=>{if(q.r.includes(x))m.push(`${cap(ms(x))} ialah <b>reaktan</b>, bukan produk.`);else if(!q.p.includes(x))m.push(`${cap(ms(x))} tidak terlibat dalam tindak balas ini.`)});
+  const miss=[...q.r,...q.p].filter(x=>!st.R.includes(x)&&!st.P.includes(x));if(miss.length)m.push('Masih ada bahan yang belum diletakkan.');
+  tag('role');UI.shake=true;
+  if(st.tries>=2){st.done=true;st.score=0;st.fb=`<div class="warnbox"><b>Belum tepat. 0 markah.</b><ul class="det">${m.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="note"><b>Jawapan:</b> reactants = ${q.r.map(x=>ms(x)).join(' + ')}; products = ${q.p.map(x=>ms(x)).join(' + ')}.<br>${q.e}</div>`}
+  else st.fb=`<div class="warnbox"><b>Belum tepat. Cuba lagi.</b><ul class="det">${m.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+ save();rA1();hdr()}
+/* ===== AKTIVITI 2 & 3 (kongsi) ===== */
+function slotsHtml(k,q,st,isW){const nr=q.r.length,n=nr+q.p.length;let h='<div class="eq '+(UI.win?'win':'')+(UI.shake?' shake':'')+'">';
+ for(let i=0;i<n;i++){if(i===nr)h+='<span class="sym" title="menghasilkan">→</span>';else if(i>0)h+='<span class="sym" title="dan">+</span>';
+  const v=st.slots[i],side=i<nr?'R':'P',lab=side==='R'?(nr>1?`Reactant ${i+1}`:'Reactant'):(q.p.length>1?`Product ${i-nr+1}`:'Product'),rs=st.res?st.res[i]:'';
+  if(v)h+=`<button class="slot ${side} full ${rs} ${UI.pop===i?'pop':''}" ${st.done?'disabled':`data-drag="slot" data-drop="slot" data-a="${k}" data-idx="${i}" data-val="${v}"`}>${isW?`<span class="sc2">${en(v)}</span>`:`<span>${F(v)}</span>`}</button>`;
+  else h+=`<button class="slot ${side} empty ${UI.act===i?'act':''}" ${st.done?'disabled':`data-drop="slot" data-a="${k}" data-idx="${i}" data-act="slotsel"`}><small>[ ${lab} ]</small></button>`}
+ return h+'</div>'}
+function bankHtml(k,q,st,isW){let ids;
+ if(isW)ids=SH([...q.r,...q.p,q.x],S.cur.a2*7+5);else ids=SH(BANK,7);
+ return`<div class="bank" data-drop="bank" data-a="${k}">${ids.map(id=>{const used=isW&&st.slots.includes(id);
+  return`<button class="${isW?'sc':'fc'} ${used?'used':''} ${UI.sel===id?'sel':''}" ${st.done||used?'disabled':`data-drag="card" data-a="${k}" data-val="${id}"`}>${isW?`<span>${en(id)}</span><small>${ms(id)}</small>`:`<span>${F(id)}</span>`}</button>`}).join('')}</div>`}
+function rWord(k){const isW=k==='a2',L=ACT[k].L,qi=S.cur[k],q=L[qi],st=S[k][qi];
+ const sec=$('#s'+ACT[k].i);
+ const head=isW?`<h2>Aktiviti 2 · Word Equation Builder</h2><p class="lead">Susun kad bahan untuk membina persamaan perkataan. Letakkan reactants di kiri dan products di kanan.</p>${wBlock(q.r,q.p,'ms').replace(/<div class="wd">.*?<small>/,'<div class="wd"><small style="font-size:16px;color:var(--ink)">Situasi:</small><small>').replace(/<\/small><\/div>$/,'</small></div>')}`:'';
+ let top;
+ if(isW){top=`<h2>Aktiviti 2 · Word Equation Builder</h2><p class="lead">Susun kad bahan untuk membina persamaan perkataan. Reactants di kiri, products di kanan. Satu kad ialah pengganggu.</p>`}
+ else{top=`<h2>Aktiviti 3 · Chemical Equation Builder</h2><p class="lead">Tukar persamaan perkataan kepada persamaan kimia. Pilih formula yang betul. Anda tidak perlu mengimbangkan pekali.</p>${wBlock(q.r,q.p,'en')}<span class="lab b">${q.r.length} reaktan · ${q.p.length} produk</span>`}
+ const canNext=st.done;
+ sec.innerHTML=`<div class="card">${pbar(k)}${top}${lgd}${slotsHtml(k,q,st,isW)}<div class="stlab">${isW?'Bank kad bahan':'Bank formula'}</div>${bankHtml(k,q,st,isW)}${hintsHtml(q,st,k)}${st.fb}
+ <div class="row"><button class="pri" data-act="chkW" data-k="${k}" ${st.done?'disabled':''}>${isW?'CHECK ANSWER':'CHECK EQUATION'}</button>
+ <button data-act="hintW" data-k="${k}" ${st.done||st.hints>=3?'disabled':''}>SHOW HINT (${st.hints}/3)</button>
+ <button data-act="tryW" data-k="${k}" ${st.done||!st.tries?'disabled':''}>TRY AGAIN</button></div>${nav(k,canNext)}</div>`;UI.pop=null;UI.shake=false;UI.win=false}
+const rA2=()=>rWord('a2'),rA3=()=>rWord('a3');
+/* semakan */
+const MIS={'MgO2>MgO':['Semak semula formula magnesium oksida. Adakah formula sebatian ion ditulis berdasarkan cas ion?','ion'],
+ 'H2O2>H2O':['Semak formula air. Jangan kelirukan air dengan hidrogen peroksida.','compound'],
+ 'Zn>ZnCl2':['Semak semula hasil tindak balas. Apakah garam yang terbentuk apabila zink bertindak balas dengan asid hidroklorik?','role'],
+ 'Mg>MgCl2':['Semak semula hasil tindak balas. Apakah garam yang terbentuk apabila magnesium bertindak balas dengan asid hidroklorik?','role']};
+function mis3(u,e,side,q){
+ const key=u+'>'+e;if(MIS[key])return MIS[key];
+ if(side==='R'&&q.p.includes(u))return['Formula '+F(u)+' betul tetapi ia ialah produk. Reaktan di kiri anak panah.','role'];
+ if(side==='P'&&q.r.includes(u))return['Formula '+F(u)+' betul tetapi ia ialah reaktan. Produk di kanan anak panah.','role'];
+ if(['O','H','N'].includes(u)&&parse(e)[u])return[`Semak formula gas ${ms(e)}. Gas ini wujud sebagai molekul diatom, bukan atom tunggal.`,'diatomic'];
+ if(IONS[e]){let same=false;try{const a=parse(u),b=parse(e),ka=Object.keys(a).sort().join(),kb=Object.keys(b).sort().join();same=ka===kb&&u!==e}catch(x){}
+  if(same){const ii=IONS[e].map(x=>I(x[0],x[1])).join(' dan ');return[`Semak formula ${ms(e)}. Seimbangkan cas ${ii} supaya jumlah cas sifar.`,'ion']}}
+ if(SUB[u])return[`Formula ${F(u)} ialah ${ms(u)}. Semak semula bahan yang diminta: ${ms(e)}.`,'compound'];
+ return[`Formula ${F(u)} tidak mewakili bahan yang diminta. Semak semula ${ms(e)}.`,'compound']}
+function evalEq(q,slots){const nr=q.r.length,res=Array(slots.length).fill('bad'),eR=[...q.r],eP=[...q.p];
+ slots.slice(0,nr).forEach((u,i)=>{const k=eR.indexOf(u);if(k>=0){eR.splice(k,1);res[i]='ok'}});
+ slots.slice(nr).forEach((u,i)=>{const k=eP.indexOf(u);if(k>=0){eP.splice(k,1);res[nr+i]='ok'}});
+ const ok=res.every(x=>x==='ok'),msgs=[];
+ if(!ok){slots.forEach((u,i)=>{if(res[i]==='ok')return;const side=i<nr?'R':'P',pool=side==='R'?eR:eP,e=pool.shift();msgs.push([u,...mis3(u,e,side,q)])})}
+ return{ok,res,msgs}}
+function chkW(k){const isW=k==='a2',qi=S.cur[k],q=ACT[k].L[qi],st=S[k][qi];if(st.done)return;
+ if(st.slots.some(x=>!x)){toast('Isi semua ruang dahulu');return}
+ st.tries++;const r=evalEq(q,st.slots);st.res=r.res;
+ if(r.ok){st.done=st.ok=true;st.score=pts(st.hints);UI.win=true;
+  if(isW)st.fb=`<div class="okbox"><b>BETUL! +${st.score} markah.</b> Reactants di kiri, products di kanan.</div>${wBlock(q.r,q.p,'en')}`;
+  else{const b=balanced(q.r,q.p),c1=counts(q.r),c2=counts(q.p);
+   st.fb=`<div class="okbox"><b>BETUL! +${st.score} markah.</b></div><div class="note"><span class="lab g">FORMULA CORRECT</span>${b?'<span class="lab b">BALANCED</span>':'<span class="lab a">NOT YET BALANCED</span>'}<div class="wd" style="margin:6px 0 0">${fEq(q.r,q.p)}</div>
+   <div class="cnt">Atom kiri: <b>${cStr(c1)}</b> · Atom kanan: <b>${cStr(c2)}</b></div>
+   <p style="margin:6px 0 0">${b?'Bilangan atom di kiri dan kanan sudah sama.':'Bilangan atom di kiri dan kanan belum sama. Ini tidak salah. Anda akan belajar mengimbangkan dalam MOD 4.'}</p></div><div class="note">${q.e}</div>`}}
+ else{UI.shake=true;let m;
+  if(isW){m=[];st.slots.forEach((u,i)=>{if(r.res[i]==='ok')return;const nr=q.r.length,side=i<nr?'R':'P';
+   if(!q.r.includes(u)&&!q.p.includes(u)){m.push([u,`${en(u)} tidak terlibat dalam persamaan ini.`]);tag('compound')}
+   else if(side==='R'&&q.p.includes(u)){m.push([u,`${en(u)} ialah produk. Letakkan selepas anak panah.`]);tag('role')}
+   else if(side==='P'&&q.r.includes(u)){m.push([u,`${en(u)} ialah reaktan. Letakkan sebelum anak panah.`]);tag('role')}
+   else m.push([u,`${en(u)} belum berada di tempat yang betul.`])});
+   m=m.map(x=>`<li><b>${en(x[0])}</b>: ${x[1]}</li>`).join('')}
+  else{r.msgs.forEach(x=>tag(x[2]));m=r.msgs.map(x=>`<li><b>${F(x[0])}</b>: ${x[1]}</li>`).join('')}
+  if(st.tries>=2){st.done=true;st.score=0;st.fb=`<div class="warnbox"><b>Belum tepat. 0 markah.</b><ul class="det">${m}</ul></div><div class="note"><b>Jawapan:</b><div class="wd" style="margin:4px 0 0">${isW?wEq(q.r,q.p,'en'):fEq(q.r,q.p)}</div>${isW?'':q.e}</div>`}
+  else st.fb=`<div class="warnbox"><b>Mistake Detector: belum tepat. Cuba lagi.</b><ul class="det">${m}</ul></div>`}
+ save();rWord(k);hdr()}
+function place(k,idx,val){const st=S[k][S.cur[k]];if(st.done)return;if(k==='a2')st.slots=st.slots.map(x=>x===val?null:x);st.slots[idx]=val;st.res=null;st.fb='';UI.pop=idx;UI.act=null;UI.sel=null;save();rWord(k)}
+function unplace(k,idx){const st=S[k][S.cur[k]];if(st.done)return;st.slots[idx]=null;st.res=null;st.fb='';UI.act=null;save();rWord(k)}
+/* ===== JENIS TINDAK BALAS ===== */
+function rRT(){const k='rt',qi=S.cur.rt,q=RT[qi],st=S.rt[qi],c=CATS[q.t];
+ $('#s4').innerHTML=`<div class="card">${pbar(k)}<h2>Reaction Type Challenge</h2><p class="lead">Lihat persamaan yang telah dibina. Pilih jenis tindak balas yang betul.</p>
+ <div class="note"><div class="wd" style="margin:0">${fEq(q.r,q.p)}</div>${wBlock(q.r,q.p,'en').replace('class="wd"','class="wd" style="font-size:15px"')}</div>
+ <div class="rtb">${CATS.map((x,i)=>`<button data-act="rtPick" data-i="${i}" ${st.done?'disabled':''} class="${st.done?(i===q.t?'right':(i===st.pick?'wrong':'')):''}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>
+ ${st.done?(st.ok?`<div class="okbox"><b>BETUL! +10 markah.</b> ${c[0]} (${c[1].toLowerCase()}). ${q.w}</div>`:`<div class="warnbox"><b>Belum tepat. 0 markah.</b> Jawapan: ${c[0]} (${c[1].toLowerCase()}). ${q.w}</div>`):''}
+ ${nav(k,st.done)}</div>`}
+/* ===== KEPUTUSAN ===== */
+function rRes(){const keys=Object.keys(ACT);let sc=0,ok=0,ans=0,mx=0;keys.forEach(k=>S[k].forEach(q=>{if(q.done){ans++;sc+=q.score;if(q.score>0)ok++}}));
+ keys.forEach(k=>mx+=ACT[k].L.length*10);const pc=ans?Math.round(sc/(ans*10)*100):0;
+ const rows=keys.map(k=>{const L=S[k],d=L.filter(q=>q.done).length,s=L.reduce((a,q)=>a+(q.done?q.score:0),0),m=L.length*10;return`<tr><td>${ACT[k].n}</td><td>${d}/${L.length}</td><td>${s}/${m}</td><td>${d?Math.round(s/(d*10)*100):0}%</td></tr>`}).join('');
+ const sug=[];const T=S.tags;
+ keys.forEach(k=>{const L=S[k],d=L.filter(q=>q.done).length;if(d&&L.reduce((a,q)=>a+(q.done?q.score:0),0)/(d*10)<0.7)sug.push({a1:'Reaktan dan produk: bahan di kiri dan kanan anak panah.',a2:'Persamaan perkataan: nama bahan dan kedudukannya.',a3:'Menulis formula kimia bagi setiap bahan.',rt:'Jenis tindak balas: penggabungan, penguraian, penyesaran, peneutralan, pemendakan.'}[k])});
+ if(T.diatomic)sug.push('Gas diatom: H₂, O₂ dan N₂ ditulis dengan dua atom.');if(T.ion)sug.push('Formula sebatian ion berdasarkan cas ion.');if(T.compound)sug.push('Padankan nama bahan dengan formula yang betul.');if(T.role)sug.push('Bezakan reaktan dan produk.');
+ const fin=allDone();
+ $('#s5').innerHTML=`<div class="card"><h2>Keputusan</h2>${ans?'':'<p class="lead">Jawab soalan dalam aktiviti dahulu.</p>'}
+ <div class="stat"><div><b>${sc}</b>Jumlah markah (maks ${mx})</div><div><b>${ok}</b>Jawapan betul</div><div><b>${ans}/${mx/10}</b>Soalan dijawab</div><div><b>${pc}%</b>Peratus pencapaian</div></div>
+ <table class="tbl"><tr><th>Aktiviti</th><th>Dijawab</th><th>Markah</th><th>%</th></tr>${rows}</table>
+ <h3>Cadangan ulang kaji</h3>${sug.length?`<ul>${sug.map(x=>`<li>${x}</li>`).join('')}</ul>`:(ans?'<div class="okbox">Tiada topik lemah dikesan. Bagus!</div>':'<p class="lead">Belum ada data.</p>')}
+ ${fin?`<div class="mission"><h2>MISSION COMPLETED!</h2><p>Anda kini boleh mengenal pasti reaktan, produk dan membina persamaan kimia. Seterusnya, cabar diri anda untuk mengimbangkan persamaan kimia dalam MOD 4: EQUATION BALANCER.</p>
+ <button class="pri" id="mod4" disabled aria-disabled="true">PROCEED TO MOD 4</button><p class="cnt">MOD 4 belum tersedia. Butang ini akan aktif apabila Mod 4 siap.</p></div>`:`<div class="note">Siapkan semua empat aktiviti untuk melihat MISSION COMPLETED.</div>`}
+ <div class="row"><button data-act="redoAll">Ulang semua aktiviti</button></div></div>`}
+/* ===== HEADER ===== */
+function hdr(){let sc=0,ok=0,ans=0,n=0;Object.keys(ACT).forEach(k=>{n+=ACT[k].L.length;S[k].forEach(q=>{if(q.done){ans++;sc+=q.score;if(q.score>0)ok++}})});
+ $('#score').innerHTML=`<span class="badge on">Markah: ${sc}</span><span class="badge ${ok?'on':''}">Betul: ${ok}/${ans}</span><span class="badge">Dijawab: ${ans}/${n}</span>`;$('#gbar').style.width=(ans/n*100)+'%';
+ if(allDone()&&!hdr.shown){hdr.shown=1;toast('MISSION COMPLETED! Lihat tab Keputusan.')}}
+/* ===== ACTIONS ===== */
+const A={
+ goTab:b=>showTab(+b.dataset.i),
+ sym:b=>{$('#symfb').innerHTML=b.dataset.v==='plus'?'<b>+</b> di kiri: bahan ini bertindak balas bersama. <b>+</b> di kanan: memisahkan hasil yang berbeza.':'<b>→</b> menunjukkan arah pembentukan produk. Baca sebagai “menghasilkan”.'},
+ back:b=>{S.cur[b.dataset.k]--;UI.act=UI.sel=null;save();TABS[ACT[b.dataset.k].i][1]()},
+ next:b=>{S.cur[b.dataset.k]++;UI.act=UI.sel=null;save();TABS[ACT[b.dataset.k].i][1]();window.scrollTo({top:0})},
+ chk1,try1:()=>{const st=S.a1[S.cur.a1];if(st.done)return;st.R=[];st.P=[];st.fb='';st.chk=false;UI.sel=null;save();rA1()},
+ zone:b=>{if(!UI.sel)return;moveChip(UI.sel,b.dataset.z)},
+ slotsel:b=>{const i=+b.dataset.idx;UI.act=UI.act===i?null:i;rWord(b.dataset.a)},
+ chkW:b=>chkW(b.dataset.k),
+ hintW:b=>{const st=S[b.dataset.k][S.cur[b.dataset.k]];if(st.done||st.hints>=3)return;st.hints++;save();rWord(b.dataset.k)},
+ tryW:b=>{const k=b.dataset.k,st=S[k][S.cur[k]];if(st.done)return;st.slots=st.slots.map(()=>null);st.res=null;st.fb='';UI.act=null;save();rWord(k)},
+ rtPick:b=>{const st=S.rt[S.cur.rt],q=RT[S.cur.rt];if(st.done)return;st.pick=+b.dataset.i;st.done=true;st.ok=st.pick===q.t;st.score=st.ok?10:0;save();rRT();hdr()},
+ redoAll:()=>{S=fresh();hdr.shown=0;save();initAll();toast('Semua aktiviti diulang')}
+};
+function moveChip(id,to){const st=S.a1[S.cur.a1];if(st.done)return;st.R=st.R.filter(x=>x!==id);st.P=st.P.filter(x=>x!==id);if(to==='R')st.R.push(id);if(to==='P')st.P.push(id);st.chk=false;st.fb='';UI.sel=null;save();rA1()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;if(b.dataset.drag!==undefined&&b.dataset.act===undefined)return;const f=A[b.dataset.act];if(f&&!b.disabled)f(b)});
+/* tekan dan seret */
+function tapSrc(s){const k=s.a;
+ if(k==='a1'){if(s.from==='bank'){UI.sel=UI.sel===s.val?null:s.val;rA1()}else moveChip(s.val,'bank');return}
+ if(s.kind==='slot'){unplace(k,+s.idx);return}
+ const st=S[k][S.cur[k]];let idx=UI.act;if(idx==null||st.slots[idx]&&false)idx=st.slots.findIndex(x=>!x);
+ if(idx<0){toast('Semua ruang penuh. Tekan kad dalam ruang untuk mengeluarkannya.');return}place(k,idx,s.val)}
+function dropSrc(s,t){const k=s.a,z=t.dataset.drop;
+ if(k==='a1'){if(z==='zone')moveChip(s.val,t.dataset.z);else if(z==='bank')moveChip(s.val,'bank');return}
+ if(t.dataset.a!==k)return;
+ if(z==='slot'){const to=+t.dataset.idx;if(s.kind==='slot'){const st=S[k][S.cur[k]],a=+s.idx;if(a===to)return;const tmp=st.slots[to];st.slots[to]=st.slots[a];st.slots[a]=tmp;st.res=null;st.fb='';UI.pop=to;save();rWord(k)}else place(k,to,s.val)}
+ else if(z==='bank'&&s.kind==='slot')unplace(k,+s.idx)}
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-drag]');if(!el||e.button>0||el.disabled)return;
+ const s={...el.dataset};s.kind=el.dataset.drag;const sx=e.clientX,sy=e.clientY;let g=null,moved=false,over=null;
+ const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){moved=true;g=el.cloneNode(true);g.classList.add('ghost');g.style.borderRadius='12px';g.style.width=el.offsetWidth+'px';document.body.appendChild(g)}
+  if(g){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';const t=document.elementFromPoint(ev.clientX,ev.clientY),d=t&&t.closest('[data-drop]');if(over&&over!==d)over.classList.remove('over');over=d;if(d)d.classList.add('over')}};
+ const end=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cn);if(g)g.remove();if(over)over.classList.remove('over')};
+ const up=ev=>{end();if(moved){const t=document.elementFromPoint(ev.clientX,ev.clientY),d=t&&t.closest('[data-drop]');if(d)dropSrc(s,d)}else tapSrc(s)};
+ const cn=()=>end();
+ window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',cn)});
+document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches&&ev.target.matches('[data-drag]')){ev.preventDefault();const el=ev.target,s={...el.dataset};s.kind=el.dataset.drag;tapSrc(s)}});
+$('#resetAll').addEventListener('click',()=>{S=fresh();hdr.shown=0;UI.act=UI.sel=null;save();initAll();showTab(0);toast('Sesi direset')});
+/* ===== TAB ===== */
+const TABS=[['Mula',rIntro],['1. Reaction Identifier',rA1],['2. Word Equation',rA2],['3. Chemical Equation',rA3],['4. Jenis Tindak Balas',rRT],['Keputusan',rRes]];
+function initAll(){TABS.forEach(t=>t[1]());hdr()}
+const tabs=$('#tabs');
+TABS.forEach((t,i)=>{const b=document.createElement('button');b.id='tab'+i;b.setAttribute('role','tab');b.textContent=t[0];b.addEventListener('click',()=>showTab(i));tabs.appendChild(b)});
+function showTab(i){$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));$$('section.sec').forEach((s,j)=>s.classList.toggle('on',j===i));TABS[i][1]();window.scrollTo({top:0})}
+/* ===== UJIAN KENDIRI ===== */
+window.EB_selftest=()=>{const bad=[];
+ const allEq=[...A2.map((q,i)=>['A2.'+i,q.r,q.p]),...A3.map((q,i)=>['A3.'+i,q.r,q.p]),...A1.map((q,i)=>['A1.'+i,q.r,q.p]),...RT.map((q,i)=>['RT.'+i,q.r,q.p])];
+ allEq.forEach(([n,r,p])=>{[...r,...p].forEach(id=>{if(!SUB[id])bad.push(n+' tiada nama '+id);try{parse(id)}catch(e){bad.push(n+' formula '+id)}});
+  const a=Object.keys(counts(r)).sort().join(),b=Object.keys(counts(p)).sort().join();if(a!==b)bad.push(n+' unsur tak sepadan '+a+' vs '+b)});
+ Object.keys(IONS).forEach(f=>{const ch=IONS[f].reduce((a,x)=>a+x[1]*x[2],0);if(ch)bad.push('cas '+f);const c={};IONS[f].forEach(([l,,n])=>{const g=parse(l);for(const k in g)c[k]=(c[k]||0)+g[k]*n});const p=parse(f);if(JSON.stringify(Object.keys(c).sort().map(k=>[k,c[k]]))!==JSON.stringify(Object.keys(p).sort().map(k=>[k,p[k]])))bad.push('ion komposisi '+f)});
+ A3.forEach((q,i)=>{[...q.r,...q.p].forEach(id=>{if(!BANK.includes(id))bad.push('A3.'+i+' bank '+id)});if(new Set(BANK).size!==BANK.length)bad.push('bank dup')});
+ [['Mg',['O2'],['MgO']]].length;
+ const exp={0:false,1:false,2:false,3:false,4:true,5:true,6:true,7:true,8:false,9:false};A3.forEach((q,i)=>{if(balanced(q.r,q.p)!==exp[i])bad.push('seimbang A3.'+i)});
+ A2.forEach((q,i)=>{if(i<7){const m=A3.find(x=>same(x.r,q.r)&&same(x.p,q.p));if(!m&&![0].includes(i)&&i!==0)bad.push('A2.'+i+' tiada pasangan A3')}});
+ A1.forEach((q,i)=>{[...q.r,...q.p].forEach(x=>{if(!q.o.includes(x))bad.push('A1.'+i+' opsyen '+x)});if(q.o.length===q.r.length+q.p.length)bad.push('A1.'+i+' tiada pengganggu')});
+ A2.forEach((q,i)=>{if(q.r.includes(q.x)||q.p.includes(q.x))bad.push('A2.'+i+' x dalam jawapan')});
+ RT.forEach((q,i)=>{if(!CATS[q.t])bad.push('RT.'+i)});
+ /* Detector */
+ const t1=evalEq(A3[0],['Mg','O2','MgO2']);if(t1.ok||t1.msgs[0][1].indexOf('cas ion')<0)bad.push('det MgO2');
+ const t2=evalEq(A3[1],['H2','O2','H2O2']);if(t2.ok||t2.msgs[0][1].indexOf('hidrogen peroksida')<0)bad.push('det H2O2');
+ const t3=evalEq(A3[3],['Zn','HCl','Zn','H2']);if(t3.ok||t3.msgs[0][1].indexOf('garam')<0)bad.push('det Zn');
+ if(!evalEq(A3[3],['HCl','Zn','H2','ZnCl2']).ok)bad.push('susunan dalam sisi');
+ return bad};
+initAll();showTab(0);
+})();
+</script>
+<script src="../tema-sidebar.js"></script>
+</body>
+</html>

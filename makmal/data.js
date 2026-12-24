@@ -28,6 +28,15 @@ const SIMULASI=[
  {bab:'T4B3',tajuk:'Konsep Mol Asas: Dozen kepada Mol',sub:'3.1 Konsep Mol, 3.2 Bilangan Zarah dan Jisim Molar',
   ringkas:'Bandingkan dozen dengan mol. Tambah mol dan lihat bilangan atom, unit formula dan molekul bagi 18 bahan. Kira jisim molar, tukar mol dan jisim dengan penimbang maya, dan jawab kuiz berperingkat.',
   fail:'sims/konsep-mol.html',warna:'#0b6b63',simbol:'6.02 × 10²³',kuiz:'sims/konsep-mol.html#kuiz'},
+ {bab:'T4B3',tajuk:'Molecule Builder: Pilih Atom, Bina Molekul, Temui Formula',sub:'3.3 Formula Kimia',
+  ringkas:'Pilih atom dan bina molekul. Kira atom, tulis formula molekul, fahami subskrip dan pekali, putar model 3D, dan jawab cabaran tiga tahap serta kuiz 10 soalan.',
+  fail:'sims/molecule-builder.html',warna:'#0b6b63',simbol:'H₂O CO₂',kuiz:'sims/molecule-builder.html'},
+ {bab:'T4B3',tajuk:'Formula Builder: Bina Formula Ion daripada Cas',sub:'3.3 Formula Kimia',
+  ringkas:'Pilih kation dan anion. Seimbangkan cas dan lihat mengapa nisbah ion diperlukan. Bina formula dengan kurungan, kesan kesilapan, dan jawab cabaran tiga tahap.',
+  fail:'sims/formula-builder.html',warna:'#1f3a82',simbol:'Al₂O₃',kuiz:'sims/formula-builder.html#s5'},
+ {bab:'T4B3',tajuk:'Equation Builder: Dari Reaktan kepada Produk',sub:'3.4 Persamaan Kimia',
+  ringkas:'Kenal pasti reaktan dan produk. Susun persamaan perkataan, pilih formula untuk membina persamaan kimia, kesan kesilapan dan kenal pasti jenis tindak balas.',
+  fail:'sims/equation-builder.html',warna:'#5b3aa8',simbol:'Mg + O₂ → MgO',kuiz:'sims/equation-builder.html'},
  {bab:'T5B1',tajuk:'Tindak Balas Penyesaran Logam',sub:'1.1 Pengoksidaan dan Penurunan',
   ringkas:'Pilih logam dan larutan garam. Lihat pemindahan elektron, perubahan warna dan persamaan kimia.',
   fail:'sims/penyesaran-logam.html',warna:'#1c6ce6',simbol:'Zn + Cu²⁺',kuiz:'sims/penyesaran-logam.html#cabaran'},
@@ -42,7 +51,16 @@ const SIMULASI=[
   fail:'sims/atom-evolution.html',warna:'#0b1f3a',simbol:'p⁺ n⁰ e⁻',kuiz:'sims/atom-evolution.html#kuiz'},
  {bab:'T4B2',tajuk:'Isotope Mission: Bagaimana Isotop Mengubah Kehidupan Kita?',sub:'2.4 Isotop dan Penggunaannya',
   ringkas:'Selesaikan 8 misi dunia sebenar, kenali 8 isotop, padankan isotop dengan aplikasi, tonton animasi dan jawab cabaran berpemasa.',
-  fail:'sims/isotope-mission.html',warna:'#0b1f3a',simbol:'⁶⁰₂₇Co ¹³¹₅₃I',kuiz:'sims/isotope-mission.html#cabaran'}
+  fail:'sims/isotope-mission.html',warna:'#0b1f3a',simbol:'⁶⁰₂₇Co ¹³¹₅₃I',kuiz:'sims/isotope-mission.html#cabaran'},
+ {bab:'T4B4',tajuk:'Peneroka Kumpulan 1: Mengapakah Kereaktifan Meningkat?',sub:'Sifat Fizik dan Sifat Kimia Unsur Kumpulan 1',
+  ringkas:'Terokai saiz atom, elektron valens, ikatan logam, takat lebur dan takat didih Li, Na dan K. Panaskan logam, lihat tindak balas dengan air, oksigen dan klorin, dan jawab Misi Kumpulan 1.',
+  fail:'sims/peneroka-kumpulan1.html',warna:'#0b6b63',simbol:'Li  Na  K',kuiz:'sims/peneroka-kumpulan1.html'},
+ {bab:'T4B4',tajuk:'Peneroka Kumpulan 17: Dunia Halogen',sub:'Sifat Fizik dan Sifat Kimia Unsur Kumpulan 17',
+  ringkas:'Terokai saiz atom, molekul dwiatom, keadaan fizik, takat lebur, takat didih dan kereaktifan Cl, Br dan I. Lihat tindak balas dengan air, logam dan alkali, dan jawab Misi Halogen.',
+  fail:'sims/peneroka-kumpulan17.html',warna:'#0b6b63',simbol:'F₂  Cl₂  Br₂  I₂',kuiz:'sims/peneroka-kumpulan17.html'},
+ {bab:'T4B2',tajuk:'Struktur Atom: Lukis 20 Unsur Pertama',sub:'2.3 Struktur Atom (Aktiviti 2.6)',
+  ringkas:'Pilih unsur, tulis perwakilan piawai dan susunan elektron, kemudian lukis rajah struktur atom dengan proton, neutron dan elektron. Semak jawapan dan lihat semua 20 unsur.',
+  fail:'sims/struktur-atom.html',warna:'#1b4fb8',simbol:'²³₁₁Na  2.8.1',kuiz:'sims/struktur-atom.html'}
 ];
 
 /* B. EKSPERIMEN MAYA (radas, bahan, prosedur, pemerhatian)
@@ -50,6 +68,9 @@ const SIMULASI=[
    {bab:'T4B6',tajuk:'Pentitratan Asid-Bes',sub:'6.x ...',ringkas:'...',fail:'eksperimen/pentitratan.html',warna:'#6d4fc2',simbol:'HCl + NaOH'}, */
 const EKSPERIMEN=[
  {bab:'T5B1',tajuk:'Eksperimen Maya 3D: Pemindahan Elektron pada Suatu Jarak',sub:'1.1 Pengoksidaan dan Penurunan',ringkas:'Tiub-U 3D (Rajah 1.2): KI, KMnO₄ dan H₂SO₄. Ikut 6 langkah, lihat elektron dalam wayar, ujian kanji dan kuiz 8 soalan.',fail:'eksperimen/redoks-3d.html',warna:'#6d4fc2',simbol:'I⁻ → MnO₄⁻',kuiz:'eksperimen/redoks-3d.html#kuiz'},
+ {bab:'T4B4',tajuk:'Mengkaji Sifat Kimia Unsur Kumpulan 1',sub:'Eksperimen 4.1 · Group 1 Virtual Lab',
+  ringkas:'Uji litium, natrium dan kalium dengan air, oksigen dan klorin. Rekod pemerhatian, bandingkan kereaktifan, kaitkan dengan susunan elektron dan jawab kuiz.',
+  fail:'eksperimen/kumpulan1.html',warna:'#0b6b63',simbol:'Li Na K'}
 ];
 
 /* VIDEO PEMBELAJARAN
