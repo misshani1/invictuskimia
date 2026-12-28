@@ -1,23 +1,19 @@
-/* Tema taman: latar krim hangat, daun dan bunga di sudut, laluan bertitik, bar atas ungu. Lukisan sendiri (SVG sebaris). Cuma warna dan latar. */
+/* Tema minimalis: latar kelabu cerah rata, tanpa hiasan, supaya menu dan rajah menonjol. Cuma warna dan latar. */
 :root:not(.mosti-gelap),:root[data-theme]:not(.mosti-gelap){color-scheme:light!important}
-:root{--hex-bg:#fdf3d2;--hex-ink:#2a1630;--hex-lav:#f3e3f0;--hex-biru:#cfe0ff;--hex-pudina:#d3efd2;--hex-kuning:#fde08a;--tm-ungu:#8e2b7b;
- --mosti-blue:#2f5fd0;--mosti-pur:#7a2a78;--mosti-ora:#c2570c;
- --tm-tl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='360' viewBox='0 0 420 360'%3E%3Cg transform='translate(0 0) rotate(35)'%3E%3Cpath d='M0 0C20 -40 90 -60 150 -20C100 20 40 30 0 0Z' fill='%234e9a45'/%3E%3Cpath d='M0 0C40 -15 90 -22 140 -20' stroke='%232f6b32' stroke-opacity='.5' stroke-width='3' fill='none'/%3E%3C/g%3E%3Cg transform='translate(0 0) rotate(60)'%3E%3Cpath d='M0 0C20 -40 90 -60 150 -20C100 20 40 30 0 0Z' fill='%233f8a3d'/%3E%3Cpath d='M0 0C40 -15 90 -22 140 -20' stroke='%232f6b32' stroke-opacity='.5' stroke-width='3' fill='none'/%3E%3C/g%3E%3Cg transform='translate(0 10) rotate(15)'%3E%3Cpath d='M0 0C20 -40 90 -60 150 -20C100 20 40 30 0 0Z' fill='%236bb35a'/%3E%3Cpath d='M0 0C40 -15 90 -22 140 -20' stroke='%232f6b32' stroke-opacity='.5' stroke-width='3' fill='none'/%3E%3C/g%3E%3Cg transform='translate(0 0) rotate(80)'%3E%3Cpath d='M0 0C20 -40 90 -60 150 -20C100 20 40 30 0 0Z' fill='%232f7a38'/%3E%3Cpath d='M0 0C40 -15 90 -22 140 -20' stroke='%232f6b32' stroke-opacity='.5' stroke-width='3' fill='none'/%3E%3C/g%3E%3Cg transform='translate(0 0) rotate(100)'%3E%3Cpath d='M0 0C20 -40 90 -60 150 -20C100 20 40 30 0 0Z' fill='%235aa84f'/%3E%3Cpath d='M0 0C40 -15 90 -22 140 -20' stroke='%232f6b32' stroke-opacity='.5' stroke-width='3' fill='none'/%3E%3C/g%3E%3Ccircle cx='120' cy='90' r='16' fill='%23f7c948'/%3E%3Ccircle cx='120' cy='90' r='7' fill='%23e09a1a'/%3E%3C/svg%3E");--tm-br:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='380' viewBox='0 0 460 380'%3E%3Cg transform='translate(460 380) rotate(215)'%3E%3Cpath d='M0 0C20 -40 90 -60 150 -20C100 20 40 30 0 0Z' fill='%234e9a45'/%3E%3Cpath d='M0 0C40 -15 90 -22 140 -20' stroke='%232f6b32' stroke-opacity='.5' stroke-width='3' fill='none'/%3E%3C/g%3E%3Cg transform='translate(460 380) rotate(240)'%3E%3Cpath d='M0 0C20 -40 90 -60 150 -20C100 20 40 30 0 0Z' fill='%233f8a3d'/%3E%3Cpath d='M0 0C40 -15 90 -22 140 -20' stroke='%232f6b32' stroke-opacity='.5' stroke-width='3' fill='none'/%3E%3C/g%3E%3Cg transform='translate(460 380) rotate(195)'%3E%3Cpath d='M0 0C20 -40 90 -60 150 -20C100 20 40 30 0 0Z' fill='%236bb35a'/%3E%3Cpath d='M0 0C40 -15 90 -22 140 -20' stroke='%232f6b32' stroke-opacity='.5' stroke-width='3' fill='none'/%3E%3C/g%3E%3Cg transform='translate(460 380) rotate(260)'%3E%3Cpath d='M0 0C20 -40 90 -60 150 -20C100 20 40 30 0 0Z' fill='%232f7a38'/%3E%3Cpath d='M0 0C40 -15 90 -22 140 -20' stroke='%232f6b32' stroke-opacity='.5' stroke-width='3' fill='none'/%3E%3C/g%3E%3Cg fill='%23d6336c'%3E%3Cellipse cx='330' cy='290' rx='30' ry='16' transform='rotate(0 330 290)'/%3E%3Cellipse cx='330' cy='290' rx='30' ry='16' transform='rotate(72 330 290)'/%3E%3Cellipse cx='330' cy='290' rx='30' ry='16' transform='rotate(144 330 290)'/%3E%3Cellipse cx='330' cy='290' rx='30' ry='16' transform='rotate(216 330 290)'/%3E%3Cellipse cx='330' cy='290' rx='30' ry='16' transform='rotate(288 330 290)'/%3E%3C/g%3E%3Ccircle cx='330' cy='290' r='9' fill='%23fde08a'/%3E%3Cg fill='%23ff6b8a'%3E%3Cellipse cx='400' cy='210' rx='20' ry='11' transform='rotate(0 400 210)'/%3E%3Cellipse cx='400' cy='210' rx='20' ry='11' transform='rotate(72 400 210)'/%3E%3Cellipse cx='400' cy='210' rx='20' ry='11' transform='rotate(144 400 210)'/%3E%3Cellipse cx='400' cy='210' rx='20' ry='11' transform='rotate(216 400 210)'/%3E%3Cellipse cx='400' cy='210' rx='20' ry='11' transform='rotate(288 400 210)'/%3E%3C/g%3E%3Ccircle cx='400' cy='210' r='6' fill='%23fde08a'/%3E%3C/svg%3E");
- --tm-titik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Ccircle cx='17' cy='17' r='3' fill='%23e5b82a' fill-opacity='.55'/%3E%3C/svg%3E")}
-html:not(.mosti-gelap){background:radial-gradient(ellipse at 50% 30%,#fff9e0 0,rgba(255,249,224,0) 60%),var(--hex-bg);background-attachment:fixed}
+:root:not(.mosti-gelap),:root[data-theme]:not(.mosti-gelap){color-scheme:light!important}
+:root{--hex-bg:#f5f6f8;--hex-ink:#1f2430;--hex-lav:#eceef3;--hex-biru:#cfe0ff;--hex-pudina:#d3efd2;--hex-kuning:#fde08a;--tm-ungu:#8e2b7b;
+ --mosti-blue:#2f5fd0;--mosti-pur:#7a2a78;--mosti-ora:#c2570c}
+html:not(.mosti-gelap){background:var(--hex-bg)}
 html:not(.mosti-gelap) body{background:transparent!important}
-/* hiasan taman: daun sudut kiri atas, bunga sudut kanan bawah, laluan titik melintang */
-html:not(.mosti-gelap) body::before{content:"";display:block!important;position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:var(--tm-tl) left top/min(46vw,420px) no-repeat,var(--tm-br) right bottom/min(50vw,460px) no-repeat}
-html:not(.mosti-gelap) body::after{content:"";display:block!important;position:fixed;left:0;right:0;bottom:16%;height:34px;z-index:-1;pointer-events:none;opacity:.8;
- background:var(--tm-titik) 0 0/34px 34px repeat-x;transform:rotate(-2deg)}
+html:not(.mosti-gelap) body::before,html:not(.mosti-gelap) body::after{display:none!important;content:none!important}
 .mosti-orbs{display:none!important}
-/* bar atas ungu, teks putih */
-header{background:var(--tm-ungu)!important;color:#fff;border-bottom:3px solid #6b1e5c}
-.clock{background:#fff3c4!important;border:2px solid #6b1e5c!important;border-radius:14px!important;padding:3px 12px!important;text-align:right;box-shadow:2px 2px 0 #6b1e5c;margin-left:auto}
+/* bar atas putih rata */
+header{background:#fff!important;color:var(--hex-ink)!important;border-bottom:1px solid #dfe2ea}
+header h1,header .hub,header .sub,header .brand{color:var(--hex-ink)!important}
+.clock{background:#fff!important;border:1px solid #d5d9e2!important;border-radius:12px!important;padding:3px 12px!important;text-align:right;margin-left:auto}
 .clock b{color:var(--hex-ink)!important;font-size:19px!important;line-height:1.2!important}
-.clock span{color:#5a3a58!important;font-size:12px!important;font-weight:600!important}
-footer{background:var(--hex-lav)!important;color:var(--hex-ink)!important;border-top:2px solid #6b1e5c!important}
+.clock span{color:#5b6272!important;font-size:12px!important;font-weight:600!important}
+footer{background:var(--hex-lav)!important;color:var(--hex-ink)!important;border-top:1px solid #dfe2ea!important}
 .mosti-gelap body::before,.mosti-gelap body::after,.mosti-gelap .mosti-orbs{display:none}
 html.mosti-hdr-terang header{background:transparent!important;color:inherit;border-bottom:0}
 
@@ -28,7 +24,7 @@ body.hx-ada{padding-left:96px!important}
  border-radius:30px;border:1.5px solid rgba(255,255,255,.85);
  background:linear-gradient(180deg,rgba(252,205,226,.78) 0%,rgba(253,236,186,.72) 45%,rgba(200,240,228,.78) 100%);
  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
- box-shadow:0 10px 30px rgba(90,70,140,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+ box-shadow:0 8px 28px rgba(60,50,110,.28),inset 0 1px 0 rgba(255,255,255,.9)}
 .hx-side::-webkit-scrollbar{display:none}
 .hx-logo{width:54px;height:54px;border-radius:50%;flex:none;margin:2px 0 8px;display:grid;place-items:center;background:linear-gradient(135deg,#f3e3f0,#fbd3e6);border:2px solid #fff;box-shadow:0 3px 10px rgba(90,70,140,.25)}
 .hx-side a{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;padding:6px 2px 5px;border-radius:18px;text-decoration:none;color:var(--hex-ink);font:700 12px/1.15 Inter,Lexend,system-ui,sans-serif;text-align:center;transition:background .15s,transform .15s}
