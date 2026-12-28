@@ -86,4 +86,5 @@ const EKSPERIMEN=[
    Tambah: salin contoh ini (pautan YouTube atau Google Drive):
    {bab:'T5B1',tajuk:'Apa itu redoks?',sub:'1.1',pautan:'https://...'}, */
 const VIDEO=[
+ {bab:'T4B2',tajuk:'Kenali Keluarga Zarah dalam 4 Minit!',sub:'2.1',pautan:'https://youtu.be/bNLu4b73At8'}
 ];
